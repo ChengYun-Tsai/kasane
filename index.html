@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https: http:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>KASANE. — Smart Capsule Wardrobe</title>
+<meta name="description" content="KASANE. Smart Capsule Wardrobe — Own less. Wear more.">
+<meta name="theme-color" content="#F5F3EE">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KASANE.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-180.png">
+<link rel="stylesheet" href="./css/v04-master.css">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<header><div class="header">
+  <div class="brand"><svg viewBox="0 0 100 100" fill="none" stroke="#394438" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 12 L89 33 L50 54 L11 33 Z M11 46 L50 67 L89 46 M11 59 L50 80 L89 59"/></svg><div><div class="word">KASANE.</div><div class="micro">Smart capsule wardrobe</div></div></div>
+  <span class="demo" id="modebadge" hidden>TEST MODE · 測試資料</span>
+  <button type="button" class="profile" id="profilebtn" aria-haspopup="dialog"><span class="avatar">·</span><span class="pname">載入中</span></button>
+</div></header>
+<div class="layout"><nav id="nav" aria-label="主要頁面"></nav><main id="main"><div class="empty">載入中…</div></main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="banner" role="status" hidden></div>
+<noscript><p style="padding:24px">KASANE. 需要啟用 JavaScript。</p></noscript>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
