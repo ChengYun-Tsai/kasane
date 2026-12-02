@@ -63,7 +63,7 @@ export function useJob(channel, type, input, opts = {}) {
   return { status: j.status, done: j.done, total: j.total, id: j.id, error: j.error };
 }
 export const lastMs = {};
-function progressText(d, t) { return t ? `已計算 ${d.toLocaleString()} / ${t.toLocaleString()}` : '準備資料中…'; }
+function progressText(d, t) { return t ? `已計算 ${d.toLocaleString('zh-TW')} / ${t.toLocaleString('zh-TW')}` : '準備資料中…'; }
 export function progressHtml(j, label = '計算中') {
   if (j.status === 'error') return `<div class="panel empty" role="alert">${icon('alert')}<p>計算失敗：${esc(j.error)}</p><p class="muted">資料未被修改，可重新整理後再試。</p></div>`;
   const pct = j.total ? Math.min(100, Math.round((j.done / j.total) * 100)) : 0;

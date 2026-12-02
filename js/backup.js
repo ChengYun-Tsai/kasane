@@ -6,7 +6,7 @@ import { APP_VERSION, sha256Hex, nowISO, uid, UUID_RE, stamp, safeFileName } fro
 import { SCHEMA_VERSION, normaliseGarment, normaliseCapsule, normaliseProfile, normaliseReserved, normaliseOutfit, normaliseWearLog, normaliseWishlist, outfitSignature, stripInvalidSlots } from './models.js';
 
 export const BACKUP_FORMAT = 'kasane-backup';
-export const BACKUP_FORMAT_VERSION = 4; // v4 (Phase 5): outfits may reference a saved inspiration image; v3 (Phase 4): wishlist; v2 (Phase 3): outfits & wearLogs
+export const BACKUP_FORMAT_VERSION = 5; // v5 (Phase 5.1): garments keep the original photo and the background-removed version; v4 (Phase 5): outfits may reference a saved inspiration image; v3 (Phase 4): wishlist; v2 (Phase 3): outfits & wearLogs
 const MAX_BACKUP_BYTES = 1024 * 1024 * 1024;        // 1 GB zip
 const MAX_TOTAL_UNZIPPED = 1.2 * 1024 * 1024 * 1024; // hard cap on declared uncompressed total
 const MAX_ENTRIES = 50000;
@@ -107,7 +107,7 @@ export async function markBackedUp(profileIds, when) {
 //  • IDs: valid UUIDs, unique per store across the whole backup (all profiles)
 //  • images: every asset has exactly one listed file with matching size, SHA-256, magic bytes,
 //    successful decode and matching dimensions; no unlisted or unreferenced image files
-//  • references: garments → own main/thumb assets, avatar → own avatar asset, capsules → own garments
+//  • references: garments → own main/thumb (+ original / cut-out, v5) assets, avatar → own avatar asset, capsules → own garments
 //  • counts per profile equal the manifest
 // When SHA-256 cannot be computed (non-HTTPS) or the backup recorded no checksums, the result is
 // flagged verification.sha256=false and the UI must show that limitation and require consent.
@@ -117,7 +117,7 @@ const ROOT_LIMITS = { 'manifest.json': 5 * 1024 * 1024, 'data.json': 150 * 1024 
 const MAX_IMAGE_ENTRY = 40 * 1024 * 1024;
 const HEX64 = /^[0-9a-f]{64}$/i;
 const STORES_IN_DATA = ['profiles', 'garments', 'assets', 'capsules', ...RESERVED];
-const ASSET_KINDS = ['garment-main', 'garment-thumb', 'avatar', 'wearlog-photo', 'wearlog-thumb', 'wishlist', 'wishlist-thumb', 'outfit'];
+const ASSET_KINDS = ['garment-main', 'garment-thumb', 'garment-original', 'garment-cutout', 'avatar', 'wearlog-photo', 'wearlog-thumb', 'wishlist', 'wishlist-thumb', 'outfit'];
 const STORE_LABEL = { profiles: '衣櫥', garments: '衣物', assets: '圖片', capsules: '膠囊衣櫥', outfits: '穿搭（預留）', wearLogs: '穿著紀錄（預留）', wishlist: '願望清單', styleRules: '風格規則（預留）' };
 const isIso = (s) => typeof s === 'string' && !Number.isNaN(Date.parse(s));
 const isNonNegInt = (n) => Number.isInteger(n) && n >= 0;
@@ -339,7 +339,18 @@ export async function readBackup(file) {
     const th = assetById.get(g.thumbAssetId);
     if (!img || !th || img.profileId !== g.profileId || th.profileId !== g.profileId) { problems.push(`衣物圖片遺失或屬於其他衣櫥：${label}`); continue; }
     if (img.kind !== 'garment-main' || th.kind !== 'garment-thumb' || g.imageAssetId === g.thumbAssetId) { problems.push(`衣物圖片引用類型錯誤：${label}`); continue; }
+    // v5: kept original (kind garment-original, or the former main image of a garment saved before v5) and cut-out
+    if (g.originalAssetId) {
+      const o = assetById.get(g.originalAssetId);
+      if (!o || o.profileId !== g.profileId || !['garment-original', 'garment-main'].includes(o.kind) || [g.imageAssetId, g.thumbAssetId].includes(g.originalAssetId)) { problems.push(`衣物原圖遺失或類型錯誤：${label}`); continue; }
+    }
+    if (g.cutoutAssetId) {
+      const c = assetById.get(g.cutoutAssetId);
+      if (!c || c.profileId !== g.profileId || c.kind !== 'garment-cutout' || [g.imageAssetId, g.thumbAssetId, g.originalAssetId].includes(g.cutoutAssetId)) { problems.push(`衣物去背圖遺失或類型錯誤：${label}`); continue; }
+    }
     ref(g.imageAssetId); ref(g.thumbAssetId);
+    if (g.originalAssetId) ref(g.originalAssetId);
+    if (g.cutoutAssetId) ref(g.cutoutAssetId);
     garmentById.set(g.id, g);
     profiles.get(g.profileId).garments.push(g);
   }
@@ -626,12 +637,16 @@ export async function applyImport(bundle, mode, selected) {
       const nid = assign('garments', g.id);
       const lg = ownLocal('garments', nid);
       if (mergeMode && lg && lg.updatedAt >= g.updatedAt) { report.skippedOlder++; continue; }
-      const ng = { ...g, id: nid, profileId: pid, imageAssetId: maps.assets.get(g.imageAssetId), thumbAssetId: maps.assets.get(g.thumbAssetId) };
+      const mapOpt = (id) => (id ? maps.assets.get(id) || null : null);
+      const ng = { ...g, id: nid, profileId: pid, imageAssetId: maps.assets.get(g.imageAssetId), thumbAssetId: maps.assets.get(g.thumbAssetId), originalAssetId: mapOpt(g.originalAssetId), cutoutAssetId: mapOpt(g.cutoutAssetId) };
+      if ((g.originalAssetId && !ng.originalAssetId) || (g.cutoutAssetId && !ng.cutoutAssetId)) throw new BackupError('衣物原圖或去背圖無法對應，已停止匯入');
       puts.push({ store: 'garments', value: ng });
       putAsset(g.imageAssetId); putAsset(g.thumbAssetId);
+      if (g.originalAssetId) putAsset(g.originalAssetId);
+      if (g.cutoutAssetId) putAsset(g.cutoutAssetId);
       report.garments++;
-      if (lg) for (const old of [lg.imageAssetId, lg.thumbAssetId]) {
-        if (old && old !== ng.imageAssetId && old !== ng.thumbAssetId) deletes.push({ store: 'assets', key: old, ifOrphanIn: pid });
+      if (lg) for (const old of [lg.imageAssetId, lg.thumbAssetId, lg.originalAssetId, lg.cutoutAssetId]) {
+        if (old && ![ng.imageAssetId, ng.thumbAssetId, ng.originalAssetId, ng.cutoutAssetId].includes(old)) deletes.push({ store: 'assets', key: old, ifOrphanIn: pid });
       }
     }
 
@@ -767,7 +782,7 @@ export async function applyImport(bundle, mode, selected) {
     const replacedG = new Set(puts.filter((p) => p.store === 'garments').map((p) => p.value.id));
     const replacedP = new Set(puts.filter((p) => p.store === 'profiles').map((p) => p.value.id));
     const refs = new Set();
-    for (const [id, g] of local.garments) if (!replacedG.has(id)) { refs.add(g.imageAssetId); refs.add(g.thumbAssetId); }
+    for (const [id, g] of local.garments) if (!replacedG.has(id)) { refs.add(g.imageAssetId); refs.add(g.thumbAssetId); refs.add(g.originalAssetId); refs.add(g.cutoutAssetId); }
     for (const [id, p] of local.profiles) if (!replacedP.has(id) && p.avatar && p.avatar.assetId) refs.add(p.avatar.assetId);
     const replacedW = new Set(puts.filter((p) => p.store === 'wearLogs').map((p) => p.value.id));
     const wRefs = (w) => { refs.add(w.photoAssetId); refs.add(w.photoThumbAssetId); for (const it of (w.snapshot && w.snapshot.items) || []) refs.add(it.thumbAssetId); };
@@ -777,7 +792,7 @@ export async function applyImport(bundle, mode, selected) {
     for (const [id, w] of local.wishlist) if (!replacedWi.has(id)) { refs.add(w.imageAssetId); refs.add(w.thumbAssetId); }
     for (const p of puts) {
       if (p.store === 'wishlist') { refs.add(p.value.imageAssetId); refs.add(p.value.thumbAssetId); }
-      if (p.store === 'garments') { refs.add(p.value.imageAssetId); refs.add(p.value.thumbAssetId); }
+      if (p.store === 'garments') { refs.add(p.value.imageAssetId); refs.add(p.value.thumbAssetId); refs.add(p.value.originalAssetId); refs.add(p.value.cutoutAssetId); }
       if (p.store === 'profiles' && p.value.avatar && p.value.avatar.assetId) refs.add(p.value.avatar.assetId);
       if (p.store === 'wearLogs') wRefs(p.value);
       if (p.store === 'outfits') { refs.add(p.value.tryOnAssetId); refs.add(p.value.referenceAssetId); }

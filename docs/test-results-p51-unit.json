@@ -1,0 +1,120 @@
+{
+  "suite": "p51-unit",
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "id": "N01",
+      "name": "Simplified place names → Taiwan Traditional, Taiwan usual names",
+      "ok": true,
+      "checks": [
+        "✓ 东京都 → 東京都 (expected 東京都)",
+        "✓ 纽约 → 紐約 (expected 紐約)",
+        "✓ 悉尼 → 雪梨 (expected 雪梨)",
+        "✓ 新西兰 → 紐西蘭 (expected 紐西蘭)",
+        "✓ 澳大利亚 → 澳洲 (expected 澳洲)",
+        "✓ 意大利 → 義大利 (expected 義大利)",
+        "✓ 伊斯坦布尔 → 伊斯坦堡 (expected 伊斯坦堡)",
+        "✓ 巴塞罗那 → 巴塞隆納 (expected 巴塞隆納)",
+        "✓ 洛杉矶 → 洛杉磯 (expected 洛杉磯)",
+        "✓ 里斯本 → 里斯本 (expected 里斯本)",
+        "✓ 冲绳县 → 沖繩縣 (expected 沖繩縣)",
+        "✓ 中华人民共和国 → 中國 (expected 中國)",
+        "✓ 大韩民国 → 韓國 (expected 韓國)",
+        "✓ 台湾 → 臺灣 (expected 臺灣)",
+        "✓ 台北市 → 臺北市 (expected 臺北市)",
+        "✓ 胡志明市 → 胡志明市 (expected 胡志明市)",
+        "✓ 首尔特别市 → 首爾特別市 (expected 首爾特別市)",
+        "✓ 印度尼西亚 → 印尼 (expected 印尼)",
+        "✓ 迪拜 → 杜拜 (expected 杜拜)",
+        "✓ no Simplified characters left in 18 more names",
+        "✓ Latin text and Traditional text unchanged"
+      ]
+    },
+    {
+      "id": "N02",
+      "name": "built-in Taiwan list: 22 counties/cities, Traditional, inside Taiwan",
+      "ok": true,
+      "checks": [
+        "✓ 22 unique entries",
+        "✓ all names Traditional, ending in 市/縣",
+        "✓ coordinates inside Taiwan (incl. Kinmen, Matsu)",
+        "✓ 台／臺, 市／縣 and English queries"
+      ]
+    },
+    {
+      "id": "N03",
+      "name": "city search: Taiwan in Chinese answered locally; outside results converted; Taiwan duplicates folded",
+      "ok": true,
+      "checks": [
+        "✓ Chinese Taiwan query → no request",
+        "✓ other query → one request with language=zh",
+        "✓ API 台北市 folded into the built-in 臺北市",
+        "✓ no Simplified text in results"
+      ]
+    },
+    {
+      "id": "N04",
+      "name": "wardrobe grouping order: eight categories, then sub-categories, 未指定 last",
+      "ok": true,
+      "checks": [
+        "✓ top:tshirt top:shirt top:null bottom:jeans onepiece:dress outer:coat intimate:socks lounge:pajamas shoes:loafers accessory:bag",
+        "✓ all eight categories kept (incl. 貼身衣物, 居家服)",
+        "✓ the separate 類別 sort is gone (grouping is always on)"
+      ]
+    },
+    {
+      "id": "N05",
+      "name": "style estimate: several styles at once, reasons, exclusions",
+      "ok": true,
+      "checks": [
+        "✓ white cotton shirt suits minimal, smart, otona, oldmoney, cityboy",
+        "✓ reasons name the evidence",
+        "✓ camouflage joggers: Urban Outdoor fits, 日系大人系 excluded",
+        "✓ basis rule, threshold 0.7"
+      ]
+    },
+    {
+      "id": "N06",
+      "name": "style estimate: too little data → 待確認 with the missing fields; nothing assumed",
+      "ok": true,
+      "checks": [
+        "✓ pending, no suitable style",
+        "✓ missing: 子類別、版型、材質、圖案、正式程度",
+        "✓ shoes do not need 版型; 正式程度 implied by sub-category"
+      ]
+    },
+    {
+      "id": "N07",
+      "name": "estimate = Phase 4 item affinity without user tags; user tags still count in the engine (unchanged)",
+      "ok": true,
+      "checks": [
+        "✓ estimate scores = engine affinity without tags",
+        "✓ engine still applies the user tag bonus (scoring unchanged)",
+        "✓ user tags reported separately from the estimate"
+      ]
+    },
+    {
+      "id": "N08",
+      "name": "garment fields: legacy records still valid; new fields normalised; tags kept",
+      "ok": true,
+      "checks": [
+        "✓ old record: ok, new fields empty",
+        "✓ style tags kept",
+        "✓ custom colour normalised",
+        "✓ edit state clamped / rounded",
+        "✓ rejected styles: known keys, unique",
+        "✓ a cut-out without an original is dropped",
+        "✓ invalid rotation → 0; none → null"
+      ]
+    },
+    {
+      "id": "N09",
+      "name": "backup format v5",
+      "ok": true,
+      "checks": [
+        "✓ BACKUP_FORMAT_VERSION = 5"
+      ]
+    }
+  ]
+}

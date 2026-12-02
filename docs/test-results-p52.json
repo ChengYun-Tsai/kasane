@@ -1,0 +1,86 @@
+{
+  "total": 13,
+  "passed": 13,
+  "console_errors": [],
+  "results": [
+    {
+      "id": "W01",
+      "name": "[MOCK] 2 分鐘內手動更新不重複請求；15 分鐘後手動更新確實發出請求",
+      "pass": true,
+      "detail": "請求 1→1→2；提示「剛更新過，61 秒後可再更新」「天氣已更新」；卡片取得時間 ['取得時間 11/27 09:15 ']"
+    },
+    {
+      "id": "W02",
+      "name": "[MOCK] 切換頁面不請求；App 從背景恢復或重新進入首頁時，快取過期才重新取得（無背景輪詢）",
+      "pass": true,
+      "detail": "請求：切頁 2→2；過期後恢復 3；再恢復 3；再過期後回首頁 4"
+    },
+    {
+      "id": "W03",
+      "name": "[MOCK] 沒有新資料時依目前時間重新計算過期狀態（3 小時後標示「可能已過期」）",
+      "pass": true,
+      "detail": "20 分鐘後「WEATHER · 臺北市 21°C 局部多雲 今日 17–24°C（溫差 6.」；3 小時後「WEATHER · 臺北市 可能已過期 21°C 局部多雲 今日 17–24°C（溫差 6.6°C） 降雨機率 20% 體感 17°C  資料來源：Open-Meteo（CC BY」"
+    },
+    {
+      "id": "W04",
+      "name": "[MOCK] 跨日後前一天的天氣不當成今日天氣；不推薦穿搭；更新後恢復",
+      "pass": true,
+      "detail": "跨日卡片「WEATHER · 臺北市 不是今日資料  目前只有 11/27 的天氣資料（17–24°C），不是今天的天氣。  資料來源：Open-Meteo（CC BY 」；推薦卡 0；更新後「WEATHER · 臺北市 16°C 局部多雲 今日 12–19°C（溫差 7°C） 降雨機率 20」"
+    },
+    {
+      "id": "W05",
+      "name": "[MOCK] 更新失敗後 2 分鐘內不反覆請求（手動或恢復），保留上次資料並說明",
+      "pass": true,
+      "detail": "請求 7→8→8→8；提示「更新失敗：天氣服務回應錯誤（HTTP 503）」「上次更新失敗（天氣服務回應錯誤（HTTP 503）），81 秒後再試」；卡片「WEATHER · 臺北市 16°C 局部多雲 今日 12–19°C（溫差 7°C） 降雨機率 20% 體感 12°C  資料來源：Open」"
+    },
+    {
+      "id": "W06",
+      "name": "[MOCK] 清除天氣暫存同步清除記憶體狀態（含失敗退避），首頁立即重新取得",
+      "pass": true,
+      "detail": "請求 8→9；取得時間 1795797300058→1795798890177；卡片「WEATHER · 臺北市 16°C 局部多雲 今日 12–19°C（溫差 7°C） 降雨機率 20」"
+    },
+    {
+      "id": "W07",
+      "name": "[MOCK] 最高溫低於最低溫的資料被拒絕，不顯示任何溫度",
+      "pass": true,
+      "detail": "卡片「WEATHER  無法取得天氣：天氣資料異常（最高溫低於最低溫）  沒有可用的天氣資料。可以稍後重試，或手動設定今日氣溫；衣櫥其他功能不受影」"
+    },
+    {
+      "id": "W08",
+      "name": "手動天氣跨日後提醒重新確認，確認前不推薦；按「今天沿用」後恢復",
+      "pass": true,
+      "detail": "設定當天推薦 3 套；隔天卡片「WEATHER · 手動 需要重新確認  這是 11/28 手動設定的天氣（18–24°C），不一定符合今天。  請確認」推薦 0；沿用後 3 套"
+    },
+    {
+      "id": "W09",
+      "name": "22°C／5°C：顯示早晚偏冷與保暖提醒，不因早晚低溫排除白天適合的穿搭",
+      "pass": true,
+      "detail": "頁面「依今日 5–22°C（早晚偏冷） 篩選「秋」季單品 · 12 套可選」，3 套；引擎 12 套 → 保留 12、排除 0"
+    },
+    {
+      "id": "W10",
+      "name": "雨天：鞋子備註「不防水，雨天不可穿」不被當成防水，並顯示提醒",
+      "pass": true,
+      "detail": "推薦卡含提醒=True；誤判為防水=False"
+    },
+    {
+      "id": "W11",
+      "name": "[MOCK] 離線且沒有今日資料時明確說明，手動設定氣溫仍可推薦今日穿搭",
+      "pass": true,
+      "detail": "離線卡片「WEATHER  無法取得天氣：無法連線到天氣服務（可能離線）  沒有可用的天氣資料。可以稍後重試，或手動設定今日氣溫；」；手動後推薦 3 套"
+    },
+    {
+      "id": "W12",
+      "name": "[MOCK] 多使用者隔離：各衣櫥的城市與天氣分開；切換衣櫥時進行中的請求不顯示在其他衣櫥",
+      "pass": true,
+      "detail": "小雅「WEATHER · 臺北市 24°C 局部多雲 今日 21–27°C（溫差 6°」；測試衣櫥「WEATHER  選擇城市後，今日穿搭會參考當地天氣（資料來」；異常資料（同城市，共用天氣暫存）「WEATHER · 臺北市 24°C 局部多雲 今日 21–」；城市設定 {'小雅': '臺北市', '異常資料': '臺北市', '測試衣櫥': None}"
+    },
+    {
+      "id": "W13",
+      "name": "Phase 5 v0.1 本機資料升級至目前版本：IndexedDB 逐筆一致、AI 模型快取與城市設定保留",
+      "pass": true,
+      "detail": "IndexedDB 一致=True；模型快取 ['/models/u2netp.onnx', '/vendor/onnxruntime-web-1.20.1/ort-wasm-simd-threaded.wasm']→['/models/u2netp.onnx', '/vendor/onnxruntime-web-1.20.1/ort-wasm-simd-threaded.wasm']；外殼快取 ['kasane-wardrobe-shell-0.5.0']→['kasane-wardrobe-shell-0.5.2']；「KASANE. / PHASE 5 · v0.1 · 本機資料」→「KASANE. / PHASE 5.1 · 本機資料」"
+    }
+  ],
+  "env": "Chromium (Google Chrome headless) via Playwright on Linux; Open-Meteo responses mocked; time controlled with Playwright clock."
+}

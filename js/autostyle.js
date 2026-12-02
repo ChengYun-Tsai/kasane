@@ -2,7 +2,7 @@
 import * as db from './db.js';
 import { S, registry, emit, hydrateImages, defaultDraft, garmentMap } from './state.js';
 import { esc, toast, uid, nowISO, storageErrorMessage } from './util.js';
-import { SEASONS, OCCASIONS, displayName, catLabel, subLabel, normaliseOutfit, outfitSignature, emptySlots, TEMPLATES } from './models.js';
+import { SEASONS, OCCASIONS, subRank, displayName, catLabel, subLabel, normaliseOutfit, outfitSignature, emptySlots, TEMPLATES } from './models.js';
 import { openDialog, confirmDialog, icon, section, chipsHtml, colorDot } from './ui.js';
 import { engineInput, useJob, progressHtml, STYLES, styleLabel, RULE_VERSION, EXCLUDE_REASON_LABEL } from './insights.js';
 import { cachedRun } from './engine/client.js';
@@ -91,7 +91,7 @@ function openPinPicker() {
   const okCat = ['top', 'bottom', 'onepiece', 'shoes', 'outer', 'accessory'];
   const hidden = new Set((S.profile.settings && S.profile.settings.hiddenCategories) || []);
   const pool = S.garments.filter((g) => okCat.includes(g.category) && g.status !== 'archived' && !hidden.has(g.category) && !(g.analysis && g.analysis.includeInOutfits === false))
-    .sort((x, y) => okCat.indexOf(x.category) - okCat.indexOf(y.category) || y.createdAt.localeCompare(x.createdAt));
+    .sort((x, y) => okCat.indexOf(x.category) - okCat.indexOf(y.category) || subRank(x) - subRank(y) || y.createdAt.localeCompare(x.createdAt));
   const grid = () => pool.map((g) => {
     const on = a.include.includes(g.id);
     return `<button type="button" class="item pick ${on ? 'selection' : ''}" data-act="pick" data-id="${esc(g.id)}" aria-pressed="${on}"><div class="item-img"><img data-asset="${esc(g.thumbAssetId)}" alt=""><span class="pick-mark">${on ? icon('check') : ''}</span></div><div class="info"><h3>${esc(displayName(g))}</h3><div class="muted">${colorDot(g.primaryColor.hex, g.primaryColor.multi)}<span class="ell">${esc(subLabel(g.category, g.subcategory) || catLabel(g.category))}</span></div></div></button>`;

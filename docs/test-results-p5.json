@@ -1,0 +1,254 @@
+{
+  "total": 41,
+  "passed": 41,
+  "console_errors": [],
+  "results": [
+    {
+      "id": "R01",
+      "name": "第一次使用前顯示下載同意與檔案大小；拒絕時不下載任何模型",
+      "pass": true,
+      "detail": "對話框含大小：['15.1 MB', '10.7 MB', '4.4 MB']；模型請求 0；快取 []；表單仍可裁切=True"
+    },
+    {
+      "id": "R02",
+      "name": "下載中斷：顯示錯誤與重試，未完成的模型不寫入快取，表單照常可用",
+      "pass": true,
+      "detail": "訊息「無法下載模型：網路中斷或離線。已下載的部分不會被使用，可以稍後再試，或改用手動方式。」；按鈕「重試」；快取 ['/vendor/onnxruntime-web-1.20.1/ort-wasm-simd-threaded.wasm']"
+    },
+    {
+      "id": "R03",
+      "name": "完整性檢查：SHA-256 不符的模型被拒絕且不快取",
+      "pass": true,
+      "detail": "訊息「模型完整性驗證失敗（SHA-256 不符），未使用此檔案。已下載的部分不會被使用，可以稍後再試，或改用手動方式。」；快取 ['/vendor/onnxruntime-web-1.20.1/ort-wasm-simd-threaded.wasm']"
+    },
+    {
+      "id": "R04",
+      "name": "同意後下載（SHA-256 驗證）並在本機完成去背，顯示去背前後比較",
+      "pass": true,
+      "detail": "快取 ['/vendor/onnxruntime-web-1.20.1/ort-wasm-simd-threaded.wasm', '/models/u2netp.onnx']；推論 1557 ms；含下載共 2.4s"
+    },
+    {
+      "id": "R05",
+      "name": "套用後可還原原圖；在比較畫面取消則維持原圖（原圖從不被覆蓋）",
+      "pass": true,
+      "detail": "套用後 還原鈕=True；還原後=False；取消後=False；"
+    },
+    {
+      "id": "R06",
+      "name": "處理中可取消，圖片不變；取消後可再次使用",
+      "pass": true,
+      "detail": "取消後忙碌框=0、比較框=0、仍為原圖=True；再次執行=True"
+    },
+    {
+      "id": "R07",
+      "name": "[5.1 更新] 新增衣物不再有智慧辨識、不自動填類別；去背圖以透明格式儲存，原圖與去背版本都保留",
+      "pass": true,
+      "detail": "智慧辨識按鈕不存在=True；上傳後類別=None；儲存 mime=image/webp；原圖 garment-original image/jpeg；去背 garment-cutout"
+    },
+    {
+      "id": "R08",
+      "name": "未去背的照片仍以 JPEG 儲存（透明與一般圖片分開處理）",
+      "pass": true,
+      "detail": "mime=image/jpeg"
+    },
+    {
+      "id": "R09",
+      "name": "[5.1 更新] 上傳照片後不會出現智慧辨識，類別與顏色維持空白由使用者選擇",
+      "pass": true,
+      "detail": "辨識元素 0；類別=None 顏色=None"
+    },
+    {
+      "id": "R10",
+      "name": "[5.1 更新] 去背與還原原圖都不會改動已手動填寫的欄位",
+      "pass": true,
+      "detail": "欄位仍為 類別=top 顏色=紅色"
+    },
+    {
+      "id": "R11",
+      "name": "不同背景（複雜地毯、木地板、花紋地磚、門上衣架、床單、淺色布面）都產生非空、非全滿的前景遮罩",
+      "pass": true,
+      "detail": "p04_dress.jpg(咖啡色地毯（複雜）) 前景 41% 1347ms；p16_outwear.jpg(木地板（複雜）) 前景 46% 1345ms；p26_shoes.jpg(花紋地磚（複雜）) 前景 27% 1348ms；p14_outwear.jpg(掛在門上衣架) 前景 61% 1341ms；p05_hat.jpg(床單) 前景 19% 1332ms；p37_t-shirt.jpg(淺色布面) 前景 48% 1353ms"
+    },
+    {
+      "id": "R12",
+      "name": "沒有 WebGPU 時以 WASM 正常去背；不支援 WASM 時明確說明並可手動完成",
+      "pass": true,
+      "detail": "無 WebGPU 去背完成；無 WASM 訊息「此裝置無法使用\n\n自動去背需要 WebAssembly、Web Worker 與快取儲存。這個瀏覽器」；手動儲存 1 件"
+    },
+    {
+      "id": "R13",
+      "name": "允許 CORS 的商品頁：讀取 JSON-LD 名稱、品牌、價格與圖片，確認後帶入並可儲存（不送 Cookie）",
+      "pass": true,
+      "detail": "預覽「名稱：亞麻襯衫\n品牌：Linen Lab\n價格：1280 TWD\n資料來源：JSON-LD Product\n\n確認後會帶入衣物表單，只填入空白的欄位，你仍可修改」；表單 名稱=亞麻襯衫 品牌=Linen Lab 價格=1280；請求 [(8771, '/product.html'), (8771, '/img/shirt.jpg')]；Cookie 標頭=[]"
+    },
+    {
+      "id": "R14",
+      "name": "Open Graph 頁面：外幣價格不自動填入、已填名稱不被覆蓋、商品圖片帶入",
+      "pass": true,
+      "detail": "預覽「名稱：Wool Trousers\n品牌：North\n價格：59.9 USD（非新台幣，不自動填入）\n資料來源：Open Graph\n\n確認後會帶入衣物表單，只填入空白的欄位，你仍可」；名稱=我自己取的名字；價格=''"
+    },
+    {
+      "id": "R15",
+      "name": "直接圖片網址：圖片經一般解碼檢查後載入裁切",
+      "pass": true,
+      "detail": "{'ok': True, 'kind': 'image', 'data': {}, 'img': 18141, 'notes': []}；表單網址=http://127.0.0.1:8771/img/pants.jpg"
+    },
+    {
+      "id": "R16",
+      "name": "CORS 被阻擋：說明限制、提供截圖／下載後上傳／貼上，並可保留網址；跨站重新導向同樣不讀取",
+      "pass": true,
+      "detail": "錯誤「這個網站不允許瀏覽器直接讀取（跨來源限制），或目前無法連線」；保留網址=http://127.0.0.1:8772/product.html；導向={'ok': False, 'code': 'cors', 'msg': '這個網站不允許瀏覽器直接讀取（跨來源限制），或目前無法連線'}"
+    },
+    {
+      "id": "R17",
+      "name": "惡意或不支援的網址（javascript:、data:、file:、帳密網址、ftp:）一律拒絕且不送出請求",
+      "pass": true,
+      "detail": "[('javascript:alert(1)', '只支援 http／https 網址'), ('data:text/html,<script', '只支援 http／https 網址'), ('file:///etc/passwd', '只支援 http／https 網址'), ('http://user:pw@127.0.0', '網址不可包含帳號密碼'), ('ftp://example.com/x', '只支援 http／https 網址')]；新增請求 0"
+    },
+    {
+      "id": "R18",
+      "name": "不安全的網頁內容：不執行腳本、不載入其中的圖片／iframe、HTML 只當文字顯示",
+      "pass": true,
+      "detail": "window.__pwned=None；beacon 請求=[]；alert=[]；顯示文字「名稱：Evil\n品牌：（沒有找到）\n價格：（沒有找到）\n資料來源：JSON-LD Product、Open Graph\n網頁中沒有找到商品圖片\n\n確認後會帶入衣物表單，只填入空白的」"
+    },
+    {
+      "id": "R19",
+      "name": "限制：網頁 > 2 MB、HTTP 錯誤、非網頁格式、12 秒逾時都安全失敗",
+      "pass": true,
+      "detail": "大檔=size；404=http；JSON=type；逾時=timeout（12.0s）"
+    },
+    {
+      "id": "R20",
+      "name": "願望清單也可從商品網址匯入（只填空白欄位）",
+      "pass": true,
+      "detail": "名稱=亞麻襯衫；網址=http://127.0.0.1:8771/product.html；圖片元素=1"
+    },
+    {
+      "id": "R41",
+      "name": "截圖替代方案：在衣物表單貼上圖片（⌘V／Ctrl+V）即可載入裁切",
+      "pass": true,
+      "detail": "貼上後裁切框=True"
+    },
+    {
+      "id": "R21",
+      "name": "[MOCK] 選擇城市後取得天氣：顯示氣溫、高低溫、降雨機率、體感、來源與取得時間；城市存在此衣櫥，座標只取兩位小數",
+      "pass": true,
+      "detail": "卡片「WEATHER · 臺北市\n21°C\n局部多雲\n今日 17–24°C（溫差 6.6°C）\n降雨機率 20%\n體感 17°C\n\n資料來源：Open-Meteo（CC BY 4.0）· 取得時間 12/2 09:51 · 資料時間 2026-1」；城市=臺北市（25.04, 121.56）；請求=https://api.open-meteo.com/v1/forecast?latitude=25.04&longitude=121.56&current=temperature_2m%2Capparent_tempe；搜尋結果 1 筆（5.1：臺灣縣市由內建清單回答）"
+    },
+    {
+      "id": "R22",
+      "name": "[MOCK] 快取：切換頁面與重新載入不重複請求、手動更新 2 分鐘內不重送；過期資料在離線時標示「可能已過期」",
+      "pass": true,
+      "detail": "請求次數 1/1/1/1；過期卡片「WEATHER · 臺北市\n可能已過期\n21°C\n局部多雲\n今日 17–24°C（溫差 6.6°C）\n降雨機率 20%\n體感 17°C\n\n資料來源：Open-Meteo（CC BY 4.0）· 取得時間 12/2 05:51 · 資料時間 2026-12-02 19:00 · 最」"
+    },
+    {
+      "id": "R23",
+      "name": "[MOCK] 天氣服務失敗：明確顯示無法取得、不捏造溫度、其他功能照常",
+      "pass": true,
+      "detail": "卡片「WEATHER\n\n無法取得天氣：無法連線到天氣服務（可能離線）\n\n沒有可用的天氣資料。可以稍後重試，或手動設定今日氣溫；衣櫥其他功能不受影響。\n\n重新整理\n更換城市\n手動設定」；溫度數字=[]"
+    },
+    {
+      "id": "R24",
+      "name": "手動氣溫：驗證輸入，套用後標示「手動」而非天氣服務資料",
+      "pass": true,
+      "detail": "錯誤「最低溫不可高於最高溫」「請輸入 -30 到 50 之間的溫度」；卡片「WEATHER · 手動\n19–26°C\n不下雨\n\n手動設定（不是天氣服務的資料），只適用於 12/2。\n\n重新整理\n更」"
+    },
+    {
+      "id": "R25",
+      "name": "今日推薦依氣溫改變：炎熱排除厚重單品、寒冷要求外套或提醒；核心評分沿用 Phase 4",
+      "pass": true,
+      "detail": "32/26°C：6 套→保留 6、排除 0，頁面「依今日 26–32°C 篩選「夏」季單品 · 6 套可選」；9/1°C：8 套→保留 8，頁面「依今日 1–9°C 篩選「冬」季單品 · 8 套可選」"
+    },
+    {
+      "id": "R26",
+      "name": "下雨時只依明確標示判斷防水並提醒；可依場合篩選；可查看推薦原因",
+      "pass": true,
+      "detail": "雨天 12 套皆有防水說明=True；原因框含「天氣」；通勤場合 12 套"
+    },
+    {
+      "id": "R27",
+      "name": "重新推薦、更換單品、收藏、載入自由搭配都可使用",
+      "pass": true,
+      "detail": "重新推薦 top-bott→top-bott；更換單品=True；收藏後穿搭 0→1；載入後在穿搭頁=True"
+    },
+    {
+      "id": "R28",
+      "name": "穿著紀錄只在使用者於表單按儲存後建立，不會自動記錄",
+      "pass": true,
+      "detail": "取消確認：紀錄 0、穿搭 1；表單開啟 0；關閉表單 0；儲存 1"
+    },
+    {
+      "id": "R29",
+      "name": "沒有可用穿搭時說明原因並提供放寬條件、自由搭配等選項",
+      "pass": true,
+      "detail": "今天沒有完全符合條件的穿搭。  目前範圍內沒有可組成穿搭的單品。請先新增上衣、下身或連身，以及鞋子。 調整氣溫 自由搭配 QUICK STYLING 快速穿搭 前往穿搭 ↗ LOOK / — Start styling. 手動搭配  從衣櫥"
+    },
+    {
+      "id": "R30",
+      "name": "靈感：自動分析與手動框選區分標示、找出衣櫥相似單品、以 Phase 4 引擎組成可穿穿搭；預設不存參考圖",
+      "pass": true,
+      "detail": "區域1「區域 1 · 自動分析（整張圖）\n下身 · 短褲\n類別\n上衣\n下身\n連身\n外套\n鞋子\n配件\n子類別\n未指定\n長褲\n牛仔褲」；區域2「區域 2 · 手動框選\n下身 · 短褲\n類別\n上衣\n下身\n連」；可穿 3 套；收藏未勾選參考圖 → referenceAssetId=None，資產數不變=True"
+    },
+    {
+      "id": "R31",
+      "name": "勾選才儲存參考圖（asset kind=outfit）；找不到相似單品時提供缺口分析與願望清單（不產生購物清單）",
+      "pass": true,
+      "detail": "參考圖 asset kind=outfit；缺少提示「區域 1（下身・紫色）\n衣櫥中沒有相似單品（最接近：深藍丹寧褲 38%）\n查看缺少單品\n加入願望清單」；願望清單預填類別=bottom；前往分析=True"
+    },
+    {
+      "id": "R32",
+      "name": "清除模型只刪除模型快取，衣物、照片與紀錄完全不變",
+      "pass": true,
+      "detail": "模型快取 3→0 檔；資料筆數不變=True；狀態「ONNX Runtime Web 1.20.1（WebAssembly 執行環境） · 10.7 MB · MIT · 」"
+    },
+    {
+      "id": "R33",
+      "name": "不下載模型也能用手動輔助模式完成靈感比對（明確標示未使用模型）",
+      "pass": true,
+      "detail": "區域「區域 1 · 手動框選\n請選擇類別\n類別\n上衣\n下身\n連身\n外套\n鞋子\n配件\n顏色\n版型\n不指定\n修身\n合身\n寬鬆\nOversized\n圖案」；模型快取 []"
+    },
+    {
+      "id": "R34",
+      "name": "城市設定分衣櫥保存；切換衣櫥時進行中的天氣請求不會顯示在另一個衣櫥",
+      "pass": true,
+      "detail": "小雅城市=臺北市；測試衣櫥城市=None；測試衣櫥卡片「WEATHER\n\n選擇城市後，今日穿搭會參考當地天氣（資料來源：Open-Meteo，免費、不需帳號」；小雅卡片「WEATHER · 臺北市\n28°C\n局部多雲\n今日 25–30°C（溫差 5°」"
+    },
+    {
+      "id": "R35",
+      "name": "備份格式 v4（5.1 起為 v5）：含靈感參考圖與城市設定，不含模型；匯入後 ID 重新對應、參考圖完整",
+      "pass": true,
+      "detail": "formatVersion=5；ZIP 含模型=False；合併匯入「衣櫥 4 個 寫入衣物 16 件 寫入膠囊 1 個 寫入穿搭 4 套 寫入穿著紀」；另存新衣櫥「衣櫥 4 個 寫入衣物 16 件 寫入膠囊 1 個 寫入穿搭」；參考圖完整=True；城市設定 4 個衣櫥；ID 重新對應=True"
+    },
+    {
+      "id": "R36",
+      "name": "舊版備份（v0.1、v0.2、Phase 3 v0.1、v0.2）仍可匯入",
+      "pass": true,
+      "detail": "[('p3v0.1_backup_all.zip', 'preview'), ('p3v0.2_backup_all.zip', 'preview'), ('p5v0.2_backup_all.zip', 'preview'), ('v0.1_backup_all.zip', 'preview'), ('v0.2_backup_all.zip', 'preview')]；衣物 83 件"
+    },
+    {
+      "id": "R37",
+      "name": "離線：App 可開啟、手動新增衣物與自由搭配可用，天氣顯示快取資料",
+      "pass": true,
+      "detail": "天氣卡「WEATHER · 臺北市\n28°C\n局部多雲\n今日 25–30°C（溫差 5°C）\n降雨機率 20%\n體感 25°C\n」；離線新增衣物=True"
+    },
+    {
+      "id": "R38",
+      "name": "360／390／1280 寬度：首頁天氣與今日穿搭、靈感、AI 工具、網址匯入無水平溢出",
+      "pass": true,
+      "detail": "[(360, 0, 0, 0, 0), (390, 0, 0, 0, 0), (1280, 0, 0, 0, 0)]"
+    },
+    {
+      "id": "R39",
+      "name": "GitHub Pages 子目錄（/KASANE/）：Service Worker 範圍正確、模型與 WASM 從子目錄載入、去背可用",
+      "pass": true,
+      "detail": "scope=http://127.0.0.1:8773/KASANE/；子目錄外請求=[]；模型快取=['/KASANE/vendor/onnxruntime-web-1.20.1/ort-wasm-simd-threaded.wasm', '/KASANE/models/u2netp.onnx']"
+    },
+    {
+      "id": "R40",
+      "name": "Phase 4 v0.2 本機資料升級至 Phase 5：Service Worker 更新不清除 IndexedDB、逐筆一致",
+      "pass": true,
+      "detail": "IndexedDB v1→v1；逐筆一致=True；「KASANE. / PHASE 4 · v0.2 · 本機資料」→「KASANE. / PHASE 5.1 · 本機資料」"
+    }
+  ],
+  "env": "Chromium (Google Chrome headless) via Playwright on Linux — not iPhone Safari / not macOS Safari. Open-Meteo responses are mocked (documented format); shop sites are local test servers."
+}

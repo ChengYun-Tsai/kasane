@@ -76,6 +76,12 @@ export const CATEGORIES = [
 export const CAT_KEYS = CATEGORIES.map((c) => c.key);
 export const CAT_BY_KEY = Object.fromEntries(CATEGORIES.map((c) => [c.key, c]));
 
+const CAT_RANK = new Map(CATEGORIES.map((c, i) => [c.key, i]));
+const SUB_RANK = new Map(CATEGORIES.flatMap((c) => c.subs.map(([k], i) => [`${c.key}:${k}`, i])));
+export const catRank = (g) => (CAT_RANK.has(g.category) ? CAT_RANK.get(g.category) : 99);
+export const subRank = (g) => (g.subcategory && SUB_RANK.has(`${g.category}:${g.subcategory}`) ? SUB_RANK.get(`${g.category}:${g.subcategory}`) : 999);
+/** Wardrobe grouping order: the eight categories in fixed order, then sub-categories in defined order (未指定 last). */
+export const groupCompare = (a, b) => (catRank(a) - catRank(b)) || (subRank(a) - subRank(b));
 export function catLabel(key) { return CAT_BY_KEY[key] ? CAT_BY_KEY[key].label : '未分類'; }
 export function subsOf(catKey) {
   const c = CAT_BY_KEY[catKey];
@@ -126,7 +132,7 @@ export const AVATAR_TONES = ['#DFE1D5', '#E6DCC6', '#D9DED8', '#E3D7CC', '#D6DCE
 
 export const SORTS = [
   ['new', '最近新增'], ['old', '最早新增'], ['updated', '最近更新'], ['name', '名稱'],
-  ['category', '類別'], ['priceDesc', '價格高 → 低'], ['priceAsc', '價格低 → 高'],
+  ['priceDesc', '價格高 → 低'], ['priceAsc', '價格低 → 高'],
 ];
 
 export const LIMITS = { name: 60, brand: 60, size: 20, material: 40, note: 1000, tag: 24, tags: 12, profileName: 24, capsuleName: 40, purpose: 200, customColor: 12 };
@@ -215,6 +221,17 @@ export function autoName(g) {
 }
 export function displayName(g) { return g.name || autoName(g); }
 
+export const STYLE_KEYS = ['otona', 'cityboy', 'minimal', 'oldmoney', 'outdoor', 'smart']; // = engine STYLES keys
+/** Saved photo-edit state (rotation + relative crop of the kept original, and whether the cut-out is shown). */
+export function normaliseImageEdit(e) {
+  if (!e || typeof e !== 'object') return null;
+  const rotation = [0, 90, 180, 270].includes(e.rotation) ? e.rotation : 0;
+  const c = e.crop && typeof e.crop === 'object' ? e.crop : null;
+  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, Math.round(v * 10000) / 10000)) : null);
+  const crop = c && [c.x, c.y, c.w, c.h].every((v) => n(v) !== null) && n(c.w) > 0 && n(c.h) > 0 ? { x: n(c.x), y: n(c.y), w: n(c.w), h: n(c.h) } : null;
+  return { rotation, crop, bgRemoved: !!e.bgRemoved };
+}
+
 /**
  * Validate + normalise a garment draft coming from the form or a backup.
  * Returns {ok, value, errors:{field:msg}}. Unknown/empty optional values become null/[]/{}.
@@ -240,6 +257,11 @@ export function normaliseGarment(raw, { profileId, requireImage = true } = {}) {
   g.imageAssetId = typeof raw.imageAssetId === 'string' && UUID_RE.test(raw.imageAssetId) ? raw.imageAssetId : null;
   g.thumbAssetId = typeof raw.thumbAssetId === 'string' && UUID_RE.test(raw.thumbAssetId) ? raw.thumbAssetId : null;
   if (requireImage && (!g.imageAssetId || !g.thumbAssetId)) errors.image = '請加入衣物圖片';
+  // Phase 5.1: the original photo and the background-removed version are kept beside the displayed image
+  const idOrNull = (v) => (typeof v === 'string' && UUID_RE.test(v) ? v : null);
+  g.originalAssetId = idOrNull(raw.originalAssetId);
+  g.cutoutAssetId = g.originalAssetId ? idOrNull(raw.cutoutAssetId) : null;
+  g.imageEdit = normaliseImageEdit(raw.imageEdit);
 
   g.name = cleanText(raw.name, LIMITS.name);
   g.brand = cleanText(raw.brand, LIMITS.brand);
@@ -256,6 +278,8 @@ export function normaliseGarment(raw, { profileId, requireImage = true } = {}) {
   g.seasons = pickMany(raw.seasons, SEASONS);
   g.formality = pick(raw.formality, FORMALITY);
   g.styleTags = normaliseTags(raw.styleTags);
+  // Phase 5.1: styles the user marked as「不適合」for the rule-based estimate (display only; never used in scoring)
+  g.styleRejected = Array.isArray(raw.styleRejected) ? [...new Set(raw.styleRejected.filter((k) => STYLE_KEYS.includes(k)))] : [];
   const u = checkUrl(raw.sourceUrl);
   if (!u.ok) errors.sourceUrl = u.error;
   g.sourceUrl = u.ok ? u.value : '';
@@ -584,7 +608,7 @@ export function buildSnapshot(outfit, garmentById) {
 /* ========================================================================= */
 /* Phase 4 — saved analysis summary & wishlist                                 */
 /* ========================================================================= */
-const STYLE_KEYS = ['otona', 'cityboy', 'minimal', 'oldmoney', 'outdoor', 'smart'];
+
 /** Frozen engine summary stored with an outfit saved from auto styling (informational only). */
 export function normaliseOutfitAnalysis(a) {
   if (!a || typeof a !== 'object') return null;
@@ -662,6 +686,6 @@ export function normaliseWeatherSetting(w) {
     name: cleanText(loc.name, 60) || '自訂位置', admin1: cleanText(loc.admin1, 60), country: cleanText(loc.country, 60),
     latitude: Math.round(lat * 100) / 100, longitude: Math.round(lon * 100) / 100,
     timezone: typeof loc.timezone === 'string' && /^[A-Za-z_/+-]{1,40}$/.test(loc.timezone) ? loc.timezone : null,
-    source: loc.source === 'geolocation' ? 'geolocation' : 'search',
+    source: ['geolocation', 'builtin'].includes(loc.source) ? loc.source : 'search',
   } };
 }

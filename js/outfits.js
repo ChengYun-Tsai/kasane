@@ -4,6 +4,7 @@ import { S, registry, emit, hydrateImages, garmentMap, hiddenSet, defaultDraft }
 import {
   TEMPLATES, OUTFIT_SLOTS, SEASONS, OCCASIONS, DEFAULT_STYLES, catLabel, subLabel, subsOf, displayName,
   outfitStatus, outfitSignature, normaliseOutfit, emptySlots, slotAccepts, invalidRefs, REMOVED_REASON_LABEL,
+  groupCompare,
 } from './models.js';
 import { esc, toast, uid, nowISO, storageErrorMessage, debounce, fmtDate } from './util.js';
 import { openDialog, confirmDialog, icon, intro, section, pending, chipsHtml, colorDot } from './ui.js';
@@ -23,7 +24,7 @@ export function slotPool(slotKey, scope = D().scope) {
     const set = new Set(c ? c.garmentIds : []);
     list = list.filter((g) => set.has(g.id));
   }
-  return list.sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
+  return list.sort((a, b) => groupCompare(a, b) || b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
 }
 function inScope(gid, scope = D().scope) {
   if (scope === 'all') return true;

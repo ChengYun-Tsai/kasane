@@ -1,0 +1,610 @@
+{
+  "suite": "engine",
+  "engineVersion": "4.1.0",
+  "ruleVersion": "kasane-rules-2026.11-r2",
+  "node": "v22.23.5",
+  "at": "2026-12-02T01:44:32.163Z",
+  "passed": 43,
+  "total": 43,
+  "perf": {
+    "100": {
+      "analyze": 87,
+      "recommend": 63,
+      "gaps": 266,
+      "theoretical": 11370,
+      "valid": 9897,
+      "pending": 771
+    },
+    "200": {
+      "analyze": 582,
+      "recommend": 413,
+      "gaps": 935,
+      "theoretical": 90480,
+      "valid": 74339,
+      "pending": 6480
+    }
+  },
+  "results": [
+    {
+      "id": "E01",
+      "name": "3×2×2 = 12 theoretical combinations",
+      "checks": [
+        "✓ theoretical (got 12, want 12)",
+        "✓ top-bottom-shoes theoretical (got 12, want 12)",
+        "✓ valid + pending + rejected = 12",
+        "✓ participating garments (got 7, want 7)"
+      ],
+      "ok": true,
+      "notes": [
+        "valid 12 / pending 0 / rejected 0"
+      ],
+      "ms": 3
+    },
+    {
+      "id": "E02",
+      "name": "Δ of one new item equals |B \\ A| (independent recount)",
+      "checks": [
+        "✓ A ⊆ B (existing combos unchanged)",
+        "✓ simulatePurchase.delta = |B \\ A| (got 18, want 18)",
+        "✓ before = |A| (got 112, want 112)",
+        "✓ after = |B| (got 130, want 130)",
+        "✓ every new combo contains the candidate"
+      ],
+      "ok": true,
+      "notes": [
+        "|A|=112 |B|=130 Δ=18"
+      ],
+      "ms": 17
+    },
+    {
+      "id": "E03",
+      "name": "multiple candidates are recomputed jointly",
+      "checks": [
+        "✓ joint Δ = |B \\ A| (got 83, want 83)",
+        "✓ joint − Σ individual = combos using ≥ 2 new pieces (got 15, want 15)",
+        "✓ some new combos use two or more new pieces",
+        "✓ total price (got 5900, want 5900)",
+        "✓ cost per new outfit is finite (71.1)"
+      ],
+      "ok": true,
+      "notes": [
+        "Δ joint 83, Σ individual 68, cross 15"
+      ],
+      "ms": 11
+    },
+    {
+      "id": "E04",
+      "name": "overall valid = union over styles (never a sum)",
+      "checks": [
+        "✓ byStyle otona (got 54, want 54)",
+        "✓ byStyle cityboy (got 51, want 51)",
+        "✓ byStyle minimal (got 72, want 72)",
+        "✓ byStyle oldmoney (got 48, want 48)",
+        "✓ byStyle outdoor (got 33, want 33)",
+        "✓ byStyle smart (got 60, want 60)",
+        "✓ counts.valid = |∪ style sets| (got 112, want 112)",
+        "✓ Σ per style (318) > union (112) — styles overlap"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 17
+    },
+    {
+      "id": "E05",
+      "name": "one-piece template counting",
+      "checks": [
+        "✓ onepiece × shoes (got 10, want 10)",
+        "✓ some one-piece outfits valid (9)",
+        "✓ templates sum to theoretical (got 185, want 185)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 3
+    },
+    {
+      "id": "E06",
+      "name": "no shoes → incomplete, never valid",
+      "checks": [
+        "✓ valid (got 0, want 0)",
+        "✓ theoretical (got 0, want 0)",
+        "✓ incomplete = tops×bottoms + onepieces (got 37, want 37)",
+        "✓ explains missing shoes: 目前範圍內沒有鞋子，所有組合都只能算「不完整」。新增一雙鞋即可開始計算。"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 1
+    },
+    {
+      "id": "E07",
+      "name": "outer & accessories are extensions, not base counts",
+      "checks": [
+        "✓ valid unchanged by outers/accessories (got 112, want 112)",
+        "✓ theoretical unchanged (got 185, want 185)",
+        "✓ outer extensions counted separately (231)",
+        "✓ accessory extensions counted separately (224)",
+        "✓ no outers → 0 outer extensions (got 0, want 0)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 12
+    },
+    {
+      "id": "E08",
+      "name": "specified / locked items",
+      "checks": [
+        "✓ results for specified K3 (8)",
+        "✓ every result uses the specified top",
+        "✓ two locked pieces are both kept",
+        "✓ two tops explained: 同一類別只能指定一件單品。",
+        "✓ onepiece + top explained: 指定的單品同時包含連身與上衣／下身，無法組成同一套穿搭。",
+        "✓ specified outer is part of every result",
+        "✓ archived specified item explained: 指定的單品目前不參與分析（已封存）。"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 5
+    },
+    {
+      "id": "E09",
+      "name": "capsule scope isolation",
+      "checks": [
+        "✓ only capsule pieces: 2 tops × 2 bottoms × 1 shoe (got 4, want 4)",
+        "✓ recommendations stay inside the capsule",
+        "✓ out-of-scope pieces reported as scope",
+        "✓ unknown capsule is an explicit error"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 1
+    },
+    {
+      "id": "E10",
+      "name": "intimates & loungewear are excluded by default",
+      "checks": [
+        "✓ excluded as category (got [\"intimate\",\"intimate\",\"lounge\",\"lounge\"], want [\"intimate\",\"intimate\",\"lounge\",\"lounge\"])",
+        "✓ forced opt-in intimates still not counted (got 185, want 185)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 9
+    },
+    {
+      "id": "E11",
+      "name": "hidden categories / opt-out / archive recompute",
+      "checks": [
+        "✓ hidden onepiece → 0 one-piece combos (got 0, want 0)",
+        "✓ valid drops exactly by one-piece valid",
+        "✓ opt-out reported",
+        "✓ archived reported",
+        "✓ opting back in recomputes (185 → 220)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 13
+    },
+    {
+      "id": "E12",
+      "name": "missing data → pending (待確認), never assumed",
+      "checks": [
+        "✓ pending combos exist (46)",
+        "✓ P1 (no sub-category, no seasons) has no valid combos (got 0, want 0)",
+        "✓ P1 combos are pending",
+        "✓ quick-fill lists missing fields for P1 (subcategory,fit,seasons,formality)",
+        "✓ skirt without seasons/fit is not valid (pending)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 9
+    },
+    {
+      "id": "E13",
+      "name": "empty wardrobe",
+      "checks": [
+        "✓ all zero (got [0,0,0,0], want [0,0,0,0])",
+        "✓ explained: 目前範圍內沒有可組成穿搭的單品。請先新增上衣、下身或連身，以及鞋子。",
+        "✓ gap analysis does not crash"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 3
+    },
+    {
+      "id": "E14",
+      "name": "profile isolation",
+      "checks": [
+        "✓ other profile garments ignored (got {\"theoretical\":185,\"valid\":112,\"pending\":46,\"rejected\":27,\"hardRejected\":11,\"incomplete\":0,\"validFolded\":112,\"extOuter\":231,\"extAccessory\":224,\"tbs\":{\"theoretical\":175,\"valid\":103},\"os\":{\"theoretical\":10,\"valid\":9}}, want {\"theoretical\":185,\"valid\":112,\"pending\":46,\"rejected\":27,\"hardRejected\":11,\"incomplete\":0,\"validFolded\":112,\"extOuter\":231,\"extAccessory\":224,\"tbs\":{\"theoretical\":175,\"valid\":103},\"os\":{\"theoretical\":10,\"valid\":9}})",
+        "✓ no foreign garment in results"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 12
+    },
+    {
+      "id": "E15",
+      "name": "edit / delete re-evaluates",
+      "checks": [
+        "✓ deleting shoes lowers theoretical",
+        "✓ deleted garment gone from per-garment counts",
+        "✓ category edit moves the piece between pools"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 15
+    },
+    {
+      "id": "E16",
+      "name": "determinism (repeat + shuffled input)",
+      "checks": [
+        "✓ analyze identical (got \"{\\\"engineVersion\\\":\\\"4.1.0\\\",\\\"ruleVersion\\\":\\\"kasane-rules-2026.11-r2\\\",\\\"options\\\":{\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"capsuleId\\\":null,\\\"season\\\":null,\\\"occasion\\\":null,\\\"style\\\":null,\\\"includeIds\\\":[]},\\\"totalGarments\\\":30,\\\"participating\\\":24,\\\"perCategory\\\":{\\\"top\\\":7,\\\"bottom\\\":5,\\\"onepiece\\\":2,\\\"shoes\\\":5,\\\"outer\\\":3,\\\"accessory\\\":2},\\\"excluded\\\":[{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000001\\\",\\\"category\\\":\\\"intimate\\\",\\\"reason\\\":\\\"category\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000002\\\",\\\"category\\\":\\\"intimate\\\",\\\"reason\\\":\\\"category\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000003\\\",\\\"category\\\":\\\"lounge\\\",\\\"reason\\\":\\\"category\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000004\\\",\\\"category\\\":\\\"lounge\\\",\\\"reason\\\":\\\"category\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000005\\\",\\\"category\\\":\\\"top\\\",\\\"reason\\\":\\\"archived\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000006\\\",\\\"category\\\":\\\"bottom\\\",\\\"reason\\\":\\\"optout\\\"}],\\\"counts\\\":{\\\"theoretical\\\":185,\\\"valid\\\":112,\\\"pending\\\":46,\\\"rejected\\\":27,\\\"hardRejected\\\":11,\\\"incomplete\\\":0,\\\"validFolded\\\":112,\\\"extOuter\\\":231,\\\"extAccessory\\\":224,\\\"tbs\\\":{\\\"theoretical\\\":175,\\\"valid\\\":103},\\\"os\\\":{\\\"theoretical\\\":10,\\\"valid\\\":9}},\\\"byStyle\\\":{\\\"otona\\\":{\\\"valid\\\":54,\\\"pending\\\":35,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000002\\\",\\\"score\\\":96},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":95.9},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000003,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000002\\\",\\\"score\\\":95.2}]},\\\"cityboy\\\":{\\\"valid\\\":51,\\\"pending\\\":25,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":92.8},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000004,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":92.6},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":91.9}]},\\\"minimal\\\":{\\\"valid\\\":72,\\\"pending\\\":38,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000004,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":96.4},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":96.4},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000004,4b000000-0000-4000-8000-000000000007\\\",\\\"score\\\":95.6}]},\\\"oldmoney\\\":{\\\"valid\\\":48,\\\"pending\\\":37,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000002\\\",\\\"score\\\":96},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":96},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000001,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":95.6}]},\\\"outdoor\\\":{\\\"valid\\\":33,\\\"pending\\\":26,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000006\\\",\\\"score\\\":96.4},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000006,56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000005\\\",\\\"score\\\":95.1},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000006\\\",\\\"score\\\":94.6}]},\\\"smart\\\":{\\\"valid\\\":60,\\\"pending\\\":40,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":95.7},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000001\\\",\\\"score\\\":95.6},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000001,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":95.6}]}},\\\"perGarment\\\":{\\\"4b000000-0000-4000-8000-000000000001\\\":{\\\"valid\\\":19,\\\"pending\\\":5},\\\"4b000000-0000-4000-8000-000000000002\\\":{\\\"valid\\\":19,\\\"pending\\\":4},\\\"4b000000-0000-4000-8000-000000000003\\\":{\\\"valid\\\":18,\\\"pending\\\":4},\\\"50000000-0000-4000-8000-000000000001\\\":{\\\"valid\\\":0,\\\"pending\\\":24},\\\"56000000-0000-4000-8000-000000000001\\\":{\\\"valid\\\":16,\\\"pending\\\":4},\\\"56000000-0000-4000-8000-000000000004\\\":{\\\"valid\\\":16,\\\"pending\\\":3},\\\"56000000-0000-4000-8000-000000000008\\\":{\\\"valid\\\":15,\\\"pending\\\":2},\\\"4b000000-0000-4000-8000-000000000004\\\":{\\\"valid\\\":28,\\\"pending\\\":5},\\\"4b000000-0000-4000-8000-000000000005\\\":{\\\"valid\\\":29,\\\"pending\\\":5},\\\"50000000-0000-4000-8000-000000000002\\\":{\\\"valid\\\":0,\\\"pending\\\":27},\\\"56000000-0000-4000-8000-000000000002\\\":{\\\"valid\\\":27,\\\"pending\\\":5},\\\"56000000-0000-4000-8000-000000000005\\\":{\\\"valid\\\":19,\\\"pending\\\":4},\\\"57000000-0000-4000-8000-000000000001\\\":{\\\"valid\\\":5,\\\"pending\\\":0},\\\"57000000-0000-4000-8000-000000000002\\\":{\\\"valid\\\":4,\\\"pending\\\":0},\\\"4b000000-0000-4000-8000-000000000006\\\":{\\\"valid\\\":26,\\\"pending\\\":10},\\\"4b000000-0000-4000-8000-000000000007\\\":{\\\"valid\\\":24,\\\"pending\\\":11},\\\"56000000-0000-4000-8000-000000000003\\\":{\\\"valid\\\":23,\\\"pending\\\":10},\\\"56000000-0000-4000-8000-000000000006\\\":{\\\"valid\\\":23,\\\"pending\\\":7},\\\"56000000-0000-4000-8000-000000000009\\\":{\\\"valid\\\":16,\\\"pending\\\":8},\\\"56000000-0000-4000-8000-000000000007\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":80},\\\"57000000-0000-4000-8000-000000000003\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":96},\\\"57000000-0000-4000-8000-000000000004\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":55},\\\"57000000-0000-4000-8000-000000000005\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":112},\\\"57000000-0000-4000-8000-000000000006\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":112}},\\\"topItems\\\":[{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000005\\\",\\\"valid\\\":29},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000004\\\",\\\"valid\\\":28},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000002\\\",\\\"valid\\\":27},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000006\\\",\\\"valid\\\":26},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000007\\\",\\\"valid\\\":24},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000003\\\",\\\"valid\\\":23}],\\\"quickFill\\\":[{\\\"id\\\":\\\"50000000-0000-4000-8000-000000000002\\\",\\\"missing\\\":[\\\"fit\\\",\\\"seasons\\\"],\\\"pending\\\":27},{\\\"id\\\":\\\"50000000-0000-4000-8000-000000000001\\\",\\\"missing\\\":[\\\"subcategory\\\",\\\"fit\\\",\\\"seasons\\\",\\\"formality\\\"],\\\"pending\\\":24}]}\", want \"{\\\"engineVersion\\\":\\\"4.1.0\\\",\\\"ruleVersion\\\":\\\"kasane-rules-2026.11-r2\\\",\\\"options\\\":{\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"capsuleId\\\":null,\\\"season\\\":null,\\\"occasion\\\":null,\\\"style\\\":null,\\\"includeIds\\\":[]},\\\"totalGarments\\\":30,\\\"participating\\\":24,\\\"perCategory\\\":{\\\"top\\\":7,\\\"bottom\\\":5,\\\"onepiece\\\":2,\\\"shoes\\\":5,\\\"outer\\\":3,\\\"accessory\\\":2},\\\"excluded\\\":[{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000001\\\",\\\"category\\\":\\\"intimate\\\",\\\"reason\\\":\\\"category\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000002\\\",\\\"category\\\":\\\"intimate\\\",\\\"reason\\\":\\\"category\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000003\\\",\\\"category\\\":\\\"lounge\\\",\\\"reason\\\":\\\"category\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000004\\\",\\\"category\\\":\\\"lounge\\\",\\\"reason\\\":\\\"category\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000005\\\",\\\"category\\\":\\\"top\\\",\\\"reason\\\":\\\"archived\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000006\\\",\\\"category\\\":\\\"bottom\\\",\\\"reason\\\":\\\"optout\\\"}],\\\"counts\\\":{\\\"theoretical\\\":185,\\\"valid\\\":112,\\\"pending\\\":46,\\\"rejected\\\":27,\\\"hardRejected\\\":11,\\\"incomplete\\\":0,\\\"validFolded\\\":112,\\\"extOuter\\\":231,\\\"extAccessory\\\":224,\\\"tbs\\\":{\\\"theoretical\\\":175,\\\"valid\\\":103},\\\"os\\\":{\\\"theoretical\\\":10,\\\"valid\\\":9}},\\\"byStyle\\\":{\\\"otona\\\":{\\\"valid\\\":54,\\\"pending\\\":35,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000002\\\",\\\"score\\\":96},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":95.9},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000003,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000002\\\",\\\"score\\\":95.2}]},\\\"cityboy\\\":{\\\"valid\\\":51,\\\"pending\\\":25,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":92.8},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000004,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":92.6},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":91.9}]},\\\"minimal\\\":{\\\"valid\\\":72,\\\"pending\\\":38,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000004,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":96.4},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000006\\\",\\\"score\\\":96.4},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000004,4b000000-0000-4000-8000-000000000007\\\",\\\"score\\\":95.6}]},\\\"oldmoney\\\":{\\\"valid\\\":48,\\\"pending\\\":37,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000002\\\",\\\"score\\\":96},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":96},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000001,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":95.6}]},\\\"outdoor\\\":{\\\"valid\\\":33,\\\"pending\\\":26,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000006\\\",\\\"score\\\":96.4},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000006,56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000005\\\",\\\"score\\\":95.1},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000006\\\",\\\"score\\\":94.6}]},\\\"smart\\\":{\\\"valid\\\":60,\\\"pending\\\":40,\\\"best\\\":[{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":95.7},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000001\\\",\\\"score\\\":95.6},{\\\"sig\\\":\\\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000001,56000000-0000-4000-8000-000000000003\\\",\\\"score\\\":95.6}]}},\\\"perGarment\\\":{\\\"4b000000-0000-4000-8000-000000000001\\\":{\\\"valid\\\":19,\\\"pending\\\":5},\\\"4b000000-0000-4000-8000-000000000002\\\":{\\\"valid\\\":19,\\\"pending\\\":4},\\\"4b000000-0000-4000-8000-000000000003\\\":{\\\"valid\\\":18,\\\"pending\\\":4},\\\"50000000-0000-4000-8000-000000000001\\\":{\\\"valid\\\":0,\\\"pending\\\":24},\\\"56000000-0000-4000-8000-000000000001\\\":{\\\"valid\\\":16,\\\"pending\\\":4},\\\"56000000-0000-4000-8000-000000000004\\\":{\\\"valid\\\":16,\\\"pending\\\":3},\\\"56000000-0000-4000-8000-000000000008\\\":{\\\"valid\\\":15,\\\"pending\\\":2},\\\"4b000000-0000-4000-8000-000000000004\\\":{\\\"valid\\\":28,\\\"pending\\\":5},\\\"4b000000-0000-4000-8000-000000000005\\\":{\\\"valid\\\":29,\\\"pending\\\":5},\\\"50000000-0000-4000-8000-000000000002\\\":{\\\"valid\\\":0,\\\"pending\\\":27},\\\"56000000-0000-4000-8000-000000000002\\\":{\\\"valid\\\":27,\\\"pending\\\":5},\\\"56000000-0000-4000-8000-000000000005\\\":{\\\"valid\\\":19,\\\"pending\\\":4},\\\"57000000-0000-4000-8000-000000000001\\\":{\\\"valid\\\":5,\\\"pending\\\":0},\\\"57000000-0000-4000-8000-000000000002\\\":{\\\"valid\\\":4,\\\"pending\\\":0},\\\"4b000000-0000-4000-8000-000000000006\\\":{\\\"valid\\\":26,\\\"pending\\\":10},\\\"4b000000-0000-4000-8000-000000000007\\\":{\\\"valid\\\":24,\\\"pending\\\":11},\\\"56000000-0000-4000-8000-000000000003\\\":{\\\"valid\\\":23,\\\"pending\\\":10},\\\"56000000-0000-4000-8000-000000000006\\\":{\\\"valid\\\":23,\\\"pending\\\":7},\\\"56000000-0000-4000-8000-000000000009\\\":{\\\"valid\\\":16,\\\"pending\\\":8},\\\"56000000-0000-4000-8000-000000000007\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":80},\\\"57000000-0000-4000-8000-000000000003\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":96},\\\"57000000-0000-4000-8000-000000000004\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":55},\\\"57000000-0000-4000-8000-000000000005\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":112},\\\"57000000-0000-4000-8000-000000000006\\\":{\\\"valid\\\":0,\\\"pending\\\":0,\\\"ext\\\":112}},\\\"topItems\\\":[{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000005\\\",\\\"valid\\\":29},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000004\\\",\\\"valid\\\":28},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000002\\\",\\\"valid\\\":27},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000006\\\",\\\"valid\\\":26},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000007\\\",\\\"valid\\\":24},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000003\\\",\\\"valid\\\":23}],\\\"quickFill\\\":[{\\\"id\\\":\\\"50000000-0000-4000-8000-000000000002\\\",\\\"missing\\\":[\\\"fit\\\",\\\"seasons\\\"],\\\"pending\\\":27},{\\\"id\\\":\\\"50000000-0000-4000-8000-000000000001\\\",\\\"missing\\\":[\\\"subcategory\\\",\\\"fit\\\",\\\"seasons\\\",\\\"formality\\\"],\\\"pending\\\":24}]}\")",
+        "✓ recommend identical (got [\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000004,4b000000-0000-4000-8000-000000000006\",\"top-bottom-shoes|56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000006\",\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000002\",\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000001,56000000-0000-4000-8000-000000000003\",\"onepiece-shoes|56000000-0000-4000-8000-000000000009,57000000-0000-4000-8000-000000000001\",\"onepiece-shoes|56000000-0000-4000-8000-000000000003,57000000-0000-4000-8000-000000000002\"], want [\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000004,4b000000-0000-4000-8000-000000000006\",\"top-bottom-shoes|56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000006\",\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,4b000000-0000-4000-8000-000000000007,56000000-0000-4000-8000-000000000002\",\"top-bottom-shoes|4b000000-0000-4000-8000-000000000005,56000000-0000-4000-8000-000000000001,56000000-0000-4000-8000-000000000003\",\"onepiece-shoes|56000000-0000-4000-8000-000000000009,57000000-0000-4000-8000-000000000001\",\"onepiece-shoes|56000000-0000-4000-8000-000000000003,57000000-0000-4000-8000-000000000002\"])",
+        "✓ gap suggestions identical (got [], want [])"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 30
+    },
+    {
+      "id": "E17",
+      "name": "no forced purchase",
+      "checks": [
+        "✓ case A, 日系大人系: noPurchaseNeeded",
+        "✓ no suggestions (got 0, want 0)",
+        "✓ message: 「日系大人系」的核心特徵都已具備，且已有 16 套有效穿搭。目前不需要額外購買。"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 7
+    },
+    {
+      "id": "E18",
+      "name": "existing substitutes come before purchases",
+      "checks": [
+        "✓ archived blazer offered as substitute",
+        "✓ no tailored-outer purchase while a substitute exists"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "E19",
+      "name": "candidates: no duplicates, not similar to owned",
+      "checks": [
+        "✓ unique category+sub-category (got 0, want 0)",
+        "✓ no suggestion equivalent to an owned piece",
+        "✓ ranked by improvement"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 10
+    },
+    {
+      "id": "E20",
+      "name": "wishlist never counts as inventory; inputs not mutated",
+      "checks": [
+        "✓ analysis unchanged after simulation (got 112, want 112)",
+        "✓ garment input not mutated (got \"[{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"tshirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"白色\\\",\\\"hex\\\":\\\"#F7F6F2\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"shirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"淺藍\\\",\\\"hex\\\":\\\"#A9BDD0\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000003\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K3\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"knit\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"米白\\\",\\\"hex\\\":\\\"#ECE5D5\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"羊毛\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000004\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K4\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"wide\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"聚酯纖維\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000005\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K5\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"chinos\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"卡其\\\",\\\"hex\\\":\\\"#B0A184\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000006\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K6\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"sneakers\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"白色\\\",\\\"hex\\\":\\\"#F7F6F2\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000007\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K7\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"loafers\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"onepiece\\\",\\\"subcategory\\\":\\\"shirtdress\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"米白\\\",\\\"hex\\\":\\\"#ECE5D5\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"onepiece\\\",\\\"subcategory\\\":\\\"knitdress\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"針織\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000003\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W3\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"outer\\\",\\\"subcategory\\\":\\\"coat\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"駝色\\\",\\\"hex\\\":\\\"#B58C5E\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"羊毛\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000004\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W4\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"outer\\\",\\\"subcategory\\\":\\\"blazer\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"海軍藍\\\",\\\"hex\\\":\\\"#2F3B52\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"羊毛\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"輕正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000005\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W5\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"accessory\\\",\\\"subcategory\\\":\\\"bag\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000006\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W6\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"accessory\\\",\\\"subcategory\\\":\\\"watch\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"銀色\\\",\\\"hex\\\":\\\"#BFC1C2\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"intimate\\\",\\\"subcategory\\\":\\\"bra\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"裸膚\\\",\\\"hex\\\":\\\"#D8B9A0\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":false,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"intimate\\\",\\\"subcategory\\\":\\\"briefs\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":false,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000003\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X3\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"lounge\\\",\\\"subcategory\\\":\\\"pajamas\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"淺灰\\\",\\\"hex\\\":\\\"#C9C9C4\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000004\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X4\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"lounge\\\",\\\"subcategory\\\":\\\"loungepants\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"灰色\\\",\\\"hex\\\":\\\"#8E8F8B\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000005\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X5\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"tshirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"archived\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000006\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X6\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"jeans\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"丹寧\\\",\\\"hex\\\":\\\"#526070\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":true,\\\"overridden\\\":true},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"50000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"P1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"other\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"灰色\\\",\\\"hex\\\":\\\"#8E8F8B\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":null,\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"50000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"P2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"skirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"polo\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"海軍藍\\\",\\\"hex\\\":\\\"#2F3B52\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"針織\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"輕正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"slacks\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"炭灰\\\",\\\"hex\\\":\\\"#55585A\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"羊毛\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"輕正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000003\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V3\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"leather\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"深棕\\\",\\\"hex\\\":\\\"#5A4030\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"輕正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000004\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V4\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"sporttop\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"聚酯纖維\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"夏\\\"],\\\"formality\\\":\\\"運動\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000005\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V5\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"joggers\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"軍綠\\\",\\\"hex\\\":\\\"#6B7256\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"尼龍\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"運動\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000006\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V6\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"running\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"灰色\\\",\\\"hex\\\":\\\"#8E8F8B\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"尼龍\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"運動\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000007\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V7\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"outer\\\",\\\"subcategory\\\":\\\"shell\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"尼龍\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000008\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V8\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"tshirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"多色\\\",\\\"hex\\\":\\\"#B19B80\\\",\\\"multi\\\":true},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"圖案／文字\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000009\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V9\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"heels\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"}]\", want \"[{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"tshirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"白色\\\",\\\"hex\\\":\\\"#F7F6F2\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"shirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"淺藍\\\",\\\"hex\\\":\\\"#A9BDD0\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000003\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K3\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"knit\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"米白\\\",\\\"hex\\\":\\\"#ECE5D5\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"羊毛\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000004\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K4\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"wide\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"聚酯纖維\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000005\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K5\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"chinos\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"卡其\\\",\\\"hex\\\":\\\"#B0A184\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000006\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K6\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"sneakers\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"白色\\\",\\\"hex\\\":\\\"#F7F6F2\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"4b000000-0000-4000-8000-000000000007\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"K7\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"loafers\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"onepiece\\\",\\\"subcategory\\\":\\\"shirtdress\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"米白\\\",\\\"hex\\\":\\\"#ECE5D5\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"onepiece\\\",\\\"subcategory\\\":\\\"knitdress\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"針織\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000003\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W3\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"outer\\\",\\\"subcategory\\\":\\\"coat\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"駝色\\\",\\\"hex\\\":\\\"#B58C5E\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"羊毛\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000004\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W4\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"outer\\\",\\\"subcategory\\\":\\\"blazer\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"海軍藍\\\",\\\"hex\\\":\\\"#2F3B52\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"羊毛\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"輕正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000005\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W5\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"accessory\\\",\\\"subcategory\\\":\\\"bag\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"57000000-0000-4000-8000-000000000006\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"W6\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"accessory\\\",\\\"subcategory\\\":\\\"watch\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"銀色\\\",\\\"hex\\\":\\\"#BFC1C2\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"intimate\\\",\\\"subcategory\\\":\\\"bra\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"裸膚\\\",\\\"hex\\\":\\\"#D8B9A0\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":false,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"intimate\\\",\\\"subcategory\\\":\\\"briefs\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":false,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000003\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X3\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"lounge\\\",\\\"subcategory\\\":\\\"pajamas\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"淺灰\\\",\\\"hex\\\":\\\"#C9C9C4\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000004\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X4\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"lounge\\\",\\\"subcategory\\\":\\\"loungepants\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"灰色\\\",\\\"hex\\\":\\\"#8E8F8B\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000005\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X5\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"tshirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"archived\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"58000000-0000-4000-8000-000000000006\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"X6\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"jeans\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"丹寧\\\",\\\"hex\\\":\\\"#526070\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":false,\\\"includeInTryOn\\\":true,\\\"overridden\\\":true},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"50000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"P1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"other\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"灰色\\\",\\\"hex\\\":\\\"#8E8F8B\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":null,\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"50000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"P2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"skirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"\\\",\\\"thickness\\\":null,\\\"seasons\\\":[],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000001\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V1\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"polo\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"海軍藍\\\",\\\"hex\\\":\\\"#2F3B52\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"針織\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"輕正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000002\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V2\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"slacks\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"炭灰\\\",\\\"hex\\\":\\\"#55585A\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"羊毛\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"輕正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000003\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V3\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"leather\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"深棕\\\",\\\"hex\\\":\\\"#5A4030\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"輕正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000004\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V4\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"sporttop\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"合身\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"聚酯纖維\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"夏\\\"],\\\"formality\\\":\\\"運動\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000005\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V5\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"bottom\\\",\\\"subcategory\\\":\\\"joggers\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"軍綠\\\",\\\"hex\\\":\\\"#6B7256\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"尼龍\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"運動\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000006\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V6\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"running\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"灰色\\\",\\\"hex\\\":\\\"#8E8F8B\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"尼龍\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"運動\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000007\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V7\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"outer\\\",\\\"subcategory\\\":\\\"shell\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"尼龍\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000008\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V8\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"top\\\",\\\"subcategory\\\":\\\"tshirt\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"多色\\\",\\\"hex\\\":\\\"#B19B80\\\",\\\"multi\\\":true},\\\"secondaryColors\\\":[],\\\"fit\\\":\\\"寬鬆\\\",\\\"length\\\":null,\\\"pattern\\\":\\\"圖案／文字\\\",\\\"material\\\":\\\"棉\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":null,\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"},{\\\"id\\\":\\\"56000000-0000-4000-8000-000000000009\\\",\\\"profileId\\\":\\\"11111111-1111-4111-8111-111111111111\\\",\\\"label\\\":\\\"V9\\\",\\\"name\\\":\\\"\\\",\\\"category\\\":\\\"shoes\\\",\\\"subcategory\\\":\\\"heels\\\",\\\"primaryColor\\\":{\\\"name\\\":\\\"黑色\\\",\\\"hex\\\":\\\"#2A2B29\\\"},\\\"secondaryColors\\\":[],\\\"fit\\\":null,\\\"length\\\":null,\\\"pattern\\\":\\\"素色\\\",\\\"material\\\":\\\"皮革\\\",\\\"thickness\\\":null,\\\"seasons\\\":[\\\"春\\\",\\\"夏\\\",\\\"秋\\\",\\\"冬\\\"],\\\"formality\\\":\\\"正式\\\",\\\"styleTags\\\":[],\\\"status\\\":\\\"active\\\",\\\"price\\\":null,\\\"analysis\\\":{\\\"includeInOutfits\\\":true,\\\"includeInTryOn\\\":true,\\\"overridden\\\":false},\\\"createdAt\\\":\\\"2026-01-01T00:00:00.000Z\\\",\\\"updatedAt\\\":\\\"2026-01-01T00:00:00.000Z\\\"}]\")",
+        "✓ simulation reports after ≥ before"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 5
+    },
+    {
+      "id": "E21",
+      "name": "season filter",
+      "checks": [
+        "✓ 秋冬 knit dress excluded in summer",
+        "✓ unknown-season piece never valid under a season filter",
+        "✓ summer results never use the 秋冬 dress"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 4
+    },
+    {
+      "id": "E22",
+      "name": "occasion filter",
+      "checks": [
+        "✓ no running shoes / joggers for 正式場合",
+        "✓ no formal heels for 運動"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 5
+    },
+    {
+      "id": "E23",
+      "name": "re-recommend: excludes seen, deterministic paging",
+      "checks": [
+        "✓ page 2 has no repeats",
+        "✓ same input → same page (got [\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000006\",\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000003\",\"onepiece-shoes|4b000000-0000-4000-8000-000000000007,57000000-0000-4000-8000-000000000001\",\"top-bottom-shoes|4b000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000006\"], want [\"top-bottom-shoes|4b000000-0000-4000-8000-000000000001,4b000000-0000-4000-8000-000000000005,4b000000-0000-4000-8000-000000000006\",\"top-bottom-shoes|4b000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000002,56000000-0000-4000-8000-000000000003\",\"onepiece-shoes|4b000000-0000-4000-8000-000000000007,57000000-0000-4000-8000-000000000001\",\"top-bottom-shoes|4b000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000004,56000000-0000-4000-8000-000000000006\"])",
+        "✓ exhausted explained: 已經看過所有符合條件的組合。可以清除已看過的紀錄，或調整條件。",
+        "✓ each result has reasons and a score"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 19
+    },
+    {
+      "id": "E24",
+      "name": "cost per new outfit never NaN / Infinity",
+      "checks": [
+        "✓ unknown price → null (有 1 件未填價格，無法計算每套成本)",
+        "✓ Δ = 0 → null with explanation",
+        "✓ zero price stays finite",
+        "✓ similar-owned warning for a duplicate bag"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 3
+    },
+    {
+      "id": "E25",
+      "name": "hard rules: season & occasion conflicts",
+      "checks": [
+        "✓ summer camisole + 秋冬 skirt (got \"season\", want \"season\")",
+        "✓ joggers + formal heels (got \"occasion\", want \"occasion\")"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 0
+    },
+    {
+      "id": "E26",
+      "name": "colour rules never reject only because colours differ",
+      "checks": [
+        "✓ navy + camel + white scores 92",
+        "✓ high-chroma complementary scored with caution (68)",
+        "✓ two patterned pieces → caution"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 0
+    },
+    {
+      "id": "E27",
+      "name": "saved outfits: incomplete / needs-adjust / accessory conflict are not valid",
+      "checks": [
+        "✓ complete outfit evaluated (valid, 92.8)",
+        "✓ missing bottom (got \"incomplete\", want \"incomplete\")",
+        "✓ two bags (got \"needsAdjust\", want \"needsAdjust\")",
+        "✓ removed items (got \"needsAdjust\", want \"needsAdjust\")",
+        "✓ wrong category in slot (got \"incomplete\", want \"incomplete\")"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "E28",
+      "name": "performance: 100 / 200 garments",
+      "checks": [
+        "✓ 100 garments analyze < 2 s (87 ms)",
+        "✓ 100: recommend & gaps produce results",
+        "✓ 200: recommend & gaps produce results"
+      ],
+      "ok": true,
+      "notes": [
+        "100 garments: analyze 87 ms, recommend 63 ms, gaps 266 ms (theoretical 11370, valid 9897)",
+        "200 garments: analyze 582 ms, recommend 413 ms, gaps 935 ms (theoretical 90480, valid 74339)"
+      ],
+      "ms": 2346
+    },
+    {
+      "id": "F01",
+      "name": "focus 日系大人系: no candidate that only helps other styles (grey running shoes)",
+      "checks": [
+        "✓ 灰色慢跑鞋 not suggested (深棕短靴、米白平底鞋、深棕皮鞋、黑色樂福鞋、白色簡約休閒鞋)",
+        "✓ every suggestion improves the target style (Δ target > 0 or fills a core feature)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "F02",
+      "name": "focus mode examples are valid in the target style",
+      "checks": [
+        "✓ 15 examples, 0 not valid in 日系大人系"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "F03",
+      "name": "no focus: whole-wardrobe optimisation still works",
+      "checks": [
+        "✓ suggestions without focus (6)",
+        "✓ no target delta in all-styles mode",
+        "✓ ranked by whole-wardrobe improvement"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "F04",
+      "name": "target-style Δ equals an independent recount",
+      "checks": [
+        "✓ 深棕短靴: Δ target = recount (got 3, want 3)",
+        "✓ 米白平底鞋: Δ target = recount (got 3, want 3)",
+        "✓ 深棕皮鞋: Δ target = recount (got 3, want 3)",
+        "✓ 黑色樂福鞋: Δ target = recount (got 3, want 3)",
+        "✓ 白色簡約休閒鞋: Δ target = recount (got 3, want 3)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "F05",
+      "name": "outer: core-feature improvement and base Δ are reported separately",
+      "checks": [
+        "✓ an outer is suggested (駝色長大衣)",
+        "✓ outer adds 0 base outfits to the target style (got 0, want 0)",
+        "✓ extension Δ reported separately (14)",
+        "✓ core-feature completion rises"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "F06",
+      "name": "hidden top / shoes: simulation = real addition",
+      "checks": [
+        "✓ hide top + tee-white: simulated 0 = real 0 (got 0, want 0)",
+        "✓ tee-white reported as not participating (hidden) (got \"hidden\", want \"hidden\")",
+        "✓ hide shoes + sneakers-white: simulated 0 = real 0 (got 0, want 0)",
+        "✓ sneakers-white reported as not participating (hidden) (got \"hidden\", want \"hidden\")",
+        "✓ hide top + wide-black: simulated 0 = real 0 (got 0, want 0)",
+        "✓ case C, hidden one-pieces + loafers: simulated 30 = real 30 (got 30, want 30)",
+        "✓ non-trivial (the candidate adds outfits)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 4
+    },
+    {
+      "id": "F07",
+      "name": "capsule + season + occasion: simulation = real addition (candidate assumed added to the capsule)",
+      "checks": [
+        "✓ loafers-black {\"season\":\"夏\",\"occasion\":\"通勤\"}: simulated = real (got 18, want 18)",
+        "✓ capsule assumption reported (got \"43415000-0000-4000-8000-000000000002\", want \"43415000-0000-4000-8000-000000000002\")",
+        "✓ shirt-white-relaxed {\"season\":\"夏\"}: simulated = real (got 18, want 18)",
+        "✓ capsule assumption reported (got \"43415000-0000-4000-8000-000000000002\", want \"43415000-0000-4000-8000-000000000002\")",
+        "✓ boots-brown {\"season\":\"夏\",\"occasion\":\"通勤\"}: simulated = real (got 12, want 12)",
+        "✓ capsule assumption reported (got \"43415000-0000-4000-8000-000000000002\", want \"43415000-0000-4000-8000-000000000002\")",
+        "✓ blouse-ivory {\"occasion\":\"正式場合\"}: simulated = real (got 18, want 18)",
+        "✓ capsule assumption reported (got \"43415000-0000-4000-8000-000000000002\", want \"43415000-0000-4000-8000-000000000002\")"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 3
+    },
+    {
+      "id": "F08",
+      "name": "a winter-only item does not block reasonable summer suggestions",
+      "checks": [
+        "✓ winter blazer is not offered as a summer substitute",
+        "✓ not a substitute in style completion",
+        "✓ summer suggestions still produced (米白平底鞋、黑色樂福鞋、白色寬版襯衫、象牙白絲質女衫、米色百褶中長裙、黑色素面長袖上衣)",
+        "✓ archived winter blazer is not a summer substitute either"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "F09",
+      "name": "an archived but suitable item is suggested for reactivation first",
+      "checks": [
+        "✓ reactivation suggested (重新啟用（取消封存）)",
+        "✓ re-evaluated compatibility (Δ 0, ext 5)",
+        "✓ no outer purchase while the owned blazer covers it"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "F10",
+      "name": "the same gap item via wishlist and gap entry is counted once",
+      "checks": [
+        "✓ gap alone = wish alone = both together (got [9,9,9], want [9,9,9])",
+        "✓ one candidate, one price (got [1,590,1], want [1,590,1])",
+        "✓ the same wish twice counts once (got [1,9], want [1,9])"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 2
+    },
+    {
+      "id": "F11",
+      "name": "two genuinely different similar items are simulated together",
+      "checks": [
+        "✓ both kept (got 2, want 2)",
+        "✓ joint Δ = recount with both (got 18, want 18)",
+        "✓ both prices (got 1180, want 1180)",
+        "✓ similarity warning (not a merge)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 1
+    },
+    {
+      "id": "F12",
+      "name": "noPurchaseNeeded, message and suggestions are always consistent",
+      "checks": [
+        "✓ 70 scenarios consistent ()"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 124
+    },
+    {
+      "id": "HA",
+      "name": "hand case A: 日系大人系 + 日系極簡",
+      "checks": [
+        "✓ expected good: A1+A4+A7 in otona",
+        "✓ expected good: A1+A5+A7 in otona",
+        "✓ expected good: A2+A4+A8 in minimal",
+        "✓ expected good: A1+A4+A7 in minimal",
+        "✓ expected bad: A10+A5+A11 overall (rejected)",
+        "✓ expected bad: A10+A6+A11 in otona (rejected)",
+        "✓ expected bad: A10+A6+A11 in minimal (rejected)",
+        "✓ expected bad: A10+A5+A8 in minimal (rejected)",
+        "✓ top otona result A2+A5+A7 ∈ expected set",
+        "✓ gap: no purchase needed",
+        "✓ simulation Δ = independent recount (got 9, want 9)",
+        "✓ A: new tee adds ≥ 4 (9)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 7
+    },
+    {
+      "id": "HB",
+      "name": "hand case B: City Boy + Smart Casual",
+      "checks": [
+        "✓ expected good: B1+B4+B7 in cityboy",
+        "✓ expected good: B2+B6+B7 in cityboy",
+        "✓ expected good: B3+B5+B8 in smart",
+        "✓ expected good: B1+B5+B8 in smart",
+        "✓ expected bad: B2+B6+B7 in smart (rejected)",
+        "✓ expected bad: B3+B5+B8 in cityboy (rejected)",
+        "✓ top smart result B1+B5+B8 ∈ expected set",
+        "✓ gap first suggestion 駝色長大衣 matches expectation",
+        "✓ simulation Δ = independent recount (got 0, want 0)",
+        "✓ B: outer adds 0 base outfits (got 0, want 0)",
+        "✓ B: Smart Casual completion rises"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 6
+    },
+    {
+      "id": "HC",
+      "name": "hand case C: 裙裝、洋裝與女裝單品",
+      "checks": [
+        "✓ expected good: C8+C10 in otona",
+        "✓ expected good: C2+C4+C10 in otona",
+        "✓ expected good: C7+C11 in oldmoney",
+        "✓ expected good: C1+C4+C10 in oldmoney",
+        "✓ expected bad: C3+C5+C10 overall (rejected)",
+        "✓ expected bad: C1+C14+C11 overall (rejected)",
+        "✓ expected bad: C9+C12 in minimal (rejected)",
+        "✓ expected bad: C3+C6+C11 in otona (rejected)",
+        "✓ top otona result C2+C5+C10 ∈ expected set",
+        "✓ gap first suggestion 黑色機能防風外套 matches expectation",
+        "✓ simulation Δ = independent recount (got 12, want 12)",
+        "✓ C: Δ includes one-piece outfits (3)"
+      ],
+      "ok": true,
+      "notes": [],
+      "ms": 7
+    }
+  ]
+}

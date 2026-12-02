@@ -19,6 +19,7 @@ const P = {
   rotl: '<path d="M4 5v5h5"/><path d="M5 10a8 8 0 1 1 2 6"/>',
   rotr: '<path d="M20 5v5h-5"/><path d="M19 10a8 8 0 1 0-2 6"/>',
   crop: '<path d="M7 3v14h14M3 7h14v14"/>',
+  dropper: '<path d="M16.5 3.5l4 4-2.2 2.2-4-4zM14.3 5.7L5 15v4h4l9.3-9.3M5 19l-2 2"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',

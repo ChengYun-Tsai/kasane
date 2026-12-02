@@ -1,8 +1,8 @@
-/* KASANE. service worker — Phase 5 v0.2
+/* KASANE. service worker — Phase 5.1
  * Scope: the folder this file lives in (registered with scope './'), so other apps on the same
  * GitHub Pages origin are never intercepted. Cache names are prefixed "kasane-wardrobe-shell-"
  * and only those caches are ever deleted. IndexedDB (user data) is never touched by updates. */
-const VERSION = '0.5.1';
+const VERSION = '0.5.2';
 const PREFIX = 'kasane-wardrobe-shell-';
 const CACHE = PREFIX + VERSION;
 const SHELL = [
@@ -34,6 +34,11 @@ const SHELL = [
   './js/engine/client.js',
   './js/engine/worker.js',
   './js/smartimg.js',
+  './js/styleestimate.js',
+  './js/zhtw.js',
+  './js/vendor/opencc-data/STCharacters.js',
+  './js/vendor/opencc-data/TWVariants.js',
+  './js/vendor/opencc-data/TWPhrases.js',
   './js/urlimport.js',
   './js/today.js',
   './js/inspire.js',

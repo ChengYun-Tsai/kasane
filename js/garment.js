@@ -5,12 +5,14 @@ import { esc, toast, nowISO, uid, storageErrorMessage, fmtPrice, fmtDate, fmtByt
 import {
   CATEGORIES, CAT_BY_KEY, catLabel, subsOf, subLabel, sizeFieldsFor, SIZE_FIELDS, COLORS, MULTI_COLOR,
   SEASONS, FITS, LENGTHS, PATTERNS, THICKNESS, FORMALITY, MATERIAL_SUGGEST, DEFAULT_STYLES, LIMITS,
-  normaliseGarment, defaultAnalysis, autoName, displayName, outfitRefs, slotAccepts, accessoryConflicts, OUTFIT_SLOTS,
+  normaliseGarment, normaliseImageEdit, defaultAnalysis, autoName, displayName, outfitRefs, slotAccepts, accessoryConflicts, OUTFIT_SLOTS,
 } from './models.js';
-import { decodeFile, decodeBlob, buildGarmentAssets, assetToBlob, ImageError, MAIN_MAX } from './image.js';
+import { decodeFile, decodeBlob, buildGarmentAssets, buildOriginalAsset, buildCutoutAsset, sampleColor, assetToBlob, ImageError, MAIN_MAX } from './image.js';
 import { createCropEditor, ASPECTS } from './editor.js';
 import { openDialog, confirmDialog, icon, colorDot, chipsHtml } from './ui.js';
-import { removeBackground, recognize, suggestionsHtml } from './smartimg.js';
+import { removeBackground } from './smartimg.js';
+import { estimateStyles, estimateHtml } from './styleestimate.js';
+import { nearestPalette, rgbToLab, hexToRgb } from './ai/vision.js';
 import { openUrlImport } from './urlimport.js';
 
 const ACCEPT = 'image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,image/avif,.heic,.heif,.jpg,.jpeg,.png,.webp';
@@ -47,6 +49,7 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
     formality: src ? src.formality || null : null,
     seasons: src ? [...(src.seasons || [])] : [],
     styleTags: src ? [...(src.styleTags || [])] : [],
+    styleRejected: garment ? [...(garment.styleRejected || [])] : [],
     sizes: garment ? { ...garment.sizes } : {},
     analysis: garment ? { ...garment.analysis } : defaultAnalysis(initialCat),
     sourceType: garment ? garment.sourceType : null,
@@ -57,7 +60,10 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
       if (c && c.custom && !d.customColors.some((x) => x.hex === c.hex && x.name === c.name)) d.customColors.push(c);
     }
   }
-  const img = { mode: garment ? 'existing' : 'none', decoded: null, editor: null, original: null, seg: null, sugg: null };
+  // decoded: working image (may be the background-removed version); original: the photo before background removal
+  // (set only while a cut-out is in use). source: where the original comes from — 'new' upload, the saved original
+  // 'asset', or a 'legacy' garment saved before originals were kept (its current image becomes the original).
+  const img = { mode: garment ? 'existing' : 'none', decoded: null, editor: null, original: null, seg: null, source: null, cutoutKept: false, editInit: null };
   let dirty = false;
   const touch = () => { dirty = true; };
 
@@ -72,7 +78,6 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
       <div class="fhead"><span class="eyebrow">Step 1</span><h3>衣物圖片 <em class="req">必填</em></h3></div>
       <div id="g-img" class="img-zone"></div>
       <p class="field-error" id="err-image" role="alert"></p>
-      <div id="g-aisugg"></div>
       <input type="file" id="in-camera" accept="image/*" capture="environment" hidden>
       <input type="file" id="in-library" accept="image/*" hidden>
       <input type="file" id="in-upload" accept="${ACCEPT}" hidden>
@@ -83,7 +88,11 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
       <div class="fhead"><span class="eyebrow">Step 2</span><h3>基本資料</h3></div>
       <div class="field"><label>衣物類別 <em class="req">必填</em></label><div id="g-cat"></div><p class="field-error" id="err-category" role="alert"></p></div>
       <div class="field" id="g-sub-wrap"></div>
-      <div class="field"><label>主要顏色 <em class="req">必填</em></label><div id="g-pcolor"></div><p class="field-error" id="err-primaryColor" role="alert"></p></div>
+      <div class="field color-field"><label>主要顏色 <em class="req">必填</em></label>
+        <div class="btns color-tools"><button type="button" data-act="pickopen" id="g-pickbtn" aria-expanded="false">${icon('dropper')}從照片吸取顏色</button></div>
+        <div id="g-picker" class="picker" hidden></div>
+        <div id="g-pcolor"></div><p class="field-error" id="err-primaryColor" role="alert"></p></div>
+      <div class="field"><label>次要顏色 <span class="opt">選填，最多 4 個</span></label><div id="g-scolor"></div></div>
       <div class="field"><label for="g-name">衣物名稱 <span class="opt">選填</span></label>
         <input id="g-name" name="name" maxlength="${LIMITS.name}" value="${esc(src ? src.name || '' : '')}" placeholder="">
         <span class="hint" id="g-name-hint"></span></div>
@@ -93,9 +102,18 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
         <p class="field-error" id="err-sourceUrl" role="alert"></p></div>
     </section>
 
+    <section class="fsec est-sec">
+      <div class="fhead"><span class="eyebrow">Style</span><h3>適合的風格 <span class="opt">KASANE. 自動推估</span></h3></div>
+      <div id="g-est"></div>
+      <details class="est-manual"><summary>手動修正（選填）</summary>
+        <div class="field"><label>我確認的風格標籤 <span class="opt">可複選，不必填寫</span></label><div id="g-styles"></div>
+          <div class="inline-add"><input id="g-newtag" maxlength="${LIMITS.tag}" placeholder="自訂標籤"><button type="button" data-act="addtag">${icon('plus')}加入</button></div>
+          <p class="hint">手動標籤會和推估分開保存。六種風格名稱的標籤也會作為穿搭分析的參考（沿用 Phase 4 規則）。</p></div>
+      </details>
+    </section>
+
     <details class="fsec more" ${editing || pf ? 'open' : ''}>
       <summary><span><span class="eyebrow">Optional</span><h3>進階資料</h3></span><span class="muted">選填，可日後再補</span></summary>
-      <div class="field"><label>次要顏色 <span class="opt">最多 4 個</span></label><div id="g-scolor"></div></div>
       <div class="grid2">
         <div class="field"><label for="g-brand">品牌</label><input id="g-brand" name="brand" maxlength="${LIMITS.brand}" value="${esc(garment ? garment.brand : '')}"></div>
         <div class="field"><label for="g-price">購買價格（NT$）</label><input id="g-price" name="price" inputmode="decimal" maxlength="14" value="${src && src.price !== null && src.price !== undefined ? esc(src.price) : ''}"><p class="field-error" id="err-price" role="alert"></p></div>
@@ -109,8 +127,6 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
       <div class="field"><label>厚薄程度</label><div id="g-thickness"></div></div>
       <div class="field"><label>適用季節 <span class="opt">可複選</span></label><div id="g-seasons"></div></div>
       <div class="field"><label>正式程度</label><div id="g-formality"></div></div>
-      <div class="field"><label>風格標籤 <span class="opt">可複選</span></label><div id="g-styles"></div>
-        <div class="inline-add"><input id="g-newtag" maxlength="${LIMITS.tag}" placeholder="自訂標籤"><button type="button" data-act="addtag">${icon('plus')}加入</button></div></div>
       <div class="field"><label for="g-notes">備註</label><textarea id="g-notes" name="notes" rows="3" maxlength="${LIMITS.note}">${esc(src ? src.notes || '' : '')}</textarea></div>
       <div class="field analysis-box"><label>穿搭分析設定</label><div id="g-analysis"></div></div>
     </details>
@@ -149,35 +165,35 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
         const res = await removeBackground(base.canvas);
         t.disabled = false;
         if (!h.open || gen !== S.gen || !res) return;
+        const keep = img.editor ? img.editor.state() : null;
         if (!img.original) img.original = img.decoded;
-        img.seg = { mask: res.mask, size: res.size };
+        img.seg = { mask: res.mask, size: res.size }; img.cutoutKept = false;
         img.decoded = { ...img.original, canvas: res.canvas, hasAlpha: true };
-        touch(); if (img.editor) img.editor.destroy(); renderEditor(); toast('已套用去背；可隨時還原原圖');
+        touch(); if (img.editor) img.editor.destroy(); renderEditor(keep); toast('已套用去背；原圖會保留，可隨時還原');
       },
-      aiundo: () => { if (!img.original) return; img.decoded = img.original; img.original = null; touch(); if (img.editor) img.editor.destroy(); renderEditor(); toast('已還原去背前的原圖'); },
-      aiid: async (t) => {
-        if (!img.decoded) return;
-        t.disabled = true;
-        const src = (img.original || img.decoded).canvas;
-        const r = await recognize(src, img.seg);
-        t.disabled = false;
-        if (!h.open || gen !== S.gen || !r) return;
-        img.sugg = r; renderSugg();
+      aiundo: () => {
+        if (!img.original) return;
+        const keep = img.editor ? img.editor.state() : null;
+        img.decoded = img.original; img.original = null; img.cutoutKept = false;
+        touch(); if (img.editor) img.editor.destroy(); renderEditor(keep); toast('已還原為原圖（未去背）');
       },
-      aiclose: () => { img.sugg = null; renderSugg(); },
-      aiapply: (t) => { applySugg([t.dataset.f], true); },
-      aiapplyall: () => { applySugg(['category', 'primaryColor'], false); },
-      recrop: () => recrop(),
-      keepimg: () => { if (img.editor) { img.editor.destroy(); img.editor = null; } img.decoded = null; img.mode = 'existing'; renderImage(); },
+      photoedit: () => enterEdit(),
+      photobg: async () => { if (await enterEdit()) { const b = root().querySelector('[data-act=aibg]'); if (b) b.click(); } },
+      photorestore: async () => { if (await enterEdit({ restore: true })) toast('已載入原圖；儲存後衣櫥會顯示未去背的照片'); },
+      pickopen: () => openPicker(),
+      pickclose: () => closePicker(),
+      pickuse: (t) => usePicked(t.dataset.v),
+      estreject: (t) => { toggleIn(d.styleRejected, t.dataset.v); touch(); renderEstimate(); },
+      keepimg: () => { if (img.editor) { img.editor.destroy(); img.editor = null; } img.decoded = null; img.original = null; img.source = null; img.cutoutKept = false; img.mode = 'existing'; closePicker(); renderImage(); },
       cat: (t) => {
         const v = t.dataset.v;
         if (d.category === v) return;
         d.category = v;
         if (!subsOf(v).some((s) => s.key === d.subcategory)) d.subcategory = null;
         if (!d.analysis.overridden) d.analysis = defaultAnalysis(v);
-        touch(); renderCat(); renderSub(); renderSizes(); renderAnalysis(); renderNameHint(); clearErr('category');
+        touch(); renderCat(); renderSub(); renderSizes(); renderAnalysis(); renderNameHint(); renderEstimate(); clearErr('category');
       },
-      pcolor: (t) => { d.primaryColor = colorFromBtn(t); touch(); renderColors(); renderNameHint(); clearErr('primaryColor'); },
+      pcolor: (t) => { d.primaryColor = colorFromBtn(t); touch(); renderColors(); renderNameHint(); renderEstimate(); clearErr('primaryColor'); },
       scolor: (t) => {
         const c = colorFromBtn(t);
         const i = d.secondaryColors.findIndex((x) => x.hex === c.hex && x.name === c.name);
@@ -188,9 +204,9 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
       },
       customcolor: (t) => toggleCustom(t.dataset.v),
       addcustom: (t) => addCustomColor(t.dataset.v),
-      single: (t) => { const k = t.dataset.k; d[k] = d[k] === t.dataset.v ? null : t.dataset.v; touch(); renderSingles(); },
+      single: (t) => { const k = t.dataset.k; d[k] = d[k] === t.dataset.v ? null : t.dataset.v; touch(); renderSingles(); renderEstimate(); },
       season: (t) => { toggleIn(d.seasons, t.dataset.v); touch(); renderSeasons(); },
-      tag: (t) => { toggleIn(d.styleTags, t.dataset.v); touch(); renderStyles(); },
+      tag: (t) => { toggleIn(d.styleTags, t.dataset.v); touch(); renderStyles(); renderEstimate(); },
       addtag: () => addTag(),
       analysisreset: () => { d.analysis = defaultAnalysis(d.category); touch(); renderAnalysis(); },
     },
@@ -239,8 +255,8 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
     try {
       const decoded = await decodeFile(file);
       if (!h.open || gen !== S.gen) return;
-      img.decoded = decoded; img.original = null; img.seg = null; img.sugg = null; renderSugg();
-      img.mode = 'editing';
+      img.decoded = decoded; img.original = null; img.seg = null; img.source = { kind: 'new' }; img.cutoutKept = false; img.editInit = null;
+      img.mode = 'editing'; closePicker();
       touch();
       renderEditor();
     } catch (e) {
@@ -253,21 +269,38 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
     }
   }
 
-  async function recrop() {
+  /**
+   * Open the photo editor for a saved garment: starts from the kept original (and the kept cut-out, when the
+   * garment uses one) with the saved rotation and crop. Garments saved before originals were kept start from
+   * their current image, which then becomes the original. restore: start from the original without the cut-out.
+   */
+  async function enterEdit({ restore = false } = {}) {
+    if (!garment) return false;
     zone.innerHTML = '<div class="img-loading" role="status"><span class="spinner"></span>載入原圖中…</div>';
     try {
-      const rec = await db.getAsset(pid, garment.imageAssetId);
+      const origId = garment.originalAssetId || garment.imageAssetId;
+      const rec = await db.getAsset(pid, origId);
       if (!rec) throw new ImageError('找不到原圖片', 'missing');
-      const decoded = await decodeBlob(assetToBlob(rec));
-      if (!h.open || gen !== S.gen) return;
-      img.decoded = decoded; img.mode = 'editing'; touch(); renderEditor();
+      const orig = await decodeBlob(assetToBlob(rec));
+      let cut = null;
+      if (!restore && garment.originalAssetId && garment.cutoutAssetId) {
+        const cr = await db.getAsset(pid, garment.cutoutAssetId);
+        if (cr) cut = await decodeBlob(assetToBlob(cr));
+      }
+      if (!h.open || gen !== S.gen) return false;
+      img.source = garment.originalAssetId ? { kind: 'asset', assetId: garment.originalAssetId } : { kind: 'legacy', assetId: garment.imageAssetId };
+      img.editInit = garment.originalAssetId && garment.imageEdit ? { rotation: garment.imageEdit.rotation, crop: garment.imageEdit.crop } : null;
+      if (cut) { img.original = orig; img.decoded = { ...cut, hasAlpha: true }; img.cutoutKept = true; } else { img.original = null; img.decoded = orig; img.cutoutKept = false; }
+      img.seg = null; img.mode = 'editing'; touch(); closePicker(); renderEditor(img.editInit);
+      return true;
     } catch (e) {
       toast(e.message || '無法載入圖片', 'error');
       img.mode = 'existing'; renderImage();
+      return false;
     }
   }
 
-  function renderEditor() {
+  function renderEditor(initial = null) {
     zone.innerHTML = `<div class="editor-wrap"><div class="crop-host"></div>
       <div class="editor-tools">
         <div class="btns">
@@ -277,45 +310,13 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
         </div>
         <div id="g-aspect"></div>
         <p class="hint" id="g-imginfo"></p>
-        <div class="btns ai-tools"><button type="button" data-act="aibg">${icon('image')}自動去背</button><button type="button" data-act="aiid">${icon('swap')}智慧辨識</button>${img.original ? '<button type="button" class="smalllink" data-act="aiundo">還原去背前原圖</button>' : ''}</div>
-        <p class="hint">${img.original ? '目前使用去背後的圖片（透明背景）。' : '自動去背與智慧辨識在本機執行，第一次使用需下載模型。'}</p>
-        <div class="btns"><button type="button" class="smalllink" data-act="replace">更換圖片</button>${garment ? '<button type="button" class="smalllink" data-act="keepimg">保留原圖片</button>' : ''}</div>
+        <div class="btns ai-tools"><button type="button" data-act="aibg">${icon('image')}${img.original ? '重新去背' : '自動去背（選用）'}</button>${img.original ? '<button type="button" data-act="aiundo">還原原圖</button>' : ''}</div>
+        <p class="hint">${img.original ? '目前使用去背後的圖片（透明背景）；原圖會一併保留。' : '目前使用原圖。去背不是必要步驟；需要時再按「自動去背」，在本機執行，第一次使用需下載模型。'}</p>
+        <div class="btns"><button type="button" class="smalllink" data-act="replace">更換圖片</button>${garment ? '<button type="button" class="smalllink" data-act="keepimg">取消照片編輯</button>' : ''}</div>
       </div></div>`;
-    img.editor = createCropEditor(zone.querySelector('.crop-host'), img.decoded.canvas);
+    img.editor = createCropEditor(zone.querySelector('.crop-host'), img.decoded.canvas, initial);
     renderAspect();
     updateInfo();
-  }
-  // ---------------------------- smart tools ----------------------------
-  const isFilled = (f) => {
-    if (f === 'category') return !!d.category;
-    if (f === 'primaryColor') return !!d.primaryColor;
-    if (f === 'pattern') return !!d.pattern;
-    return false;
-  };
-  function renderSugg() {
-    const el = root().querySelector('#g-aisugg');
-    if (el) el.innerHTML = img.sugg ? suggestionsHtml(img.sugg, isFilled) : '';
-  }
-  /** explicit: a single tapped field (low-confidence allowed); otherwise only high-confidence items. Never overwrites. */
-  function applySugg(fields, explicit) {
-    const sg = img.sugg; if (!sg) return;
-    const applied = [];
-    for (const f of fields) {
-      if (f === 'category' && sg.category.status === 'suggest' && !d.category) {
-        d.category = sg.category.category;
-        d.subcategory = sg.category.subcategory || null;
-        if (!d.analysis.overridden) d.analysis = defaultAnalysis(d.category);
-        applied.push('類別'); renderCat(); renderSub(); renderSizes(); renderAnalysis(); clearErr('category');
-      } else if (f === 'primaryColor' && sg.color && !d.primaryColor && (explicit || sg.color.confidence === 'high')) {
-        d.primaryColor = { name: sg.color.primary.name, hex: sg.color.primary.hex, ...(sg.color.primary.multi ? { multi: true } : {}) };
-        applied.push('主要顏色'); clearErr('primaryColor');
-      } else if (f === 'secondaryColors' && sg.color) {
-        for (const c of sg.color.secondary) if (d.secondaryColors.length < 4 && !d.secondaryColors.some((x) => x.name === c.name)) d.secondaryColors.push({ name: c.name, hex: c.hex });
-        applied.push('次要顏色');
-      } else if (f === 'pattern' && sg.pattern.value && !d.pattern) { d.pattern = sg.pattern.value; applied.push('圖案'); renderSingles(); }
-    }
-    renderColors(); renderNameHint(); renderSugg();
-    if (applied.length) { touch(); toast(`已套用：${applied.join('、')}（請確認）`); } else toast('沒有可套用的建議，或欄位已手動填寫');
   }
   async function applyImport(r) {
     const setIfEmpty = (sel, v) => { const el = root().querySelector(sel); if (el && v !== null && v !== undefined && v !== '' && !el.value.trim()) { el.value = String(v); return true; } return false; };
@@ -323,6 +324,108 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
     renderNameHint(); touch();
     if (r.imageBlob) { d.sourceType = 'upload'; await loadFile(r.imageBlob); toast('已帶入商品資料；請確認圖片與欄位'); }
     else toast(r.keepOnly ? '已保留網址；請上傳商品截圖或貼上圖片' : '已帶入可讀取的資料；沒有取得圖片，請上傳或貼上');
+  }
+
+  // ---------------------------- colour picker (local canvas, works with touch) ----------------------------
+  const pick = { canvas: null, nearest: null, nameEdited: false };
+  async function pickSource() {
+    if (img.mode === 'editing' && img.editor) return img.editor.output(); // exactly the cropped / rotated image that will be saved
+    if (img.mode === 'existing' && garment) {
+      const rec = await db.getAsset(pid, garment.imageAssetId);
+      if (!rec) return null;
+      return (await decodeBlob(assetToBlob(rec))).canvas;
+    }
+    return null;
+  }
+  function closePicker() {
+    const box = root() && root().querySelector('#g-picker');
+    if (box) { box.hidden = true; box.innerHTML = ''; }
+    pick.canvas = null;
+    const b = root() && root().querySelector('#g-pickbtn'); if (b) b.setAttribute('aria-expanded', 'false');
+  }
+  async function openPicker() {
+    const box = root().querySelector('#g-picker');
+    if (!box.hidden) { closePicker(); return; }
+    let cv = null;
+    try { cv = await pickSource(); } catch (_) { cv = null; }
+    if (!h.open || gen !== S.gen) return;
+    if (!cv) { toast('請先在 Step 1 加入衣物照片'); return; }
+    pick.canvas = cv; pick.nearest = null; pick.nameEdited = false;
+    box.hidden = false; root().querySelector('#g-pickbtn').setAttribute('aria-expanded', 'true');
+    box.innerHTML = `<p class="hint">用手指或滑鼠點選照片上的衣物位置取色；會取該點周圍的小範圍平均，透明背景不會被取樣。</p>
+      <div class="pick-stage"><canvas class="pick-canvas" aria-label="點選要取色的位置"></canvas><span class="pick-ring" hidden></span></div>
+      <div class="pick-result" id="pick-res" aria-live="polite"><p class="muted">尚未取色。</p></div>
+      <div class="btns"><button type="button" class="smalllink" data-act="pickclose">關閉吸管</button></div>`;
+    const disp = box.querySelector('.pick-canvas');
+    const maxW = Math.min(box.clientWidth || 320, 460); const maxH = 300;
+    const sc = Math.min(maxW / cv.width, maxH / cv.height, 1);
+    const cssW = Math.max(1, Math.round(cv.width * sc)); const cssH = Math.max(1, Math.round(cv.height * sc));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    disp.width = Math.round(cssW * dpr); disp.height = Math.round(cssH * dpr);
+    disp.style.width = cssW + 'px'; disp.style.height = cssH + 'px';
+    const ctx = disp.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(cv, 0, 0, disp.width, disp.height);
+    disp.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault();
+      const r = disp.getBoundingClientRect();
+      // display position → pixel of the full-resolution image (independent of display size and resolution)
+      const px = ((ev.clientX - r.left) / r.width) * cv.width;
+      const py = ((ev.clientY - r.top) / r.height) * cv.height;
+      const radius = Math.max(2, Math.round(Math.max(cv.width, cv.height) / 250));
+      const ring = box.querySelector('.pick-ring');
+      ring.hidden = false; ring.style.left = (ev.clientX - r.left) + 'px'; ring.style.top = (ev.clientY - r.top) + 'px';
+      showPicked(sampleColor(cv, px, py, radius));
+    });
+  }
+  function nearestName(hex) {
+    const n = nearestPalette(rgbToLab(hexToRgb(hex)), COLORS);
+    return { color: n.color, distance: Math.round(n.distance) };
+  }
+  function showPicked(res) {
+    const out = root().querySelector('#pick-res'); if (!out) return;
+    if (!res) { out.innerHTML = '<p class="field-error">這個位置是透明背景，請點選衣物本身。</p>'; return; }
+    pick.nearest = nearestName(res.hex); pick.nameEdited = false;
+    out.innerHTML = `<div class="pick-row"><span class="pick-swatch" style="background:${res.hex}"></span>
+      <label class="sz"><span>HEX 色碼</span><input id="pick-hex" value="${res.hex}" maxlength="7" inputmode="text" autocapitalize="characters" spellcheck="false"></label>
+      <label class="sz"><span>顏色名稱</span><input id="pick-name" value="${esc(pick.nearest.color.name)}" maxlength="${LIMITS.customColor}"></label></div>
+      <p class="hint" id="pick-near">最接近的顏色：${esc(pick.nearest.color.name)}（${pick.nearest.color.hex}）。名稱與色碼都可以修改。</p>
+      <p class="field-error" id="pick-err" role="alert"></p>
+      <div class="btns"><button type="button" class="primary" data-act="pickuse" data-v="primary">設為主要顏色</button><button type="button" data-act="pickuse" data-v="secondary">加入次要顏色</button></div>`;
+    const hexIn = out.querySelector('#pick-hex'); const nameIn = out.querySelector('#pick-name');
+    nameIn.addEventListener('input', () => { pick.nameEdited = true; });
+    hexIn.addEventListener('input', () => {
+      let v = hexIn.value.trim().toUpperCase(); if (v && v[0] !== '#') v = '#' + v;
+      if (/^#[0-9A-F]{6}$/.test(v)) {
+        out.querySelector('.pick-swatch').style.background = v;
+        pick.nearest = nearestName(v);
+        out.querySelector('#pick-near').textContent = `最接近的顏色：${pick.nearest.color.name}（${pick.nearest.color.hex}）。名稱與色碼都可以修改。`;
+        if (!pick.nameEdited) nameIn.value = pick.nearest.color.name;
+        out.querySelector('#pick-err').textContent = '';
+      } else out.querySelector('#pick-err').textContent = 'HEX 色碼格式為 # 加 6 位 0–9、A–F，例如 #2E3A55';
+    });
+  }
+  function usePicked(which) {
+    const out = root().querySelector('#pick-res'); if (!out) return;
+    let hex = out.querySelector('#pick-hex').value.trim().toUpperCase(); if (hex && hex[0] !== '#') hex = '#' + hex;
+    const name = out.querySelector('#pick-name').value.trim().replace(/\s+/g, ' ').slice(0, LIMITS.customColor);
+    if (!/^#[0-9A-F]{6}$/.test(hex)) { out.querySelector('#pick-err').textContent = 'HEX 色碼格式錯誤'; return; }
+    if (!name) { out.querySelector('#pick-err').textContent = '請輸入顏色名稱'; return; }
+    const pal = [...COLORS].find((c) => c.hex.toUpperCase() === hex && c.name === name);
+    const c = pal ? { name: pal.name, hex: pal.hex.toUpperCase() } : { name, hex, custom: true };
+    if (c.custom && !d.customColors.some((x) => same(x, c))) d.customColors.push(c);
+    if (which === 'primary') { d.primaryColor = c; clearErr('primaryColor'); toast(`主要顏色：${c.name}（${c.hex}）`); }
+    else if (d.secondaryColors.some((x) => same(x, c))) toast('已在次要顏色中');
+    else if (d.secondaryColors.length >= 4) { toast('次要顏色最多 4 個'); return; }
+    else { d.secondaryColors.push(c); toast(`已加入次要顏色：${c.name}`); }
+    touch(); renderColors(); renderNameHint(); renderEstimate();
+  }
+  // ---------------------------- style estimate ----------------------------
+  function renderEstimate() {
+    const el = root().querySelector('#g-est'); if (!el) return;
+    if (!d.category || !d.primaryColor) { el.innerHTML = '<p class="muted">選擇類別與主要顏色後，KASANE. 會依衣物特徵自動推估適合的風格；不需要自己選。</p>'; return; }
+    const mat = root().querySelector('#g-material');
+    const est = estimateStyles({ category: d.category, subcategory: d.subcategory, primaryColor: d.primaryColor, secondaryColors: d.secondaryColors, fit: d.fit, length: d.length,
+      pattern: d.pattern, thickness: d.thickness, formality: d.formality, seasons: d.seasons, material: mat ? mat.value.trim() : '', styleTags: d.styleTags, styleRejected: d.styleRejected });
+    el.innerHTML = estimateHtml(est, { editable: true });
   }
 
   function renderAspect() {
@@ -343,7 +446,8 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
     if (img.mode === 'none') { renderSourcePicker(); return; }
     if (img.mode === 'existing') {
       zone.innerHTML = `<div class="img-existing"><div class="img-frame"><img data-asset="${esc(garment.imageAssetId)}" alt="${esc(displayName(garment))}"></div>
-        <div class="btns"><button type="button" data-act="recrop">${icon('crop')}重新裁切／旋轉</button><button type="button" data-act="replace">${icon('image')}更換圖片</button></div></div>`;
+        <p class="hint">${garment.cutoutAssetId ? '目前顯示去背版本；原圖已保留。' : garment.originalAssetId ? '原圖已保留。' : ''}</p>
+        <div class="btns"><button type="button" data-act="photoedit">${icon('crop')}照片編輯（裁切／旋轉）</button><button type="button" data-act="photobg">${icon('image')}${garment.cutoutAssetId ? '重新去背' : '自動去背（選用）'}</button>${garment.cutoutAssetId ? '<button type="button" data-act="photorestore">還原原圖</button>' : ''}<button type="button" data-act="replace">${icon('image')}更換圖片</button></div></div>`;
       hydrateImages(zone);
     }
   }
@@ -357,7 +461,7 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
     wrap.innerHTML = `<label for="g-sub">子類別 <span class="opt">選填</span></label><select id="g-sub"><option value="">未指定</option>${subs.map((s) => `<option value="${esc(s.key)}" ${s.key === d.subcategory ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select>`;
     wrap.querySelector('#g-sub').addEventListener('change', (e) => {
       readSizes();
-      d.subcategory = e.target.value || null; touch(); renderSizes(); renderNameHint();
+      d.subcategory = e.target.value || null; touch(); renderSizes(); renderNameHint(); renderEstimate();
     });
   }
   function readSizes() {
@@ -386,7 +490,7 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
       const on = selectedFn(c);
       return `<button type="button" class="sw ${on ? 'on' : ''}" aria-pressed="${on}" data-act="${act}" data-name="${esc(c.name)}" data-hex="${esc(c.hex)}" data-custom="${c.custom ? 1 : 0}" data-multi="${c.multi ? 1 : 0}" title="${esc(c.name)}">${colorDot(c.hex, c.multi)}<span>${esc(c.name)}</span></button>`;
     }).join('')}<button type="button" class="sw sw-add" data-act="customcolor" data-v="${act}">${icon('plus')}<span>自訂</span></button></div>
-    <div class="custom-color" id="cc-${act}" hidden><input type="text" maxlength="${LIMITS.customColor}" placeholder="顏色名稱，例：煙燻藍" class="cc-name"><input type="color" value="#89947C" class="cc-hex" aria-label="選擇顏色"><button type="button" data-act="addcustom" data-v="${act}">加入</button></div>`;
+    <div class="custom-color" id="cc-${act}" hidden><input type="text" maxlength="${LIMITS.customColor}" placeholder="顏色名稱，例：煙燻藍" class="cc-name"><input type="color" value="#89947C" class="cc-hex" aria-label="選擇顏色"><input type="text" class="cc-hextext" value="#89947C" maxlength="7" aria-label="HEX 色碼" spellcheck="false" autocapitalize="characters"><button type="button" data-act="addcustom" data-v="${act}">加入</button></div>`;
   }
   const same = (a, b) => a && b && a.hex === b.hex && a.name === b.name;
   function renderColors() {
@@ -399,18 +503,27 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
   function toggleCustom(act) {
     const box = root().querySelector('#cc-' + act);
     box.hidden = !box.hidden;
-    if (!box.hidden) box.querySelector('.cc-name').focus();
+    if (!box.hidden) {
+      const col = box.querySelector('.cc-hex'); const txt = box.querySelector('.cc-hextext');
+      if (!box.dataset.bound) {
+        box.dataset.bound = '1';
+        col.addEventListener('input', () => { txt.value = col.value.toUpperCase(); });
+        txt.addEventListener('input', () => { let v = txt.value.trim().toUpperCase(); if (v && v[0] !== '#') v = '#' + v; if (/^#[0-9A-F]{6}$/.test(v)) col.value = v.toLowerCase(); });
+      }
+      box.querySelector('.cc-name').focus();
+    }
   }
   function addCustomColor(act) {
     const box = root().querySelector('#cc-' + act);
     const name = box.querySelector('.cc-name').value.trim().slice(0, LIMITS.customColor);
-    const hex = box.querySelector('.cc-hex').value.toUpperCase();
+    let hex = (box.querySelector('.cc-hextext').value || box.querySelector('.cc-hex').value).trim().toUpperCase();
+    if (hex && hex[0] !== '#') hex = '#' + hex;
     if (!name) { toast('請輸入顏色名稱'); return; }
-    if (!/^#[0-9A-F]{6}$/.test(hex)) { toast('顏色格式錯誤'); return; }
+    if (!/^#[0-9A-F]{6}$/.test(hex)) { toast('HEX 色碼格式錯誤，例如 #2E3A55'); return; }
     const c = { name, hex, custom: true };
     if (!d.customColors.some((x) => same(x, c))) d.customColors.push(c);
     if (act === 'pcolor') { d.primaryColor = c; clearErr('primaryColor'); renderNameHint(); } else if (d.secondaryColors.length < 4) d.secondaryColors.push(c);
-    touch(); renderColors();
+    touch(); renderColors(); renderEstimate();
   }
   function renderSingles() {
     const map = { fit: FITS, length: LENGTHS, pattern: PATTERNS, thickness: THICKNESS, formality: FORMALITY };
@@ -431,7 +544,7 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
       if (d.styleTags.length >= LIMITS.tags) { toast(`風格標籤最多 ${LIMITS.tags} 個`); return; }
       d.styleTags.push(t);
     }
-    inp.value = ''; touch(); renderStyles();
+    inp.value = ''; touch(); renderStyles(); renderEstimate();
   }
   function renderAnalysis() {
     const el = root().querySelector('#g-analysis');
@@ -462,9 +575,10 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
 
   root().querySelector('form').addEventListener('input', touch);
   root().querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+  root().querySelector('#g-material').addEventListener('input', () => renderEstimate());
   root().querySelector('#g-newtag').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } });
 
-  renderImage(); renderCat(); renderSub(); renderColors(); renderSizes(); renderSingles(); renderSeasons(); renderStyles(); renderAnalysis(); renderNameHint();
+  renderImage(); renderCat(); renderSub(); renderColors(); renderSizes(); renderSingles(); renderSeasons(); renderStyles(); renderAnalysis(); renderNameHint(); renderEstimate();
   if (prefillImageBlob) { d.sourceType = 'upload'; loadFile(prefillImageBlob); }
 
   // ------------------------------ save ------------------------------
@@ -477,10 +591,11 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
       primaryColor: d.primaryColor, secondaryColors: d.secondaryColors,
       name: val('#g-name'), brand: val('#g-brand'), price: val('#g-price').trim(), material: val('#g-material'),
       sizes: d.sizes, fit: d.fit, length: d.length, pattern: d.pattern, thickness: d.thickness,
-      seasons: d.seasons, formality: d.formality, styleTags: d.styleTags,
+      seasons: d.seasons, formality: d.formality, styleTags: d.styleTags, styleRejected: d.styleRejected,
       sourceUrl: val('#g-url'), notes: val('#g-notes'), sourceType: d.sourceType,
       analysis: d.analysis, status: garment ? garment.status : 'active',
       imageAssetId: garment ? garment.imageAssetId : null, thumbAssetId: garment ? garment.thumbAssetId : null,
+      originalAssetId: garment ? garment.originalAssetId || null : null, cutoutAssetId: garment ? garment.cutoutAssetId || null : null, imageEdit: garment ? garment.imageEdit || null : null,
       createdAt: garment ? garment.createdAt : nowISO(), updatedAt: nowISO(),
     };
     const res = normaliseGarment(raw, { profileId: pid, requireImage: false });
@@ -507,7 +622,20 @@ export function openGarmentForm({ garment = null, presetCategory = null, prefill
         newAssets = [built.main, built.thumb];
         g.imageAssetId = built.main.id;
         g.thumbAssetId = built.thumb.id;
-        if (garment) remove = [garment.imageAssetId, garment.thumbAssetId].filter(Boolean);
+        // the original photo is always kept; the background-removed version is kept beside it
+        const src0 = img.source || { kind: 'new' };
+        if (src0.kind === 'new') { const o = await buildOriginalAsset(pid, (img.original || img.decoded).canvas); newAssets.push(o); g.originalAssetId = o.id; }
+        else g.originalAssetId = src0.assetId; // saved original, or a legacy garment's image that now becomes its original
+        if (img.original) {
+          if (img.cutoutKept && garment && garment.cutoutAssetId && src0.kind === 'asset') g.cutoutAssetId = garment.cutoutAssetId;
+          else { const c = await buildCutoutAsset(pid, img.decoded.canvas); newAssets.push(c); g.cutoutAssetId = c.id; }
+        } else g.cutoutAssetId = null;
+        const es = img.editor.state();
+        g.imageEdit = normaliseImageEdit({ rotation: es.rotation, crop: es.crop, bgRemoved: !!img.original });
+        if (garment) {
+          const keep = new Set([g.imageAssetId, g.thumbAssetId, g.originalAssetId, g.cutoutAssetId]);
+          remove = [garment.imageAssetId, garment.thumbAssetId, garment.originalAssetId, garment.cutoutAssetId].filter((x) => x && !keep.has(x));
+        }
       }
       if (gen !== S.gen) throw Object.assign(new Error('已切換衣櫥，儲存已取消'), { name: 'ProfileMismatch' });
       const saved = await db.saveGarment(pid, g, newAssets, remove, purchaseWishId ? { purchaseWishId } : {});
@@ -581,7 +709,8 @@ export function openGarmentDetail(id) {
   add('購買價格', g.price !== null ? esc(fmtPrice(g.price)) : '');
   add('版型', esc(g.fit)); add('材質', esc(g.material)); add('衣長', esc(g.length)); add('圖案', esc(g.pattern));
   add('厚薄', esc(g.thickness)); add('季節', esc(g.seasons.join('、'))); add('正式程度', esc(g.formality));
-  add('風格', g.styleTags.map((t) => `<span class="pill">${esc(t)}</span>`).join(' '));
+  add('我標記的風格', g.styleTags.map((t) => `<span class="pill">${esc(t)}</span>`).join(' '));
+  add('照片', g.cutoutAssetId ? '顯示去背版本 · 原圖已保留' : g.originalAssetId ? '原圖（已保留）' : '');
   if (g.sourceUrl) {
     const u = checkUrl(g.sourceUrl);
     if (u.ok && u.value) add('來源網址', `<a href="${esc(u.value)}" target="_blank" rel="noopener noreferrer nofollow" class="url">${esc(u.value.replace(/^https?:\/\//, '').slice(0, 60))}${u.value.length > 68 ? '…' : ''} ↗</a>`);
@@ -591,7 +720,7 @@ export function openGarmentDetail(id) {
   add('穿搭分析', `${an.includeInOutfits ? '參與' : '不參與'}穿搭分析 · ${an.includeInTryOn ? '參與' : '不參與'}虛擬試穿${an.overridden ? '' : '（類別預設）'}`);
   add('登錄日期', esc(fmtDate(g.createdAt)) + (g.updatedAt !== g.createdAt ? ` · 更新 ${esc(fmtDate(g.updatedAt))}` : ''));
   const optionalCount = ['subcategory', 'brand', 'price', 'fit', 'material', 'length', 'pattern', 'thickness', 'formality', 'sourceUrl', 'notes']
-    .filter((k) => g[k] === null || g[k] === '').length + (g.seasons.length ? 0 : 1) + (g.styleTags.length ? 0 : 1) + (Object.keys(g.sizes || {}).length ? 0 : 1);
+    .filter((k) => g[k] === null || g[k] === '').length + (g.seasons.length ? 0 : 1) + (Object.keys(g.sizes || {}).length ? 0 : 1);
 
   const capsHtml = () => S.capsules.length
     ? S.capsules.map((c) => { const on = c.garmentIds.includes(g.id); return `<button type="button" class="cap-toggle ${on ? 'active' : ''}" aria-pressed="${on}" data-act="captoggle" data-v="${esc(c.id)}">${on ? icon('check') : icon('plus')}${esc(c.name)}</button>`; }).join('')
@@ -602,6 +731,7 @@ export function openGarmentDetail(id) {
     body: `<div class="detail-img"><img data-asset="${esc(g.imageAssetId)}" alt="${esc(displayName(g))}"></div>
       <dl class="meta">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${optionalCount ? `<p class="hint">${optionalCount} 項選填資料未填寫，可隨時編輯補充；未知資料不會自動填入。</p>` : ''}
+      <div class="section est-detail"><span class="eyebrow">Style estimate</span><h3>適合的風格（自動推估）</h3>${estimateHtml(estimateStyles(g))}</div>
       ${registry.fns.garmentInsightHtml ? registry.fns.garmentInsightHtml(g) : ''}
       <div class="section"><span class="eyebrow">Capsules</span><h3>加入膠囊衣櫥</h3><div class="cap-list" id="cap-list">${capsHtml()}</div></div>`,
     footer: `<button type="button" class="danger-outline" data-act="del">${icon('trash')}刪除</button>${an.includeInOutfits ? `<button type="button" data-act="tooutfit">${icon('plus')}加入穿搭</button>` : ''}<button type="button" class="primary" data-act="edit">${icon('edit')}編輯資料</button>`,

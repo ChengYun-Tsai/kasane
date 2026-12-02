@@ -1,0 +1,2584 @@
+{
+ "summary": {
+  "env": {
+   "wasm": true,
+   "worker": true,
+   "caches": true,
+   "subtle": true,
+   "webgpu": true,
+   "webgpuAdapter": false,
+   "downloadMs": 404,
+   "crossOriginIsolated": false,
+   "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36"
+  },
+  "images": 40,
+  "category": {
+   "suggested": 11,
+   "correct": 11,
+   "total": 40
+  },
+  "subcategory": {
+   "suggested": 8,
+   "correct": 5,
+   "total": 40
+  },
+  "colorPrimary": {
+   "suggested": 40,
+   "correct": 25,
+   "total": 40
+  },
+  "colorHighConfidence": {
+   "suggested": 6,
+   "correct": 5
+  },
+  "pattern": {
+   "suggested": 17,
+   "correct": 13,
+   "total": 40
+  },
+  "segInferMs": {
+   "median": 2038,
+   "max": 2829,
+   "min": 1700
+  },
+  "firstLoadMs": 684,
+  "clsInferMedianMs": 44,
+  "heapBytesMax": 40131569,
+  "totalSeconds": 88.9,
+  "consoleErrors": []
+ },
+ "rows": [
+  {
+   "name": "p01_dress.jpg",
+   "segMs": 3286,
+   "segInfer": 2564,
+   "segLoad": 684,
+   "clsMs": 151,
+   "clsInfer": 69,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.423,
+    "top": [
+     {
+      "label": "sarong",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.412
+     },
+     {
+      "label": "kimono",
+      "cat": "onepiece",
+      "sub": null,
+      "p": 0.339
+     },
+     {
+      "label": "gown",
+      "cat": "onepiece",
+      "sub": "dress",
+      "p": 0.028
+     }
+    ]
+   },
+   "color": {
+    "primary": "多色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.469,
+   "heap": 35140093,
+   "label": {
+    "file": "p01_dress.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/dress/06a00c0f-5f9a-410d-a7da-3881a9df3a71.jpg",
+    "audience": "女",
+    "category": "onepiece",
+    "subcategories": [
+     "dress"
+    ],
+    "colors": [
+     "多色",
+     "粉色"
+    ],
+    "pattern": "印花",
+    "background": "掛在牆上衣架",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p02_dress.jpg",
+   "segMs": 1842,
+   "segInfer": 1829,
+   "segLoad": 0,
+   "clsMs": 53,
+   "clsInfer": 44,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.392,
+    "top": [
+     {
+      "label": "overskirt",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.309
+     },
+     {
+      "label": "hoopskirt",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.059
+     },
+     {
+      "label": "mitten",
+      "cat": "accessory",
+      "sub": "gloves",
+      "p": 0.052
+     }
+    ]
+   },
+   "color": {
+    "primary": "海軍藍",
+    "secondary": [
+     "灰色"
+    ],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.434,
+   "heap": 7511781,
+   "label": {
+    "file": "p02_dress.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/dress/28b09463-6bbb-491d-9ffc-f36df5c6b211.jpg",
+    "audience": "女",
+    "category": "onepiece",
+    "subcategories": [
+     "dress"
+    ],
+    "colors": [
+     "多色",
+     "海軍藍"
+    ],
+    "pattern": "花卉",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p03_dress.jpg",
+   "segMs": 2232,
+   "segInfer": 2217,
+   "segLoad": 0,
+   "clsMs": 52,
+   "clsInfer": 44,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.368,
+    "top": [
+     {
+      "label": "gown",
+      "cat": "onepiece",
+      "sub": "dress",
+      "p": 0.339
+     },
+     {
+      "label": "sarong",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.076
+     },
+     {
+      "label": "overskirt",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.061
+     }
+    ]
+   },
+   "color": {
+    "primary": "棕色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.559,
+   "heap": 8748279,
+   "label": {
+    "file": "p03_dress.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/dress/35f157d0-53e4-4496-b087-da4ad63edd47.jpg",
+    "audience": "女",
+    "category": "onepiece",
+    "subcategories": [
+     "dress"
+    ],
+    "colors": [
+     "裸膚",
+     "粉色",
+     "米白",
+     "象牙"
+    ],
+    "pattern": "素色",
+    "background": "掛在牆上衣架",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": true
+  },
+  {
+   "name": "p04_dress.jpg",
+   "segMs": 2357,
+   "segInfer": 2349,
+   "segLoad": 0,
+   "clsMs": 76,
+   "clsInfer": 73,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.009,
+    "top": [
+     {
+      "label": "hoopskirt",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.008
+     },
+     {
+      "label": "gown",
+      "cat": "onepiece",
+      "sub": "dress",
+      "p": 0.006
+     },
+     {
+      "label": "stole",
+      "cat": "accessory",
+      "sub": "scarf",
+      "p": 0.001
+     }
+    ]
+   },
+   "color": {
+    "primary": "淺藍",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.415,
+   "heap": 9616231,
+   "label": {
+    "file": "p04_dress.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/dress/3f844e1e-4a00-4b64-8c1d-3b847191bf11.jpg",
+    "audience": "兒童",
+    "category": "onepiece",
+    "subcategories": [
+     "dress"
+    ],
+    "colors": [
+     "淺藍",
+     "藍色"
+    ],
+    "pattern": "印花",
+    "background": "咖啡色地毯（複雜）",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p05_hat.jpg",
+   "segMs": 2466,
+   "segInfer": 2455,
+   "segLoad": 0,
+   "clsMs": 70,
+   "clsInfer": 67,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.115,
+    "top": [
+     {
+      "label": "Loafer",
+      "cat": "shoes",
+      "sub": "loafers",
+      "p": 0.081
+     },
+     {
+      "label": "purse",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.058
+     },
+     {
+      "label": "wallet",
+      "cat": "accessory",
+      "sub": null,
+      "p": 0.024
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "high"
+   },
+   "pattern": "素色",
+   "foreground": 0.186,
+   "heap": 6415655,
+   "label": {
+    "file": "p05_hat.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/hat/2a12baab-f020-42e3-8e6b-5d82e3ed0b55.jpg",
+    "audience": "中性",
+    "category": "accessory",
+    "subcategories": [
+     "hat"
+    ],
+    "colors": [
+     "黑色"
+    ],
+    "pattern": "素色",
+    "background": "床單",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": true
+  },
+  {
+   "name": "p06_hat.jpg",
+   "segMs": 2256,
+   "segInfer": 2250,
+   "segLoad": 0,
+   "clsMs": 72,
+   "clsInfer": 69,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.392,
+    "top": [
+     {
+      "label": "bonnet",
+      "cat": "accessory",
+      "sub": "hat",
+      "p": 0.341
+     },
+     {
+      "label": "buckle",
+      "cat": "accessory",
+      "sub": "belt",
+      "p": 0.027
+     },
+     {
+      "label": "purse",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.006
+     }
+    ]
+   },
+   "color": {
+    "primary": "炭灰",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.421,
+   "heap": 8139493,
+   "label": {
+    "file": "p06_hat.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/hat/31ae3916-c352-45fe-9866-a8947fc74991.jpg",
+    "audience": "中性",
+    "category": "accessory",
+    "subcategories": [
+     "hat"
+    ],
+    "colors": [
+     "棕色",
+     "灰色",
+     "多色",
+     "炭灰",
+     "深棕"
+    ],
+    "pattern": "其他",
+    "background": "床單",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p07_hat.jpg",
+   "segMs": 1865,
+   "segInfer": 1861,
+   "segLoad": 0,
+   "clsMs": 43,
+   "clsInfer": 41,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.096,
+    "top": [
+     {
+      "label": "miniskirt",
+      "cat": "bottom",
+      "sub": "miniskirt",
+      "p": 0.057
+     },
+     {
+      "label": "sombrero",
+      "cat": "accessory",
+      "sub": "hat",
+      "p": 0.044
+     },
+     {
+      "label": "purse",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.035
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.47,
+   "heap": 13941151,
+   "label": {
+    "file": "p07_hat.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/hat/3f0be386-9a59-4aeb-93f6-dbe63e3a3002.jpg",
+    "audience": "中性",
+    "category": "accessory",
+    "subcategories": [
+     "hat"
+    ],
+    "colors": [
+     "黑色"
+    ],
+    "pattern": "素色",
+    "background": "床單",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": true
+  },
+  {
+   "name": "p08_hat.jpg",
+   "segMs": 1936,
+   "segInfer": 1932,
+   "segLoad": 0,
+   "clsMs": 52,
+   "clsInfer": 49,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.128,
+    "top": [
+     {
+      "label": "fur coat",
+      "cat": "outer",
+      "sub": "coat",
+      "p": 0.092
+     },
+     {
+      "label": "stole",
+      "cat": "accessory",
+      "sub": "scarf",
+      "p": 0.08
+     },
+     {
+      "label": "mitten",
+      "cat": "accessory",
+      "sub": "gloves",
+      "p": 0.029
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.421,
+   "heap": 10705257,
+   "label": {
+    "file": "p08_hat.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/hat/6c2f18d0-30ff-468c-a470-39c65abf4851.jpg",
+    "audience": "中性",
+    "category": "accessory",
+    "subcategories": [
+     "hat"
+    ],
+    "colors": [
+     "棕色",
+     "深棕",
+     "多色",
+     "軍綠",
+     "橄欖"
+    ],
+    "pattern": "其他",
+    "background": "床單",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": false
+  },
+  {
+   "name": "p09_longsleeve.jpg",
+   "segMs": 1851,
+   "segInfer": 1846,
+   "segLoad": 0,
+   "clsMs": 44,
+   "clsInfer": 41,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.155,
+    "top": [
+     {
+      "label": "purse",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.079
+     },
+     {
+      "label": "backpack",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.033
+     },
+     {
+      "label": "jersey",
+      "cat": "top",
+      "sub": "tshirt",
+      "p": 0.025
+     }
+    ]
+   },
+   "color": {
+    "primary": "多色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.493,
+   "heap": 12934796,
+   "label": {
+    "file": "p09_longsleeve.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/longsleeve/03a33083-e7bf-414d-bd35-c56273ae779c.jpg",
+    "audience": "女",
+    "category": "top",
+    "subcategories": [
+     "longsleeve",
+     "blouse"
+    ],
+    "colors": [
+     "多色",
+     "藍色",
+     "黃色"
+    ],
+    "pattern": "印花",
+    "background": "掛在牆上衣架",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p10_longsleeve.jpg",
+   "segMs": 2247,
+   "segInfer": 2242,
+   "segLoad": 0,
+   "clsMs": 71,
+   "clsInfer": 68,
+   "cls": {
+    "status": "unsupported",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.547,
+    "top": [
+     {
+      "label": "cardigan",
+      "cat": "outer",
+      "sub": "cardigan",
+      "p": 0.322
+     },
+     {
+      "label": "poncho",
+      "cat": "outer",
+      "sub": null,
+      "p": 0.225
+     },
+     {
+      "label": "jersey",
+      "cat": "top",
+      "sub": "tshirt",
+      "p": 0.134
+     }
+    ]
+   },
+   "color": {
+    "primary": "紫色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.551,
+   "heap": 11561627,
+   "label": {
+    "file": "p10_longsleeve.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/longsleeve/0df1efc7-34ba-4e11-b027-21ec8fa5a35e.jpg",
+    "audience": "女",
+    "category": "top",
+    "subcategories": [
+     "knit"
+    ],
+    "colors": [
+     "紫色",
+     "粉色"
+    ],
+    "pattern": "素色",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p11_longsleeve.jpg",
+   "segMs": 2079,
+   "segInfer": 2073,
+   "segLoad": 0,
+   "clsMs": 53,
+   "clsInfer": 51,
+   "cls": {
+    "status": "unsupported",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.686,
+    "top": [
+     {
+      "label": "mailbag",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.367
+     },
+     {
+      "label": "backpack",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.29
+     },
+     {
+      "label": "jersey",
+      "cat": "top",
+      "sub": "tshirt",
+      "p": 0.049
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.525,
+   "heap": 15046009,
+   "label": {
+    "file": "p11_longsleeve.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/longsleeve/0f4d9494-612a-48f8-be05-e47f4fc54d54.jpg",
+    "audience": "男",
+    "category": "top",
+    "subcategories": [
+     "knit",
+     "longsleeve"
+    ],
+    "colors": [
+     "海軍藍",
+     "炭灰",
+     "灰色"
+    ],
+    "pattern": "條紋",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": null
+  },
+  {
+   "name": "p12_longsleeve.jpg",
+   "segMs": 1807,
+   "segInfer": 1802,
+   "segLoad": 0,
+   "clsMs": 45,
+   "clsInfer": 43,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.369,
+    "top": [
+     {
+      "label": "jersey",
+      "cat": "top",
+      "sub": "tshirt",
+      "p": 0.293
+     },
+     {
+      "label": "sweatshirt",
+      "cat": "top",
+      "sub": "sweat",
+      "p": 0.076
+     },
+     {
+      "label": "mitten",
+      "cat": "accessory",
+      "sub": "gloves",
+      "p": 0.008
+     }
+    ]
+   },
+   "color": {
+    "primary": "紅色",
+    "secondary": [
+     "丹寧"
+    ],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.455,
+   "heap": 15209170,
+   "label": {
+    "file": "p12_longsleeve.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/longsleeve/11f2ff4e-6b43-4071-b5b1-2036ec0fe8fe.jpg",
+    "audience": "兒童",
+    "category": "top",
+    "subcategories": [
+     "longsleeve"
+    ],
+    "colors": [
+     "紅色",
+     "橘色"
+    ],
+    "pattern": "圖案／文字",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p13_outwear.jpg",
+   "segMs": 2365,
+   "segInfer": 2358,
+   "segLoad": 0,
+   "clsMs": 50,
+   "clsInfer": 43,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.408,
+    "top": [
+     {
+      "label": "mailbag",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.237
+     },
+     {
+      "label": "gown",
+      "cat": "onepiece",
+      "sub": "dress",
+      "p": 0.191
+     },
+     {
+      "label": "purse",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.077
+     }
+    ]
+   },
+   "color": {
+    "primary": "灰色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.435,
+   "heap": 16742883,
+   "label": {
+    "file": "p13_outwear.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/outwear/0028956e-9962-46f0-ad45-2c42f8a59d94.jpg",
+    "audience": "中性",
+    "category": "outer",
+    "subcategories": [
+     "jacket"
+    ],
+    "colors": [
+     "淺灰",
+     "灰色",
+     "綠色",
+     "軍綠"
+    ],
+    "pattern": "素色",
+    "background": "掛在牆上衣架",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": true
+  },
+  {
+   "name": "p14_outwear.jpg",
+   "segMs": 1771,
+   "segInfer": 1766,
+   "segLoad": 0,
+   "clsMs": 44,
+   "clsInfer": 41,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.1,
+    "top": [
+     {
+      "label": "sweatshirt",
+      "cat": "top",
+      "sub": "sweat",
+      "p": 0.047
+     },
+     {
+      "label": "cardigan",
+      "cat": "outer",
+      "sub": "cardigan",
+      "p": 0.034
+     },
+     {
+      "label": "trench coat",
+      "cat": "outer",
+      "sub": "trench",
+      "p": 0.032
+     }
+    ]
+   },
+   "color": {
+    "primary": "炭灰",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.605,
+   "heap": 11008039,
+   "label": {
+    "file": "p14_outwear.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/outwear/01e4ab4f-6148-4dd7-9a43-df7681fbc71d.jpg",
+    "audience": "男",
+    "category": "outer",
+    "subcategories": [
+     "jacket",
+     "down"
+    ],
+    "colors": [
+     "軍綠",
+     "綠色",
+     "橄欖"
+    ],
+    "pattern": "素色",
+    "background": "掛在門上衣架",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": null
+  },
+  {
+   "name": "p15_outwear.jpg",
+   "segMs": 1713,
+   "segInfer": 1708,
+   "segLoad": 0,
+   "clsMs": 53,
+   "clsInfer": 49,
+   "cls": {
+    "status": "unsupported",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.609,
+    "top": [
+     {
+      "label": "fur coat",
+      "cat": "outer",
+      "sub": "coat",
+      "p": 0.264
+     },
+     {
+      "label": "cloak",
+      "cat": "outer",
+      "sub": null,
+      "p": 0.166
+     },
+     {
+      "label": "trench coat",
+      "cat": "outer",
+      "sub": "trench",
+      "p": 0.139
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.484,
+   "heap": 19970519,
+   "label": {
+    "file": "p15_outwear.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/outwear/0a86d893-93f1-4a52-8c42-07bb9f439833.jpg",
+    "audience": "女",
+    "category": "outer",
+    "subcategories": [
+     "down"
+    ],
+    "colors": [
+     "黑色"
+    ],
+    "pattern": "素色",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": true
+  },
+  {
+   "name": "p16_outwear.jpg",
+   "segMs": 2006,
+   "segInfer": 2000,
+   "segLoad": 0,
+   "clsMs": 67,
+   "clsInfer": 65,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.345,
+    "top": [
+     {
+      "label": "trench coat",
+      "cat": "outer",
+      "sub": "trench",
+      "p": 0.295
+     },
+     {
+      "label": "hoopskirt",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.121
+     },
+     {
+      "label": "sweatshirt",
+      "cat": "top",
+      "sub": "sweat",
+      "p": 0.105
+     }
+    ]
+   },
+   "color": {
+    "primary": "銀色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.465,
+   "heap": 19820600,
+   "label": {
+    "file": "p16_outwear.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/outwear/0d73e759-eeaa-43ab-98d4-196b6974c41e.jpg",
+    "audience": "兒童",
+    "category": "outer",
+    "subcategories": [
+     "jacket"
+    ],
+    "colors": [
+     "淺灰",
+     "白色",
+     "銀色"
+    ],
+    "pattern": "素色",
+    "background": "木地板（複雜）",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": true
+  },
+  {
+   "name": "p17_pants.jpg",
+   "segMs": 1924,
+   "segInfer": 1919,
+   "segLoad": 0,
+   "clsMs": 43,
+   "clsInfer": 41,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.414,
+    "top": [
+     {
+      "label": "mitten",
+      "cat": "accessory",
+      "sub": "gloves",
+      "p": 0.21
+     },
+     {
+      "label": "stole",
+      "cat": "accessory",
+      "sub": "scarf",
+      "p": 0.196
+     },
+     {
+      "label": "cardigan",
+      "cat": "outer",
+      "sub": "cardigan",
+      "p": 0.171
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [
+     "炭灰"
+    ],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.343,
+   "heap": 13488101,
+   "label": {
+    "file": "p17_pants.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/pants/01033304-f9a4-48c4-af65-677512880fae.jpg",
+    "audience": "女",
+    "category": "bottom",
+    "subcategories": [
+     "wide",
+     "trousers"
+    ],
+    "colors": [
+     "黑色",
+     "多色"
+    ],
+    "pattern": "印花",
+    "background": "床單",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p18_pants.jpg",
+   "segMs": 2835,
+   "segInfer": 2829,
+   "segLoad": 0,
+   "clsMs": 77,
+   "clsInfer": 72,
+   "cls": {
+    "status": "suggest",
+    "category": "bottom",
+    "subcategory": "jeans",
+    "catProb": 0.99,
+    "top": [
+     {
+      "label": "jean",
+      "cat": "bottom",
+      "sub": "jeans",
+      "p": 0.885
+     },
+     {
+      "label": "swimming trunks",
+      "cat": "bottom",
+      "sub": "shorts",
+      "p": 0.083
+     },
+     {
+      "label": "miniskirt",
+      "cat": "bottom",
+      "sub": "miniskirt",
+      "p": 0.015
+     }
+    ]
+   },
+   "color": {
+    "primary": "炭灰",
+    "secondary": [],
+    "confidence": "high"
+   },
+   "pattern": "素色",
+   "foreground": 0.455,
+   "heap": 11241290,
+   "label": {
+    "file": "p18_pants.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/pants/046d0a65-f5a6-47f6-afaf-e692bfcfcb00.jpg",
+    "audience": "男",
+    "category": "bottom",
+    "subcategories": [
+     "trousers",
+     "slacks"
+    ],
+    "colors": [
+     "灰色",
+     "炭灰"
+    ],
+    "pattern": "素色",
+    "background": "掛在牆上衣架",
+    "shot": "吊掛"
+   },
+   "catOk": true,
+   "subOk": false,
+   "colorOk": true,
+   "patternOk": true
+  },
+  {
+   "name": "p19_pants.jpg",
+   "segMs": 1704,
+   "segInfer": 1700,
+   "segLoad": 0,
+   "clsMs": 43,
+   "clsInfer": 41,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.33,
+    "top": [
+     {
+      "label": "cardigan",
+      "cat": "outer",
+      "sub": "cardigan",
+      "p": 0.267
+     },
+     {
+      "label": "stole",
+      "cat": "accessory",
+      "sub": "scarf",
+      "p": 0.061
+     },
+     {
+      "label": "poncho",
+      "cat": "outer",
+      "sub": null,
+      "p": 0.053
+     }
+    ]
+   },
+   "color": {
+    "primary": "淺藍",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.451,
+   "heap": 18432771,
+   "label": {
+    "file": "p19_pants.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/pants/05814dc4-0520-47e6-91e0-402a971ba40a.jpg",
+    "audience": "兒童",
+    "category": "bottom",
+    "subcategories": [
+     "joggers",
+     "trousers"
+    ],
+    "colors": [
+     "淺藍",
+     "淺灰"
+    ],
+    "pattern": "素色",
+    "background": "木地板（複雜）",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p20_pants.jpg",
+   "segMs": 2093,
+   "segInfer": 2087,
+   "segLoad": 0,
+   "clsMs": 44,
+   "clsInfer": 42,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.226,
+    "top": [
+     {
+      "label": "sweatshirt",
+      "cat": "top",
+      "sub": "sweat",
+      "p": 0.189
+     },
+     {
+      "label": "backpack",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.174
+     },
+     {
+      "label": "jean",
+      "cat": "bottom",
+      "sub": "jeans",
+      "p": 0.138
+     }
+    ]
+   },
+   "color": {
+    "primary": "灰色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.435,
+   "heap": 18587255,
+   "label": {
+    "file": "p20_pants.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/pants/0dfec862-c49f-430b-a6ef-c7ceb187225e.jpg",
+    "audience": "兒童",
+    "category": "bottom",
+    "subcategories": [
+     "joggers",
+     "trousers"
+    ],
+    "colors": [
+     "淺灰",
+     "淺藍",
+     "灰色"
+    ],
+    "pattern": "素色",
+    "background": "磁磚地（複雜）",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": true
+  },
+  {
+   "name": "p21_shirt.jpg",
+   "segMs": 2043,
+   "segInfer": 2038,
+   "segLoad": 0,
+   "clsMs": 48,
+   "clsInfer": 46,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.463,
+    "top": [
+     {
+      "label": "pajama",
+      "cat": "lounge",
+      "sub": "pajamas",
+      "p": 0.463
+     },
+     {
+      "label": "kimono",
+      "cat": "onepiece",
+      "sub": null,
+      "p": 0.151
+     },
+     {
+      "label": "poncho",
+      "cat": "outer",
+      "sub": null,
+      "p": 0.119
+     }
+    ]
+   },
+   "color": {
+    "primary": "灰色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.569,
+   "heap": 23861242,
+   "label": {
+    "file": "p21_shirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shirt/01b3083f-4387-4753-8ae2-a2470dc53f19.jpg",
+    "audience": "男",
+    "category": "top",
+    "subcategories": [
+     "shirt"
+    ],
+    "colors": [
+     "多色",
+     "白色"
+    ],
+    "pattern": "花卉",
+    "background": "淺色牆面",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": null
+  },
+  {
+   "name": "p22_shirt.jpg",
+   "segMs": 1862,
+   "segInfer": 1856,
+   "segLoad": 0,
+   "clsMs": 46,
+   "clsInfer": 44,
+   "cls": {
+    "status": "unsupported",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.765,
+    "top": [
+     {
+      "label": "poncho",
+      "cat": "outer",
+      "sub": null,
+      "p": 0.694
+     },
+     {
+      "label": "sarong",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.05
+     },
+     {
+      "label": "cardigan",
+      "cat": "outer",
+      "sub": "cardigan",
+      "p": 0.045
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.543,
+   "heap": 9391747,
+   "label": {
+    "file": "p22_shirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shirt/0e99edde-0ed8-4c8c-a405-0517c1b801a4.jpg",
+    "audience": "男",
+    "category": "top",
+    "subcategories": [
+     "shirt"
+    ],
+    "colors": [
+     "藍色",
+     "海軍藍",
+     "綠色"
+    ],
+    "pattern": "格紋",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": null
+  },
+  {
+   "name": "p23_shirt.jpg",
+   "segMs": 2149,
+   "segInfer": 2144,
+   "segLoad": 0,
+   "clsMs": 67,
+   "clsInfer": 64,
+   "cls": {
+    "status": "unsupported",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.62,
+    "top": [
+     {
+      "label": "trench coat",
+      "cat": "outer",
+      "sub": "trench",
+      "p": 0.385
+     },
+     {
+      "label": "suit",
+      "cat": "outer",
+      "sub": "blazer",
+      "p": 0.105
+     },
+     {
+      "label": "sweatshirt",
+      "cat": "top",
+      "sub": "sweat",
+      "p": 0.099
+     }
+    ]
+   },
+   "color": {
+    "primary": "深棕",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.488,
+   "heap": 21510005,
+   "label": {
+    "file": "p23_shirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shirt/161b57e7-ed65-429a-a795-099b8ce44d08.jpg",
+    "audience": "男",
+    "category": "top",
+    "subcategories": [
+     "shirt"
+    ],
+    "colors": [
+     "黃色",
+     "卡其",
+     "橘色",
+     "駝色"
+    ],
+    "pattern": "格紋",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": null
+  },
+  {
+   "name": "p24_shirt.jpg",
+   "segMs": 2035,
+   "segInfer": 2030,
+   "segLoad": 0,
+   "clsMs": 77,
+   "clsInfer": 72,
+   "cls": {
+    "status": "unsupported",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.79,
+    "top": [
+     {
+      "label": "cardigan",
+      "cat": "outer",
+      "sub": "cardigan",
+      "p": 0.701
+     },
+     {
+      "label": "sweatshirt",
+      "cat": "top",
+      "sub": "sweat",
+      "p": 0.057
+     },
+     {
+      "label": "suit",
+      "cat": "outer",
+      "sub": "blazer",
+      "p": 0.04
+     }
+    ]
+   },
+   "color": {
+    "primary": "炭灰",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.418,
+   "heap": 18702354,
+   "label": {
+    "file": "p24_shirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shirt/36ad54ae-3450-4264-9655-4de51e6a1a32.jpg",
+    "audience": "男",
+    "category": "top",
+    "subcategories": [
+     "shirt"
+    ],
+    "colors": [
+     "灰色",
+     "炭灰"
+    ],
+    "pattern": "素色",
+    "background": "掛在牆上衣架",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p25_shoes.jpg",
+   "segMs": 2780,
+   "segInfer": 2775,
+   "segLoad": 0,
+   "clsMs": 53,
+   "clsInfer": 51,
+   "cls": {
+    "status": "suggest",
+    "category": "shoes",
+    "subcategory": "sandals",
+    "catProb": 0.881,
+    "top": [
+     {
+      "label": "sandal",
+      "cat": "shoes",
+      "sub": "sandals",
+      "p": 0.87
+     },
+     {
+      "label": "buckle",
+      "cat": "accessory",
+      "sub": "belt",
+      "p": 0.034
+     },
+     {
+      "label": "clog",
+      "cat": "shoes",
+      "sub": "mules",
+      "p": 0.007
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [
+     "灰色"
+    ],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.277,
+   "heap": 9232659,
+   "label": {
+    "file": "p25_shoes.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shoes/07d88b75-85a4-407b-aa73-12294a2ff9a8.jpg",
+    "audience": "兒童",
+    "category": "shoes",
+    "subcategories": [
+     "sandals",
+     "flats"
+    ],
+    "colors": [
+     "海軍藍",
+     "藍色"
+    ],
+    "pattern": "圖案／文字",
+    "background": "木地板（複雜）",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": true,
+   "colorOk": false,
+   "patternOk": null
+  },
+  {
+   "name": "p26_shoes.jpg",
+   "segMs": 2153,
+   "segInfer": 2148,
+   "segLoad": 0,
+   "clsMs": 61,
+   "clsInfer": 57,
+   "cls": {
+    "status": "suggest",
+    "category": "shoes",
+    "subcategory": null,
+    "catProb": 0.956,
+    "top": [
+     {
+      "label": "sandal",
+      "cat": "shoes",
+      "sub": "sandals",
+      "p": 0.417
+     },
+     {
+      "label": "running shoe",
+      "cat": "shoes",
+      "sub": "running",
+      "p": 0.206
+     },
+     {
+      "label": "clog",
+      "cat": "shoes",
+      "sub": "mules",
+      "p": 0.182
+     }
+    ]
+   },
+   "color": {
+    "primary": "黃色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.272,
+   "heap": 8995287,
+   "label": {
+    "file": "p26_shoes.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shoes/0dd87e47-ca85-4d5c-9fd1-59f5a01eb656.jpg",
+    "audience": "中性",
+    "category": "shoes",
+    "subcategories": [
+     "slides",
+     "sandals"
+    ],
+    "colors": [
+     "黃色",
+     "綠色"
+    ],
+    "pattern": "素色",
+    "background": "花紋地磚（複雜）",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p27_shoes.jpg",
+   "segMs": 2080,
+   "segInfer": 2075,
+   "segLoad": 0,
+   "clsMs": 45,
+   "clsInfer": 43,
+   "cls": {
+    "status": "suggest",
+    "category": "shoes",
+    "subcategory": "loafers",
+    "catProb": 0.97,
+    "top": [
+     {
+      "label": "Loafer",
+      "cat": "shoes",
+      "sub": "loafers",
+      "p": 0.932
+     },
+     {
+      "label": "clog",
+      "cat": "shoes",
+      "sub": "mules",
+      "p": 0.019
+     },
+     {
+      "label": "cowboy boot",
+      "cat": "shoes",
+      "sub": "boots",
+      "p": 0.015
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.448,
+   "heap": 22750442,
+   "label": {
+    "file": "p27_shoes.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shoes/132e5fa5-ed38-4293-8dff-20727b6b5ac2.jpg",
+    "audience": "男",
+    "category": "shoes",
+    "subcategories": [
+     "boots",
+     "leather"
+    ],
+    "colors": [
+     "深棕",
+     "棕色"
+    ],
+    "pattern": "素色",
+    "background": "木地板（複雜）",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": false,
+   "colorOk": false,
+   "patternOk": true
+  },
+  {
+   "name": "p28_shoes.jpg",
+   "segMs": 2278,
+   "segInfer": 2271,
+   "segLoad": 0,
+   "clsMs": 60,
+   "clsInfer": 53,
+   "cls": {
+    "status": "suggest",
+    "category": "shoes",
+    "subcategory": null,
+    "catProb": 0.617,
+    "top": [
+     {
+      "label": "Loafer",
+      "cat": "shoes",
+      "sub": "loafers",
+      "p": 0.314
+     },
+     {
+      "label": "sandal",
+      "cat": "shoes",
+      "sub": "sandals",
+      "p": 0.274
+     },
+     {
+      "label": "purse",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.091
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.201,
+   "heap": 21316801,
+   "label": {
+    "file": "p28_shoes.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shoes/15120826-cc4c-44d4-8648-7f334bf5fd69.jpg",
+    "audience": "兒童",
+    "category": "shoes",
+    "subcategories": [
+     "flats",
+     "sneakers"
+    ],
+    "colors": [
+     "綠色",
+     "軍綠",
+     "橄欖",
+     "海軍藍"
+    ],
+    "pattern": "迷彩",
+    "background": "木地板（複雜）",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": null
+  },
+  {
+   "name": "p29_shorts.jpg",
+   "segMs": 2039,
+   "segInfer": 2031,
+   "segLoad": 0,
+   "clsMs": 43,
+   "clsInfer": 40,
+   "cls": {
+    "status": "suggest",
+    "category": "bottom",
+    "subcategory": "jeans",
+    "catProb": 0.864,
+    "top": [
+     {
+      "label": "jean",
+      "cat": "bottom",
+      "sub": "jeans",
+      "p": 0.538
+     },
+     {
+      "label": "miniskirt",
+      "cat": "bottom",
+      "sub": "miniskirt",
+      "p": 0.305
+     },
+     {
+      "label": "swimming trunks",
+      "cat": "bottom",
+      "sub": "shorts",
+      "p": 0.021
+     }
+    ]
+   },
+   "color": {
+    "primary": "棕色",
+    "secondary": [],
+    "confidence": "high"
+   },
+   "pattern": "素色",
+   "foreground": 0.455,
+   "heap": 16415539,
+   "label": {
+    "file": "p29_shorts.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shorts/06248e28-9e26-4036-8a8f-40cc605c83fb.jpg",
+    "audience": "女",
+    "category": "bottom",
+    "subcategories": [
+     "shorts"
+    ],
+    "colors": [
+     "灰色",
+     "淺灰",
+     "卡其"
+    ],
+    "pattern": "素色",
+    "background": "床單",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": false,
+   "colorOk": false,
+   "patternOk": true
+  },
+  {
+   "name": "p30_shorts.jpg",
+   "segMs": 1760,
+   "segInfer": 1751,
+   "segLoad": 0,
+   "clsMs": 42,
+   "clsInfer": 40,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.182,
+    "top": [
+     {
+      "label": "brassiere",
+      "cat": "intimate",
+      "sub": "bra",
+      "p": 0.082
+     },
+     {
+      "label": "stole",
+      "cat": "accessory",
+      "sub": "scarf",
+      "p": 0.08
+     },
+     {
+      "label": "jean",
+      "cat": "bottom",
+      "sub": "jeans",
+      "p": 0.068
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.302,
+   "heap": 21823298,
+   "label": {
+    "file": "p30_shorts.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shorts/15ce3cc0-4803-428f-8a4b-fb76cf30f297.jpg",
+    "audience": "男",
+    "category": "bottom",
+    "subcategories": [
+     "shorts"
+    ],
+    "colors": [
+     "海軍藍",
+     "黑色"
+    ],
+    "pattern": "印花",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": false
+  },
+  {
+   "name": "p31_shorts.jpg",
+   "segMs": 1831,
+   "segInfer": 1827,
+   "segLoad": 0,
+   "clsMs": 43,
+   "clsInfer": 41,
+   "cls": {
+    "status": "suggest",
+    "category": "bottom",
+    "subcategory": "shorts",
+    "catProb": 0.953,
+    "top": [
+     {
+      "label": "swimming trunks",
+      "cat": "bottom",
+      "sub": "shorts",
+      "p": 0.62
+     },
+     {
+      "label": "jean",
+      "cat": "bottom",
+      "sub": "jeans",
+      "p": 0.227
+     },
+     {
+      "label": "miniskirt",
+      "cat": "bottom",
+      "sub": "miniskirt",
+      "p": 0.104
+     }
+    ]
+   },
+   "color": {
+    "primary": "卡其",
+    "secondary": [],
+    "confidence": "high"
+   },
+   "pattern": "素色",
+   "foreground": 0.318,
+   "heap": 11790741,
+   "label": {
+    "file": "p31_shorts.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shorts/18260a42-3e2a-4bc6-b530-69135bf90434.jpg",
+    "audience": "中性",
+    "category": "bottom",
+    "subcategories": [
+     "shorts"
+    ],
+    "colors": [
+     "卡其",
+     "米白",
+     "象牙",
+     "駝色"
+    ],
+    "pattern": "素色",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": true,
+   "colorOk": true,
+   "patternOk": true
+  },
+  {
+   "name": "p32_shorts.jpg",
+   "segMs": 1782,
+   "segInfer": 1778,
+   "segLoad": 0,
+   "clsMs": 45,
+   "clsInfer": 43,
+   "cls": {
+    "status": "suggest",
+    "category": "bottom",
+    "subcategory": "shorts",
+    "catProb": 0.974,
+    "top": [
+     {
+      "label": "swimming trunks",
+      "cat": "bottom",
+      "sub": "shorts",
+      "p": 0.956
+     },
+     {
+      "label": "sarong",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.008
+     },
+     {
+      "label": "miniskirt",
+      "cat": "bottom",
+      "sub": "miniskirt",
+      "p": 0.005
+     }
+    ]
+   },
+   "color": {
+    "primary": "海軍藍",
+    "secondary": [],
+    "confidence": "high"
+   },
+   "pattern": "素色",
+   "foreground": 0.442,
+   "heap": 24539948,
+   "label": {
+    "file": "p32_shorts.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/shorts/1e302085-eeb2-46ff-a4f6-e9bb5cfa44b1.jpg",
+    "audience": "男",
+    "category": "bottom",
+    "subcategories": [
+     "shorts"
+    ],
+    "colors": [
+     "藍色",
+     "海軍藍"
+    ],
+    "pattern": "拼接",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": true,
+   "colorOk": true,
+   "patternOk": false
+  },
+  {
+   "name": "p33_skirt.jpg",
+   "segMs": 2272,
+   "segInfer": 2267,
+   "segLoad": 0,
+   "clsMs": 56,
+   "clsInfer": 53,
+   "cls": {
+    "status": "suggest",
+    "category": "bottom",
+    "subcategory": "skirt",
+    "catProb": 0.747,
+    "top": [
+     {
+      "label": "overskirt",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.569
+     },
+     {
+      "label": "cloak",
+      "cat": "outer",
+      "sub": null,
+      "p": 0.128
+     },
+     {
+      "label": "hoopskirt",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.116
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "high"
+   },
+   "pattern": "素色",
+   "foreground": 0.534,
+   "heap": 38760785,
+   "label": {
+    "file": "p33_skirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/skirt/0558b2c5-be00-49de-b27f-8c88114ac36f.jpg",
+    "audience": "女",
+    "category": "bottom",
+    "subcategories": [
+     "pleated",
+     "skirt"
+    ],
+    "colors": [
+     "海軍藍",
+     "黑色"
+    ],
+    "pattern": "素色",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": true,
+   "colorOk": true,
+   "patternOk": true
+  },
+  {
+   "name": "p34_skirt.jpg",
+   "segMs": 2314,
+   "segInfer": 2310,
+   "segLoad": 0,
+   "clsMs": 69,
+   "clsInfer": 64,
+   "cls": {
+    "status": "suggest",
+    "category": "bottom",
+    "subcategory": null,
+    "catProb": 0.773,
+    "top": [
+     {
+      "label": "jean",
+      "cat": "bottom",
+      "sub": "jeans",
+      "p": 0.382
+     },
+     {
+      "label": "miniskirt",
+      "cat": "bottom",
+      "sub": "miniskirt",
+      "p": 0.299
+     },
+     {
+      "label": "swimming trunks",
+      "cat": "bottom",
+      "sub": "shorts",
+      "p": 0.085
+     }
+    ]
+   },
+   "color": {
+    "primary": "深棕",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.547,
+   "heap": 37696877,
+   "label": {
+    "file": "p34_skirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/skirt/2001dec1-1e0a-4c11-9d15-120b019b3dea.jpg",
+    "audience": "女",
+    "category": "bottom",
+    "subcategories": [
+     "skirt",
+     "midiskirt"
+    ],
+    "colors": [
+     "棕色",
+     "灰色",
+     "炭灰",
+     "卡其"
+    ],
+    "pattern": "其他",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": null
+  },
+  {
+   "name": "p35_skirt.jpg",
+   "segMs": 1893,
+   "segInfer": 1889,
+   "segLoad": 0,
+   "clsMs": 42,
+   "clsInfer": 40,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.268,
+    "top": [
+     {
+      "label": "mailbag",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.239
+     },
+     {
+      "label": "jersey",
+      "cat": "top",
+      "sub": "tshirt",
+      "p": 0.087
+     },
+     {
+      "label": "sarong",
+      "cat": "bottom",
+      "sub": "skirt",
+      "p": 0.026
+     }
+    ]
+   },
+   "color": {
+    "primary": "丹寧",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.388,
+   "heap": 32927342,
+   "label": {
+    "file": "p35_skirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/skirt/24963db3-649c-4f04-8da3-0375ede8e0a6.jpg",
+    "audience": "女",
+    "category": "bottom",
+    "subcategories": [
+     "miniskirt",
+     "skirt"
+    ],
+    "colors": [
+     "淺藍"
+    ],
+    "pattern": "素色",
+    "background": "掛在牆上衣架",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": true
+  },
+  {
+   "name": "p36_skirt.jpg",
+   "segMs": 1798,
+   "segInfer": 1794,
+   "segLoad": 0,
+   "clsMs": 44,
+   "clsInfer": 42,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.122,
+    "top": [
+     {
+      "label": "miniskirt",
+      "cat": "bottom",
+      "sub": "miniskirt",
+      "p": 0.11
+     },
+     {
+      "label": "poncho",
+      "cat": "outer",
+      "sub": null,
+      "p": 0.072
+     },
+     {
+      "label": "stole",
+      "cat": "accessory",
+      "sub": "scarf",
+      "p": 0.054
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": "素色",
+   "foreground": 0.352,
+   "heap": 29442121,
+   "label": {
+    "file": "p36_skirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/skirt/309829b2-6d1a-4173-8d46-2dbdd10aad90.jpg",
+    "audience": "女",
+    "category": "bottom",
+    "subcategories": [
+     "miniskirt",
+     "skirt"
+    ],
+    "colors": [
+     "黑色",
+     "海軍藍",
+     "炭灰"
+    ],
+    "pattern": "其他",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": false
+  },
+  {
+   "name": "p37_t-shirt.jpg",
+   "segMs": 2137,
+   "segInfer": 2132,
+   "segLoad": 0,
+   "clsMs": 79,
+   "clsInfer": 76,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.542,
+    "top": [
+     {
+      "label": "sweatshirt",
+      "cat": "top",
+      "sub": "sweat",
+      "p": 0.418
+     },
+     {
+      "label": "poncho",
+      "cat": "outer",
+      "sub": null,
+      "p": 0.218
+     },
+     {
+      "label": "jersey",
+      "cat": "top",
+      "sub": "tshirt",
+      "p": 0.123
+     }
+    ]
+   },
+   "color": {
+    "primary": "紅色",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.481,
+   "heap": 28218272,
+   "label": {
+    "file": "p37_t-shirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/t-shirt/01fd527c-da05-4141-861c-3aaec8070601.jpg",
+    "audience": "中性",
+    "category": "top",
+    "subcategories": [
+     "tshirt"
+    ],
+    "colors": [
+     "橘色",
+     "紅色",
+     "棕色"
+    ],
+    "pattern": "素色",
+    "background": "淺色布面",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p38_t-shirt.jpg",
+   "segMs": 2011,
+   "segInfer": 2006,
+   "segLoad": 0,
+   "clsMs": 43,
+   "clsInfer": 40,
+   "cls": {
+    "status": "suggest",
+    "category": "top",
+    "subcategory": "tshirt",
+    "catProb": 0.649,
+    "top": [
+     {
+      "label": "jersey",
+      "cat": "top",
+      "sub": "tshirt",
+      "p": 0.62
+     },
+     {
+      "label": "pajama",
+      "cat": "lounge",
+      "sub": "pajamas",
+      "p": 0.037
+     },
+     {
+      "label": "sweatshirt",
+      "cat": "top",
+      "sub": "sweat",
+      "p": 0.029
+     }
+    ]
+   },
+   "color": {
+    "primary": "黑色",
+    "secondary": [
+     "裸膚"
+    ],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.479,
+   "heap": 27618707,
+   "label": {
+    "file": "p38_t-shirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/t-shirt/05d01bf9-6ff5-4c5e-b946-b4ca004a125b.jpg",
+    "audience": "中性",
+    "category": "top",
+    "subcategories": [
+     "tshirt"
+    ],
+    "colors": [
+     "白色",
+     "海軍藍"
+    ],
+    "pattern": "條紋",
+    "background": "床單",
+    "shot": "平放"
+   },
+   "catOk": true,
+   "subOk": true,
+   "colorOk": false,
+   "patternOk": null
+  },
+  {
+   "name": "p39_t-shirt.jpg",
+   "segMs": 2266,
+   "segInfer": 2262,
+   "segLoad": 0,
+   "clsMs": 43,
+   "clsInfer": 41,
+   "cls": {
+    "status": "unsupported",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.801,
+    "top": [
+     {
+      "label": "poncho",
+      "cat": "outer",
+      "sub": null,
+      "p": 0.741
+     },
+     {
+      "label": "jersey",
+      "cat": "top",
+      "sub": "tshirt",
+      "p": 0.079
+     },
+     {
+      "label": "sweatshirt",
+      "cat": "top",
+      "sub": "sweat",
+      "p": 0.051
+     }
+    ]
+   },
+   "color": {
+    "primary": "炭灰",
+    "secondary": [],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.529,
+   "heap": 27736560,
+   "label": {
+    "file": "p39_t-shirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/t-shirt/0af4203f-8998-4719-92fe-65c14a6b6093.jpg",
+    "audience": "中性",
+    "category": "top",
+    "subcategories": [
+     "tshirt"
+    ],
+    "colors": [
+     "灰色",
+     "炭灰",
+     "淺灰"
+    ],
+    "pattern": "素色",
+    "background": "淺色布面",
+    "shot": "吊掛"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": true,
+   "patternOk": null
+  },
+  {
+   "name": "p40_t-shirt.jpg",
+   "segMs": 1954,
+   "segInfer": 1950,
+   "segLoad": 0,
+   "clsMs": 42,
+   "clsInfer": 40,
+   "cls": {
+    "status": "pending",
+    "category": null,
+    "subcategory": null,
+    "catProb": 0.035,
+    "top": [
+     {
+      "label": "wallet",
+      "cat": "accessory",
+      "sub": null,
+      "p": 0.02
+     },
+     {
+      "label": "purse",
+      "cat": "accessory",
+      "sub": "bag",
+      "p": 0.008
+     },
+     {
+      "label": "jersey",
+      "cat": "top",
+      "sub": "tshirt",
+      "p": 0.006
+     }
+    ]
+   },
+   "color": {
+    "primary": "裸膚",
+    "secondary": [
+     "黑色"
+    ],
+    "confidence": "low"
+   },
+   "pattern": null,
+   "foreground": 0.516,
+   "heap": 40131569,
+   "label": {
+    "file": "p40_t-shirt.jpg",
+    "source": "alexeygrigorev/clothing-dataset-small test/t-shirt/0c024616-1289-4747-91da-71a4aedd4ced.jpg",
+    "audience": "女",
+    "category": "top",
+    "subcategories": [
+     "croptop",
+     "tshirt"
+    ],
+    "colors": [
+     "白色",
+     "多色"
+    ],
+    "pattern": "圖案／文字",
+    "background": "淺色布面",
+    "shot": "平放"
+   },
+   "catOk": null,
+   "subOk": null,
+   "colorOk": false,
+   "patternOk": null
+  }
+ ]
+}

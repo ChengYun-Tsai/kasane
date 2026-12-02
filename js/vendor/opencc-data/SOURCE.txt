@@ -1,0 +1,5 @@
+Source: npm package opencc-js@1.4.2 (https://github.com/nk2028/opencc-js), files dist/esm-lib/dict/STCharacters.js,
+TWVariants.js and TWPhrases.js, copied unmodified. The dictionary data is generated from opencc-data
+(https://github.com/nk2028/opencc-data, derived from OpenCC https://github.com/BYVoid/OpenCC) and is licensed under the
+Apache License 2.0 (LICENSE-Apache-2.0.txt). KASANE. uses it only to convert place names returned by the city search
+service from Simplified to Traditional Chinese (Taiwan); the converter itself is js/zhtw.js.

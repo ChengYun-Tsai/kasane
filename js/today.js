@@ -8,6 +8,7 @@ import { openDialog, confirmDialog, icon, section, chipsHtml, colorDot } from '.
 import { engineInput, useJob, progressHtml, STYLES, RULE_VERSION } from './insights.js';
 import { collageHtml } from './outfits.js';
 import { getWeather, cached, searchCity, assess, onWeatherCleared } from './weather/weather.js';
+import { TAIWAN_CITIES, toTW } from './zhtw.js';
 import { conditionsFromWeather, applyWeather } from './weather/today.js';
 
 const T = () => S.ui.today || (S.ui.today = { style: '', occasion: '', scope: 'all', seen: [], picks: null, manual: null });
@@ -62,18 +63,18 @@ function weatherCard() {
   }
   const res = wx.res && wx.pid === S.profile.id && wx.key === locKey(loc) ? wx.res : null;
   if (!res || !res.data) {
-    if (loc && wx.loading) return `<div class="panel wxcard" role="status"><span class="eyebrow">Weather</span><p class="muted">正在取得 ${esc(loc.name)} 的天氣…</p>${btns}</div>`;
+    if (loc && wx.loading) return `<div class="panel wxcard" role="status"><span class="eyebrow">Weather</span><p class="muted">正在取得 ${esc(toTW(loc.name))} 的天氣…</p>${btns}</div>`;
     if (loc && res && res.error) return `<div class="panel wxcard"><span class="eyebrow">Weather</span><p><strong>無法取得天氣</strong>：${esc(res.error)}</p><p class="muted">沒有可用的天氣資料。可以稍後重試，或手動設定今日氣溫；衣櫥其他功能不受影響。</p>${btns}</div>`;
     return `<div class="panel wxcard"><span class="eyebrow">Weather</span><p>選擇城市後，今日穿搭會參考當地天氣（資料來源：Open-Meteo，免費、不需帳號）。也可以手動設定氣溫。</p>${btns}</div>`;
   }
   const w = res.data; const a = assess(w, Date.now());
   const err = res.error ? ` · 最新更新失敗：${esc(res.error)}，顯示上次的資料` : '';
   if (a.notToday) {
-    return `<div class="panel wxcard"><div class="row"><span class="eyebrow">Weather · ${esc(loc.name)}</span><span class="pill pill-warn">不是今日資料</span></div>
+    return `<div class="panel wxcard"><div class="row"><span class="eyebrow">Weather · ${esc(toTW(loc.name))}</span><span class="pill pill-warn">不是今日資料</span></div>
       <p><strong>目前只有 ${esc(md(w.date))} 的天氣資料</strong>（${Math.round(w.tmin)}–${Math.round(w.tmax)}°C），不是今天的天氣${wx.loading ? '，正在更新…' : '。'}</p>
       <p class="hint">資料來源：Open-Meteo（CC BY 4.0）· 取得時間 ${hhmm(w.fetchedAt)}${err}</p><p class="muted">請重新整理，或手動設定今天的氣溫。</p>${btns}</div>`;
   }
-  return `<div class="panel wxcard"><div class="row"><span class="eyebrow">Weather · ${esc(loc.name)}</span>${a.stale ? '<span class="pill pill-warn">可能已過期</span>' : ''}</div>
+  return `<div class="panel wxcard"><div class="row"><span class="eyebrow">Weather · ${esc(toTW(loc.name))}</span>${a.stale ? '<span class="pill pill-warn">可能已過期</span>' : ''}</div>
     <div class="wx-main"><span class="bigtext">${w.temp !== null ? Math.round(w.temp) : '—'}<small class="unit">°C</small></span><span>${esc(w.text)}</span></div>
     <ul class="plain wx-list"><li>今日 ${Math.round(w.tmin)}–${Math.round(w.tmax)}°C（溫差 ${Math.round((w.tmax - w.tmin) * 10) / 10}°C）</li>
       <li>降雨機率 ${w.precipProb !== null ? `${w.precipProb}%` : '—'}</li>${w.apparent !== null ? `<li>體感 ${Math.round(w.apparent)}°C</li>` : ''}</ul>
@@ -135,12 +136,13 @@ export function todaySection() {
 async function saveLocation(loc) {
   const p = S.profile; const gen = S.gen;
   const next = { ...p, settings: { ...p.settings, weather: normaliseWeatherSetting({ location: loc }) }, updatedAt: nowISO() };
-  try { await db.saveProfile(next); await refreshProfiles(); if (gen !== S.gen || !S.profile || S.profile.id !== p.id) return; S.profile = S.profiles.find((x) => x.id === p.id) || next; T().manual = null; T().picks = null; wx.pid = null; emit('render'); toast(loc ? `已設定城市：${loc.name}` : '已清除城市'); } catch (e) { toast(storageErrorMessage(e), 'error'); }
+  try { await db.saveProfile(next); await refreshProfiles(); if (gen !== S.gen || !S.profile || S.profile.id !== p.id) return; S.profile = S.profiles.find((x) => x.id === p.id) || next; T().manual = null; T().picks = null; wx.pid = null; emit('render'); toast(loc ? `已設定城市：${toTW(loc.name)}` : '已清除城市'); } catch (e) { toast(storageErrorMessage(e), 'error'); }
 }
 function openCityPicker() {
   const h = openDialog({
     title: '選擇城市', size: 'sm', cls: 'kdlg-city',
-    body: '<div class="field"><label for="wx-q">城市名稱</label><div class="row"><input id="wx-q" type="search" maxlength="60" placeholder="例如：台北、Tokyo"><button type="button" data-act="find">搜尋</button></div></div><div id="wx-res"></div><p class="hint">城市搜尋與天氣資料由 Open-Meteo 提供；只會送出城市名稱或四捨五入到小數兩位的座標。</p>',
+    body: `<div class="field"><label>臺灣縣市</label><div class="chips tw-cities" role="group" aria-label="臺灣縣市">${TAIWAN_CITIES.map((c, i) => `<button type="button" data-act="twpick" data-i="${i}">${esc(c.name)}</button>`).join('')}</div></div>
+      <div class="field"><label for="wx-q">其他城市（含國外）</label><div class="row"><input id="wx-q" type="search" maxlength="60" placeholder="例如：東京、Tokyo、紐約"><button type="button" data-act="find">搜尋</button></div></div><div id="wx-res"></div><p class="hint">臺灣縣市已內建，不需搜尋。其他城市由 Open-Meteo 搜尋，名稱會轉為臺灣繁體中文；天氣只會送出四捨五入到小數兩位的座標。</p>`,
     footer: `${location() ? '<button type="button" class="danger-outline" data-act="clear">清除城市</button>' : ''}<button type="button" data-act="cancel">關閉</button>`,
     actions: {
       cancel: () => h.close(),
@@ -155,6 +157,7 @@ function openCityPicker() {
         } catch (e) { out.innerHTML = `<p class="field-error">${esc(e.message)}</p><p class="muted">可以改用「手動設定」。</p>`; }
         t.disabled = false;
       },
+      twpick: async (t) => { const c = TAIWAN_CITIES[Number(t.dataset.i)]; if (c) { await saveLocation({ name: c.name, admin1: '', country: '臺灣', latitude: c.latitude, longitude: c.longitude, timezone: c.timezone, source: 'builtin' }); h.close(true); } },
       pick: async (t) => { const c = h.list && h.list[Number(t.dataset.i)]; if (c) { await saveLocation({ ...c, source: 'search' }); h.close(true); } },
     },
   });

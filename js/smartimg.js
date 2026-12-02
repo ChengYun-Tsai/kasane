@@ -120,7 +120,7 @@ export async function removeBackground(source) {
 export async function recognize(source, known = null) {
   if (!(await ensureModels('recognize'))) return null;
   try {
-    return await runWithProgress('智慧辨識', async (onStage) => {
+    return await runWithProgress('靈感照片分析', async (onStage) => {
       const seg = known || await segment(source, { onStage });
       const cls = await classify(source, { onStage });
       const col = colorsFromMask(source, seg.mask, seg.size, COLORS, MULTI_COLOR);

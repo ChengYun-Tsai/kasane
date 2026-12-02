@@ -1,0 +1,61 @@
+{
+  "version": "Phase 5 v0.2（修改前，未改動的原始專案）",
+  "date": "2026-12-02",
+  "env": "Chromium headless + Node, Linux",
+  "suites": [
+    {
+      "suite": "engine",
+      "label": "演算法（engine_test）",
+      "passed": 43,
+      "total": 43
+    },
+    {
+      "suite": "aiunit",
+      "label": "Phase 5 單元（ai_unit_test）",
+      "passed": 17,
+      "total": 17
+    },
+    {
+      "suite": "e2e",
+      "label": "Phase 2 原有（e2e_test）",
+      "passed": 26,
+      "total": 26
+    },
+    {
+      "suite": "v02",
+      "label": "Phase 2 v0.2 備份安全（e2e_v02_test）",
+      "passed": 47,
+      "total": 47
+    },
+    {
+      "suite": "p3",
+      "label": "Phase 3（e2e_p3_test）",
+      "passed": 47,
+      "total": 47
+    },
+    {
+      "suite": "p32",
+      "label": "Phase 3 v0.2 一致性（e2e_p32_test）",
+      "passed": 17,
+      "total": 17
+    },
+    {
+      "suite": "p4",
+      "label": "Phase 4 介面／資料（e2e_p4_test）",
+      "passed": 20,
+      "total": 20
+    },
+    {
+      "suite": "p5",
+      "label": "Phase 5 介面（e2e_p5_test）",
+      "passed": 41,
+      "total": 41
+    },
+    {
+      "suite": "p52",
+      "label": "Phase 5 v0.2 天氣（e2e_p52_test）",
+      "passed": 13,
+      "total": 13
+    }
+  ]
+}

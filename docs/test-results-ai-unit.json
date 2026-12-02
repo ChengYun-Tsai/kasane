@@ -1,0 +1,221 @@
+{
+  "suite": "ai-unit",
+  "passed": 17,
+  "total": 17,
+  "results": [
+    {
+      "id": "U01",
+      "name": "model files match the pinned SHA-256 and sizes",
+      "ok": true,
+      "checks": [
+        "✓ vendor/onnxruntime-web-1.20.1/ort-wasm-simd-threaded.wasm size 11246032",
+        "✓ vendor/onnxruntime-web-1.20.1/ort-wasm-simd-threaded.wasm sha256",
+        "✓ models/u2netp.onnx size 4574861",
+        "✓ models/u2netp.onnx sha256",
+        "✓ models/mobilenetv2-12.onnx size 13964571",
+        "✓ models/mobilenetv2-12.onnx sha256"
+      ]
+    },
+    {
+      "id": "U02",
+      "name": "mask → alpha: threshold, soft edge, resize",
+      "ok": true,
+      "checks": [
+        "✓ hard edge 0 / 255",
+        "✓ soft edge has partial alpha",
+        "✓ normalize min-max",
+        "✓ CHW tensor normalised"
+      ]
+    },
+    {
+      "id": "U03",
+      "name": "dominant colours ignore background pixels (mask weights) and are deterministic",
+      "ok": true,
+      "checks": [
+        "✓ same input → same clusters",
+        "✓ navy garment on light background → 海軍藍 (high)",
+        "✓ without the mask the background interferes (shows why the mask is used)"
+      ]
+    },
+    {
+      "id": "U04",
+      "name": "multi-colour and low-confidence colours are not presented as certain",
+      "ok": true,
+      "checks": [
+        "✓ three equal colours → 多色 (low)",
+        "✓ busy garment → no pattern suggestion"
+      ]
+    },
+    {
+      "id": "U05",
+      "name": "classification policy: only verified categories, otherwise pending / unsupported",
+      "ok": true,
+      "checks": [
+        "✓ jean 0.9 → bottom / jeans",
+        "✓ trench coat → unsupported (outer not verified), nothing filled",
+        "✓ jersey 0.3 → pending",
+        "✓ softmax sums to 1"
+      ]
+    },
+    {
+      "id": "U06",
+      "name": "Open-Meteo response parsing (documented format) and request URL",
+      "ok": true,
+      "checks": [
+        "✓ values read as-is",
+        "✓ code text, source, time",
+        "✓ missing max/min → error (never invented)",
+        "✓ rounded coordinates, auto timezone",
+        "✓ unknown code / cache key"
+      ]
+    },
+    {
+      "id": "U07",
+      "name": "weather → conditions (season, swing, rain)",
+      "ok": true,
+      "checks": [
+        "✓ hot day → 夏",
+        "✓ cold rainy day with 8°C swing",
+        "✓ mild days: calendar half"
+      ]
+    },
+    {
+      "id": "U08",
+      "name": "today layer: removes clearly unsuitable looks, never assumes waterproofing or warmth",
+      "ok": true,
+      "checks": [
+        "✓ thick top removed at 30°C",
+        "✓ explicitly waterproof shoes ranked first",
+        "✓ other shoes: caution, not assumed waterproof",
+        "✓ only explicit text counts",
+        "✓ big swing → outer suggestion or caution",
+        "✓ missing thickness → reminder"
+      ]
+    },
+    {
+      "id": "U09",
+      "name": "URL validation: only http(s), no credentials, no script URLs",
+      "ok": true,
+      "checks": [
+        "✓ rejected: javascript:alert(1)",
+        "✓ rejected: data:text/html,hi",
+        "✓ rejected: file:///etc/passwd",
+        "✓ rejected: ftp://x.com/a",
+        "✓ rejected: https://user:pass@shop.com/p",
+        "✓ rejected: https://exa mple.com",
+        "✓ rejected: ",
+        "✓ rejected: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "✓ bare host → https",
+        "✓ http allowed"
+      ]
+    },
+    {
+      "id": "U10",
+      "name": "per-profile weather setting & outfit reference field normalisation",
+      "ok": true,
+      "checks": [
+        "✓ coordinates rounded to 2 decimals",
+        "✓ invalid coordinates dropped",
+        "✓ referenceAssetId kept"
+      ]
+    },
+    {
+      "id": "U11",
+      "name": "manual refresh: 2-minute minimum only; automatic: 30-minute cache",
+      "ok": true,
+      "checks": [
+        "✓ first load → 1 request",
+        "✓ manual refresh after 1 min → no request (throttled, 60 s left)",
+        "✓ automatic after 15 min → cache",
+        "✓ manual refresh after 15 min → request sent (v0.1 sent 0)",
+        "✓ manual again 1 min later → throttled",
+        "✓ automatic after the 30-min cache expires → request"
+      ]
+    },
+    {
+      "id": "U12",
+      "name": "failures back off for 2 minutes (no request loop); last good data kept and marked",
+      "ok": true,
+      "checks": [
+        "✓ offline: error + previous data",
+        "✓ within 2 min of the failure: no new request (auto or manual)",
+        "✓ after the back-off: request again and recover",
+        "✓ no cache + HTTP error → no data, never invented"
+      ]
+    },
+    {
+      "id": "U13",
+      "name": "freshness recomputed from the clock; yesterday’s forecast is never today’s",
+      "ok": true,
+      "checks": [
+        "✓ same data: fresh at +10 min, stale at +3.5 h (no new request needed to know)",
+        "✓ after midnight at the location → not today, even though only 15.5 h old",
+        "✓ next day: cache is not reused automatically; offline → returned as not-today",
+        "✓ date is taken at the location (UTC offset)"
+      ]
+    },
+    {
+      "id": "U14",
+      "name": "clearing the weather cache clears memory state and the next call fetches again",
+      "ok": true,
+      "checks": [
+        "✓ hook called; no stale back-off; fresh request; cache rebuilt"
+      ]
+    },
+    {
+      "id": "U15",
+      "name": "rain wording: negations, conflicts and unknown never count as rain-ready",
+      "ok": true,
+      "checks": [
+        "✓ 「不防水」→ no",
+        "✓ 「非防水材質」→ no",
+        "✓ 「雨天不可穿」→ no",
+        "✓ 「not waterproof」→ no",
+        "✓ 「Not water-resistant」→ no",
+        "✓ 「non-waterproof」→ no",
+        "✓ 「下雨天不宜」→ no",
+        "✓ 「怕水，雨中穿會變色」→ no",
+        "✓ 「防水性差」→ no",
+        "✓ 「沒有防水」→ no",
+        "✓ 「防水」→ yes",
+        "✓ 「防潑水外層」→ yes",
+        "✓ 「Gore-Tex」→ yes",
+        "✓ 「雨靴」→ yes",
+        "✓ 「雨天可穿」→ yes",
+        "✓ 「waterproof」→ yes",
+        "✓ 「適合雨天」→ yes",
+        "✓ 「晴雨兩用」→ yes",
+        "✓ material says waterproof, notes say no → conflict (not ready)",
+        "✓ no information → unknown",
+        "✓ only the explicit 雨靴 gets rain priority",
+        "✓ 「不防水」→ caution",
+        "✓ conflict → ask the user to check"
+      ]
+    },
+    {
+      "id": "U16",
+      "name": "22°C / 5°C: daytime is not cold, mornings/evenings are — advice, not blanket removal",
+      "ok": true,
+      "checks": [
+        "✓ cold=false coldEdges=true swing=17",
+        "✓ no look removed just because the morning is cold",
+        "✓ look with a compatible outer ranks first, with advice",
+        "✓ thin look without outer → warm-up caution",
+        "✓ unknown thickness → not assumed warm",
+        "✓ 12°C / 5°C stays a cold day (existing rule)",
+        "✓ 24°C / 18°C: no cold-edge advice"
+      ]
+    },
+    {
+      "id": "U17",
+      "name": "invalid forecasts are rejected (date, max < min, impossible values)",
+      "ok": true,
+      "checks": [
+        "✓ missing / invalid date",
+        "✓ max 5 < min 22",
+        "✓ impossible / non-numeric temperature",
+        "✓ out-of-range rain probability → unknown (not invented); offset kept"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "total": 26,
+  "passed": 26,
+  "console_errors": [],
+  "alerts": [],
+  "results": [
+    {
+      "id": "T01",
+      "name": "新增兩個獨立使用者",
+      "pass": true,
+      "detail": "profiles=['Alice 衣櫥', 'Ben 的衣櫥'], 目前=目前衣櫥：Ben 的衣櫥，切換或管理衣櫥"
+    },
+    {
+      "id": "T02",
+      "name": "建立至少 20 件測試衣物",
+      "pass": true,
+      "detail": "Alice 14 件 + Ben 6 件 = 20"
+    },
+    {
+      "id": "T02b",
+      "name": "八大類別／胸罩尺寸欄位／分析參與預設值",
+      "pass": true,
+      "detail": "bra sizes={'underband': '75', 'cup': 'B'} analysis={'includeInOutfits': False, 'includeInTryOn': False, 'overridden': False}; 居家服={'includeInOutfits': False, 'includeInTryOn': True, 'overridden': False}"
+    },
+    {
+      "id": "T02c",
+      "name": "未填名稱依類別與顏色產生，未知欄位不填假資料",
+      "pass": true,
+      "detail": "name='' 顯示含「棕色配件」=True"
+    },
+    {
+      "id": "T03",
+      "name": "不同使用者資料無混用",
+      "pass": true,
+      "detail": "Ben 顯示 6 件、Alice 顯示 14 件、交叉洩漏 0、圖片擁有者不符 0、切換後搜尋已清除=True"
+    },
+    {
+      "id": "T04",
+      "name": "衣物新增、編輯、刪除正常",
+      "pass": true,
+      "detail": "編輯成功=True、刪除衣物=True、孤立圖片已清除=True、剩 13 件"
+    },
+    {
+      "id": "T05",
+      "name": "圖片裁切、旋轉、壓縮及儲存正常",
+      "pass": true,
+      "detail": "全部通過：大圖壓縮至 1600×1200、大圖縮圖長邊 480、大圖檔案縮小、小圖不放大 300×400、透明 PNG 存為 WebP/PNG、EXIF 方向 6 轉正為直式、右轉 90° 後 1200×1600、1:1 裁切為正方形、WebP 可讀取、自由裁切變小、透明背景保留（角落 alpha=0）、方向正確（EXIF 6：原右緣紅條轉至下方）"
+    },
+    {
+      "id": "T05b",
+      "name": "錯誤格式、損毀及過大圖片處理",
+      "pass": true,
+      "detail": "{\"corrupt.jpg\": \"圖片已損毀或無法讀取 / 拒絕儲存=True\", \"fake.jpg\": \"不支援的檔案格式，請選擇 JPEG、PNG、WebP 或 HEIC 圖片 / 拒絕儲存=True\", \"huge.jpg\": \"圖片超過 40 MB，請先縮小或改用截圖 / 拒絕儲存=True\"}"
+    },
+    {
+      "id": "T06",
+      "name": "搜尋、篩選及排序正常",
+      "pass": true,
+      "detail": "品牌=['霧藍牛津襯衫'] 類別=['海軍藍外套', '深藍休閒西裝', '軍綠短版外套'] 名稱=['深藍丹寧褲'] 冬季=['深藍丹寧褲', '深藍休閒西裝'] 冬季+CityBoy=['深藍丹寧褲'] 海軍藍=['海軍藍外套', '深藍休閒西裝'] 價格高→低（子類別內）=True"
+    },
+    {
+      "id": "T07",
+      "name": "同一件衣物可加入多個膠囊（只存 ID 引用）",
+      "pass": true,
+      "detail": "襯衫所屬膠囊=['日常通勤', '東京旅行']；範圍選單顯示「全部衣物 · 21 件 / 日常通勤 · 3 件 / 東京旅行 · 2 件」"
+    },
+    {
+      "id": "T08",
+      "name": "刪除膠囊不會刪除原始衣物",
+      "pass": true,
+      "detail": "衣物 27→27、圖片 81→81、剩餘膠囊=['日常通勤']"
+    },
+    {
+      "id": "T08b",
+      "name": "刪除衣物同步移除膠囊引用",
+      "pass": true,
+      "detail": "日常通勤剩 2 件引用"
+    },
+    {
+      "id": "T09c",
+      "name": "各使用者獨立設定顯示／隱藏類別，不刪資料",
+      "pass": true,
+      "detail": "隱藏前 20 件 → 隱藏後 19 件 → 恢復 20 件；資料庫 26→26；Ben 不受影響=True"
+    },
+    {
+      "id": "T10",
+      "name": "重新整理後資料保留",
+      "pass": true,
+      "detail": "衣物 26 件、目前衣櫥=目前衣櫥：Alice 衣櫥，切換或管理衣櫥、縮圖全部載入=True"
+    },
+    {
+      "id": "T11",
+      "name": "單一使用者及全部資料備份正常",
+      "pass": true,
+      "detail": "單一：1 衣櫥 / 60 張圖；全部：2 衣櫥 / 26 件 / 78 張圖；含格式版本 v5 與日期 2026-12-02；lastBackupAt 已記錄"
+    },
+    {
+      "id": "T12",
+      "name": "匯入後圖片及衣物資料完整（另存新衣櫥）",
+      "pass": true,
+      "detail": "新衣櫥 2 個、衣物 26/26 件名稱一致=True、圖片資料完整=True、畫面縮圖 20 張全部載入=True、膠囊保留=True"
+    },
+    {
+      "id": "T12b",
+      "name": "覆蓋匯入（安全交易）",
+      "pass": true,
+      "detail": "Alice 還原為備份內容（20 件）、其他衣櫥不受影響=True、孤立圖片 0"
+    },
+    {
+      "id": "T12c",
+      "name": "合併匯入：保留較新資料並補回缺少項目",
+      "pass": true,
+      "detail": "較新編輯保留=True、刪除項目補回=True、件數 20"
+    },
+    {
+      "id": "T13",
+      "name": "損毀備份不會破壞原有資料",
+      "pass": true,
+      "detail": "{\"truncated.zip\": \"ZIP 檔案已損毀或不完整，無法讀取\", \"random.zip\": \"ZIP 檔案已損毀或不完整，無法讀取\", \"notzip.zip\": \"這不是 ZIP 備份檔\", \"tampered.zip\": \"data.json 大小與 manifest 不符，備份可能已損毀\", \"missing_image.zip\": \"備份完整性檢查未通過，已停止匯入，現有資料未變更。\", \"future_version.zip\": \"此備份由較新版本（格式 v99）建立，請先更新 App 再匯入\", \"svg_as_jpg.zip\": \"備份完整性檢查未通過，已停止匯入，現有資料未變更。\", \"traversal.zip\": \"備份內含不屬於 KASANE. 備份格式的檔案，已拒絕匯入\"}；資料庫完全未變更=True"
+    },
+    {
+      "id": "T14",
+      "name": "特殊字元、空值、異常輸入及不安全網址",
+      "pass": true,
+      "detail": "必填錯誤=['請加入衣物圖片', '請選擇衣物類別', '請選擇主要顏色']；不安全網址訊息=\"只接受 http:// 或 https:// 開頭的網址 | 只接受 http:// 或 https:// 開頭的網址 | 只接受 http:// 或 http…\"；價格錯誤=\"價格請輸入數字（最多兩位小數）\"；1,290→1290；空白品牌→\"\"；網址補全→https://shop.example.com/item?id=1&q=%3Cb%3E；標題原樣顯示=True；注入節點=0；alert 次數=0"
+    },
+    {
+      "id": "T01b",
+      "name": "刪除使用者：顯示資料、備份入口、二次確認",
+      "pass": true,
+      "detail": "刪除前清單「衣物 1 件 圖片（含縮圖、頭像與實拍照片） 3 張 · 33 KB 膠囊衣櫥 0 個 收藏穿搭 0 套 穿著紀錄（含實拍照片） 0 筆 願望清單 0 筆」；勾選前按鈕停用=True；備份入口=True；殘留紀錄 0；其他衣櫥不受影響=True"
+    },
+    {
+      "id": "T17",
+      "name": "正式模式未出現虛構分析數據",
+      "pass": true,
+      "detail": "找到的示意字串=[]"
+    },
+    {
+      "id": "T15",
+      "name": "手機與桌面版面無溢出、遮擋或跑版",
+      "pass": true,
+      "detail": "檢查 360/390/1280 寬度 × 五大頁面 + 表單/詳情/膠囊/篩選對話框；問題=[]"
+    },
+    {
+      "id": "T18",
+      "name": "離線操作與更新後的資料保留",
+      "pass": true,
+      "detail": "SW 控制=True、scope=http://127.0.0.1:8765/、快取=['kasane-wardrobe-shell-0.5.2']→['kasane-wardrobe-shell-0.5.2-qa-update']、離線可開啟並新增（54 件）、更新後仍 54 件"
+    },
+    {
+      "id": "T10b",
+      "name": "關閉瀏覽器重開後資料保留並記住最後衣櫥",
+      "pass": true,
+      "detail": "關閉前 54 件 → 重開 54 件，開啟衣櫥=目前衣櫥：Alice 衣櫥，切換或管理衣櫥"
+    },
+    {
+      "id": "T17b",
+      "name": "測試模式為獨立測試衣櫥並明確標示",
+      "pass": true,
+      "detail": "測試衣櫥 12 件、正式衣櫥混入 0 件、頁首顯示 TEST MODE"
+    }
+  ],
+  "env": "Chromium (Google Chrome headless) via Playwright on Linux — not iPhone Safari / not macOS Safari"
+}

@@ -225,7 +225,7 @@ function gcAssets(tx, profileId, candidates, fail, done) {
     }
   };
   const byP = (store, cb) => reqP(tx.objectStore(store).index('profileId').getAll(IDBKeyRange.only(profileId)), (rows) => { rows.forEach(cb); fin(); }, fail);
-  byP('garments', (g) => { refs.add(g.imageAssetId); refs.add(g.thumbAssetId); });
+  byP('garments', (g) => { refs.add(g.imageAssetId); refs.add(g.thumbAssetId); refs.add(g.originalAssetId); refs.add(g.cutoutAssetId); });
   byP('wearLogs', (w) => {
     refs.add(w.photoAssetId); refs.add(w.photoThumbAssetId);
     for (const it of (w.snapshot && w.snapshot.items) || []) refs.add(it.thumbAssetId);
@@ -375,7 +375,7 @@ export function deleteGarment(profileId, id) {
             os.put(next);
           }
           gs.delete(id);
-          gcAssets(tx, profileId, [g.imageAssetId, g.thumbAssetId], fail, (n) => { res.assetsDeleted = n; done(res); });
+          gcAssets(tx, profileId, [g.imageAssetId, g.thumbAssetId, g.originalAssetId, g.cutoutAssetId].filter(Boolean), fail, (n) => { res.assetsDeleted = n; done(res); });
         }, fail);
       }, fail);
     }, fail);

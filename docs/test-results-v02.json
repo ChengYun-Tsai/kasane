@@ -1,0 +1,290 @@
+{
+  "total": 47,
+  "passed": 47,
+  "console_errors": [],
+  "results": [
+    {
+      "id": "V00",
+      "name": "目前版本備份格式（含 checksums 欄位）",
+      "pass": true,
+      "detail": "formatVersion=5 checksums=sha256 appVersion=0.5.2"
+    },
+    {
+      "id": "N01",
+      "name": "不同衣櫥使用相同膠囊 ID（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  膠囊衣櫥：不同衣櫥使用相同 ID（24bb35dd…），匯入會互相覆蓋  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N02",
+      "name": "同一衣櫥重複膠囊 ID（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  膠囊衣櫥：同一衣櫥內 ID 重複（24bb35dd…）  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N03a",
+      "name": "預留資料表（outfits）同衣櫥重複 ID（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  穿搭（預留）：同一衣櫥內 ID 重複（b467ce27…） 穿搭資料無效：未命名穿搭（模板無效、缺少 slots） 「Alice」的穿搭／穿著紀錄數量與 manifest 不符（穿搭 2/0、紀錄 0/0）  現有資料沒有任何"
+    },
+    {
+      "id": "N03b",
+      "name": "預留資料表（wishlist）跨衣櫥重複 ID（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  願望清單：不同衣櫥使用相同 ID（b467ce27…），匯入會互相覆蓋 願望清單資料無效：b467ce27（請選擇類別） 「Alice」的願望清單數量與 manifest 不符（1/0） 「Ben」的願望清單數量與 manif"
+    },
+    {
+      "id": "N03c",
+      "name": "預留資料指向不存在的衣櫥（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  風格規則（預留）：資料不屬於備份中的衣櫥  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N03d",
+      "name": "不同衣櫥使用相同衣物 ID（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  衣物：不同衣櫥使用相同 ID（2f4ee7ef…），匯入會互相覆蓋 膠囊衣櫥「B 膠囊」引用了不存在或其他衣櫥的衣物（1 筆）  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N04",
+      "name": "manifest 缺少 data（應拒絕）",
+      "pass": true,
+      "detail": "manifest.json 缺少必要欄位或內容無效，已拒絕匯入  manifest.data 缺少或不完整（需含 path 與 bytes）  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N04",
+      "name": "manifest 缺少 files（應拒絕）",
+      "pass": true,
+      "detail": "manifest.json 缺少必要欄位或內容無效，已拒絕匯入  manifest.files 缺少  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N04",
+      "name": "manifest 缺少 exportedAt（應拒絕）",
+      "pass": true,
+      "detail": "manifest.json 缺少必要欄位或內容無效，已拒絕匯入  manifest.exportedAt 缺少或日期無效  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N04",
+      "name": "manifest 缺少 profiles（應拒絕）",
+      "pass": true,
+      "detail": "manifest.json 缺少必要欄位或內容無效，已拒絕匯入  manifest.profiles 缺少或為空  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N04",
+      "name": "manifest 缺少 schemaVersion（應拒絕）",
+      "pass": true,
+      "detail": "manifest.json 缺少必要欄位或內容無效，已拒絕匯入  manifest.schemaVersion 缺少或無效  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N04",
+      "name": "manifest 缺少 app（應拒絕）",
+      "pass": true,
+      "detail": "manifest.json 缺少必要欄位或內容無效，已拒絕匯入  manifest.app 缺少或不正確  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N04",
+      "name": "manifest 缺少 scope（應拒絕）",
+      "pass": true,
+      "detail": "manifest.json 缺少必要欄位或內容無效，已拒絕匯入  manifest.scope 缺少或無效  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N04",
+      "name": "manifest 缺少 formatVersion（應拒絕）",
+      "pass": true,
+      "detail": "manifest.json 缺少必要欄位或內容無效，已拒絕匯入  manifest.formatVersion 缺少或無效  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N04",
+      "name": "manifest 缺少 appVersion（應拒絕）",
+      "pass": true,
+      "detail": "manifest.json 缺少必要欄位或內容無效，已拒絕匯入  manifest.appVersion 缺少  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N05a",
+      "name": "缺少 data.json 檢查碼（應拒絕）",
+      "pass": true,
+      "detail": "備份缺少部分檢查碼，無法確認完整性，已拒絕匯入  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N05b",
+      "name": "缺少單張圖片檢查碼（應拒絕）",
+      "pass": true,
+      "detail": "備份缺少部分檢查碼，無法確認完整性，已拒絕匯入  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N05c",
+      "name": "圖片檢查碼不符（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  圖片檢查碼不符：images/3072cccc-c85a-4f25-9eda-62cf32d212a3/0eb73e4e-a44d-4a01-a465-161ddc4e53c6.jpg 「Alice」的頭像圖片遺失或屬於其他衣"
+    },
+    {
+      "id": "N05d",
+      "name": "data.json 檢查碼不符（應拒絕）",
+      "pass": true,
+      "detail": "data.json 檢查碼不符，備份可能已損毀或遭修改  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N05e",
+      "name": "檢查碼格式無效（應拒絕）",
+      "pass": true,
+      "detail": "備份的檢查碼格式無效，已拒絕匯入  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N06",
+      "name": "圖片標頭正確但無法解碼（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  圖片無法解碼（檔頭正確但內容損毀）：images/3072cccc-c85a-4f25-9eda-62cf32d212a3/0eb73e4e-a44d-4a01-a465-161ddc4e53c6.jpg 「Alice」的頭像"
+    },
+    {
+      "id": "N07a",
+      "name": "manifest 衣物數量與資料不符（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  「Alice」的數量與 manifest 不符（衣物 2/3、膠囊 1/1、圖片 7/7）  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N07b",
+      "name": "manifest 圖片清單多出不存在的檔案（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  manifest 列出的圖片檔不存在：images/3072cccc-c85a-4f25-9eda-62cf32d212a3/01b46367-51fc-439d-ab5c-8b75efda3fc4.jpg 圖片數量不一致：d"
+    },
+    {
+      "id": "N07c",
+      "name": "ZIP 內有未列於 manifest 的圖片（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  圖片檔未列於 manifest：images/3072cccc-c85a-4f25-9eda-62cf32d212a3/d335dca2-2127-48c3-a314-11444d5642cb.jpg  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N07d",
+      "name": "manifest 衣櫥清單與 data.json 不一致（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  manifest 列出的衣櫥與 data.json 不一致  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N08a",
+      "name": "膠囊引用不存在的衣物（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  膠囊衣櫥「A 膠囊」引用了不存在或其他衣櫥的衣物（1 筆）  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N08b",
+      "name": "膠囊引用其他衣櫥的衣物（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  膠囊衣櫥「A 膠囊」引用了不存在或其他衣櫥的衣物（1 筆）  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N08c",
+      "name": "頭像引用不存在的圖片（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  「Alice」的頭像圖片遺失或屬於其他衣櫥  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N08d",
+      "name": "兩件衣物共用同一張圖片（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  同一張圖片被多筆資料引用：7a1cc0c9…  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N08e",
+      "name": "圖片尺寸與資料不符（應拒絕）",
+      "pass": true,
+      "detail": "備份完整性檢查未通過，已停止匯入，現有資料未變更。  圖片尺寸與資料不符：images/3072cccc-c85a-4f25-9eda-62cf32d212a3/0eb73e4e-a44d-4a01-a465-161ddc4e53c6.jpg 「Alice」的頭像圖片遺失或屬於其"
+    },
+    {
+      "id": "N08f",
+      "name": "data.json 缺少資料表（應拒絕）",
+      "pass": true,
+      "detail": "data.json 缺少必要的資料表  缺少：wearLogs（穿著紀錄（預留））  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N09",
+      "name": "異常壓縮比（壓縮炸彈）（應拒絕）",
+      "pass": true,
+      "detail": "檔案 README.txt 宣告的大小超過上限  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N09b",
+      "name": "ZIP 內重複檔名（應拒絕）",
+      "pass": true,
+      "detail": "備份內有重複的檔案名稱：data.json  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N09c",
+      "name": "ZIP 宣告的解壓大小造假（應拒絕）",
+      "pass": true,
+      "detail": "data.json 大小與 manifest 不符，備份可能已損毀  現有資料沒有任何變更。"
+    },
+    {
+      "id": "N10",
+      "name": "所有異常匯入前後資料庫內容完全一致",
+      "pass": true,
+      "detail": "34 個異常備份逐一比對 IndexedDB 全部資料表"
+    },
+    {
+      "id": "N11a",
+      "name": "匯入與本機 ID 衝突（合併）：自動改用新 ID，不覆蓋其他衣櫥",
+      "pass": true,
+      "detail": "Ben 資料不變=True；外來衣櫥 2 件、ID 全部重新產生=True、膠囊與圖片引用正確=True、縮圖載入=[2, True]；完成畫面：衣櫥 1 個 寫入衣物 2 件 寫入膠囊 1 個 寫入穿搭 0 套 寫入穿著紀錄 0 筆 寫入願望清單 0 筆 寫入圖片 7 張 重新產生 ID（避免覆蓋其他衣櫥） 10 筆"
+    },
+    {
+      "id": "N11b",
+      "name": "匯入與本機 ID 衝突（覆蓋）：只取代目標衣櫥",
+      "pass": true,
+      "detail": "Ben 不變=True、Alice 不變=True、外來衣櫥 2 件、孤立圖片 0"
+    },
+    {
+      "id": "N12",
+      "name": "v0.1 正常備份仍可匯入（含完整驗證）",
+      "pass": true,
+      "detail": "v0.1 備份（App 0.1.0）預覽顯示「完整性檢查已通過」=True；匯入 2 個衣櫥、26 件衣物"
+    },
+    {
+      "id": "N13a",
+      "name": "覆蓋前備份分享失敗：不宣稱成功、不可繼續覆蓋",
+      "pass": true,
+      "detail": "未保存前「繼續覆蓋」停用=True；只勾確認仍停用=True；分享失敗訊息「分享失敗：模擬分享失敗。請改用「下載 ZIP」。」後仍停用=True；取消後資料庫不變=True"
+    },
+    {
+      "id": "N13b",
+      "name": "覆蓋前備份無法建立：暫停覆蓋並明確提示",
+      "pass": true,
+      "detail": "訊息「覆蓋前的安全備份沒有成功建立，覆蓋已暫停，現有資料未變更。  原因：模擬儲存空間不足  建議先取消，確認儲存空間後再試一次。」；取消後資料庫不變=True"
+    },
+    {
+      "id": "N13c",
+      "name": "覆蓋前備份可確實取得、確認後才覆蓋",
+      "pass": true,
+      "detail": "下載後未勾確認仍停用=True；下載檔 KASANE-before-import-Alice-20261202-0946.zip 為有效備份且含覆蓋前資料=True；覆蓋後已還原=True"
+    },
+    {
+      "id": "N14a",
+      "name": "非 HTTPS 無法計算 SHA-256：明確顯示限制、需同意才匯入",
+      "pass": true,
+      "detail": "isSecureContext/crypto.subtle=[False, False]；提示「僅完成部分驗證 此連線不是 HTTPS 或 localhost，瀏覽器無法計算 SHA-256 檢查碼。已完成結構、數量、大小、引用與圖片解碼檢查，但無法確認檔…」；未宣稱完整驗證=True；未勾同意不匯入=True；同意後匯入 26 件"
+    },
+    {
+      "id": "N14b",
+      "name": "非 HTTPS 下竄改仍可由大小檢查擋下；匯出標示未記錄檢查碼",
+      "pass": true,
+      "detail": "竄改備份=error；非 HTTPS 匯出 checksums=none"
+    },
+    {
+      "id": "N14c",
+      "name": "未記錄檢查碼的備份在 HTTPS 環境：標示僅部分驗證",
+      "pass": true,
+      "detail": "僅完成部分驗證 此備份建立時沒有記錄 SHA-256 檢查碼（可能是在非 HTTPS 環境匯出）。已完成結構、數量、大小、引用與圖片解碼檢查，但無法確認檔案內容未被更動。 我了解此備份未經 SHA-2"
+    },
+    {
+      "id": "N15",
+      "name": "v0.1 本機衣櫥升級至目前版本（Phase 5.1）：資料完整保留",
+      "pass": true,
+      "detail": "IndexedDB 版本 1→1（未重建）；衣櫥／衣物／圖片／膠囊逐筆一致=True；頁尾「KASANE. / PHASE 2 · v0.1 · 本機資料」→「KASANE. / PHASE 5.1 · 本機資料」；快取=['kasane-wardrobe-shell-0.5.2']；縮圖 [1, True]；升級後可新增；貼身衣物／居家服分析預設保留"
+    },
+    {
+      "id": "N15b",
+      "name": "升級後匯入 v0.1 現場產生的備份（合併）",
+      "pass": true,
+      "detail": "完整驗證=True；合併後件數不變=True；衣櫥 2 個 寫入衣物 0 件 寫入膠囊 0 個 寫入穿搭 0 套 寫入穿著紀錄 0 筆 寫入願望清單 0 筆 寫入圖片 0 張 保留本機較新資料 7 筆"
+    }
+  ],
+  "env": "Chromium (Google Chrome headless) via Playwright on Linux — not iPhone Safari / not macOS Safari"
+}

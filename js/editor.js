@@ -6,7 +6,7 @@ export const ASPECTS = [
 ];
 const MIN = 0.06;
 
-export function createCropEditor(host, srcCanvas) {
+export function createCropEditor(host, srcCanvas, initial = null) {
   const st = { rot: 0, aspect: 'orig', crop: { x: 0, y: 0, w: 1, h: 1 } };
   host.innerHTML = `<div class="crop-stage" aria-label="裁切區域">
       <canvas class="crop-canvas" aria-hidden="true"></canvas>
@@ -147,6 +147,12 @@ export function createCropEditor(host, srcCanvas) {
   if (ro) ro.observe(host); else window.addEventListener('resize', layout);
 
   fitCrop();
+  // re-editing a saved garment: start from the stored rotation and crop (relative coordinates)
+  if (initial && [0, 90, 180, 270].includes(initial.rotation)) {
+    st.rot = initial.rotation;
+    const c = initial.crop;
+    if (c && [c.x, c.y, c.w, c.h].every(Number.isFinite)) { st.aspect = 'free'; st.crop = clamp({ ...c }); } else fitCrop();
+  }
   layout();
 
   return {

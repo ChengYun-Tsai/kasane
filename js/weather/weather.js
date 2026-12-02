@@ -1,3 +1,4 @@
+import { toTW, matchTaiwanCities } from '../zhtw.js';
 // KASANE. Phase 5 — Open-Meteo weather (free, non-commercial, no key; data CC BY 4.0).
 // Requests carry only rounded coordinates — no account, no cookies. Results are cached in localStorage
 // (not in the wardrobe database) and reused for 30 minutes (automatic) / 2 minutes (manual refresh); failures
@@ -150,12 +151,28 @@ export async function getWeather(loc, { force = false, now = Date.now() } = {}) 
 }
 
 /** City search (Open-Meteo geocoding). */
+/**
+ * City search → [{ name, admin1, country, latitude, longitude, timezone, builtin? }], all in Taiwan Traditional Chinese.
+ * Taiwan's 22 counties/cities come from the built-in list (no request). Other places use Open-Meteo geocoding with
+ * language=zh (its documented codes are two-letter; zh-TW is not documented), and every name it returns is converted
+ * locally to Taiwan Traditional Chinese — Simplified text from the service is never shown.
+ */
 export async function searchCity(q) {
   const s = String(q || '').trim().slice(0, 60);
   if (s.length < 1) return [];
-  const j = await getJson(`${GEOCODE}?${new URLSearchParams({ name: s, count: '6', language: 'zh', format: 'json' })}`);
-  return (Array.isArray(j.results) ? j.results : []).filter((r) => Number.isFinite(r.latitude) && Number.isFinite(r.longitude)).map((r) => ({
-    name: String(r.name || '').slice(0, 60), admin1: String(r.admin1 || '').slice(0, 60), country: String(r.country || '').slice(0, 60),
-    latitude: r.latitude, longitude: r.longitude, timezone: typeof r.timezone === 'string' ? r.timezone : null,
+  const local = matchTaiwanCities(s);
+  if (local.length && /[\u3400-\u9fff]/.test(s)) return local; // a Taiwan county/city typed in Chinese: answered locally
+  const j = await getJson(`${GEOCODE}?${new URLSearchParams({ name: s, count: '8', language: 'zh', format: 'json' })}`);
+  const remote = (Array.isArray(j.results) ? j.results : []).filter((r) => Number.isFinite(r.latitude) && Number.isFinite(r.longitude)).map((r) => ({
+    name: toTW(String(r.name || '')).slice(0, 60), admin1: toTW(String(r.admin1 || '')).slice(0, 60), country: toTW(String(r.country || '')).slice(0, 60),
+    latitude: r.latitude, longitude: r.longitude, timezone: typeof r.timezone === 'string' ? r.timezone : null, countryCode: typeof r.country_code === 'string' ? r.country_code : '',
   }));
+  // a Taiwan result close to a built-in county/city seat is shown once, with the built-in name
+  const out = [...local];
+  for (const r of remote) {
+    if (r.countryCode === 'TW' && out.some((c) => c.builtin && Math.abs(c.latitude - r.latitude) < 0.08 && Math.abs(c.longitude - r.longitude) < 0.08)) continue;
+    if (r.countryCode === 'TW' && r.country === '中國') r.country = '臺灣';
+    out.push(r);
+  }
+  return out.slice(0, 10);
 }

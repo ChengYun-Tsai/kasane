@@ -294,3 +294,36 @@ export function assetToBlob(rec) {
   if (rec.data instanceof Blob) return rec.data;
   return new Blob([rec.data], { type: rec.mime || 'application/octet-stream' });
 }
+
+/* ---- Phase 5.1: original photo + background-removed version are both kept ---- */
+export const ORIGINAL_MAX = 2048; // long edge of the kept original / cut-out (enough to re-crop later)
+/** The photo as uploaded (oriented, before crop / background removal) — kind 'garment-original'. */
+export async function buildOriginalAsset(profileId, canvas) {
+  const alpha = detectAlpha(canvas);
+  return makeAssetRecord(profileId, 'garment-original', await encode(canvas, ORIGINAL_MAX, alpha, 0.9));
+}
+/** Full-frame background-removed version (transparent) — kind 'garment-cutout'. */
+export async function buildCutoutAsset(profileId, canvas) {
+  return makeAssetRecord(profileId, 'garment-cutout', await encode(canvas, ORIGINAL_MAX, true, 0.9));
+}
+
+/**
+ * Average colour around (x, y) in canvas pixels, ignoring transparent pixels (alpha < 128) such as a removed
+ * background. radius in pixels. → { hex, r, g, b, samples } or null when every sampled pixel is transparent.
+ */
+export function sampleColor(canvas, x, y, radius = 3) {
+  const cx = Math.round(x); const cy = Math.round(y);
+  if (cx < 0 || cy < 0 || cx >= canvas.width || cy >= canvas.height) return null;
+  const x0 = Math.max(0, cx - radius); const y0 = Math.max(0, cy - radius);
+  const w = Math.min(canvas.width, cx + radius + 1) - x0; const h = Math.min(canvas.height, cy + radius + 1) - y0;
+  const d = canvas.getContext('2d', { willReadFrequently: true }).getImageData(x0, y0, w, h).data;
+  let r = 0; let g = 0; let b = 0; let n = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 128) continue;
+    r += d[i]; g += d[i + 1]; b += d[i + 2]; n += 1;
+  }
+  if (!n) return null;
+  r = Math.round(r / n); g = Math.round(g / n); b = Math.round(b / n);
+  const hex = '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+  return { hex, r, g, b, samples: n };
+}

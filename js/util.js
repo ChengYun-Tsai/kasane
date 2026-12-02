@@ -1,7 +1,7 @@
 // KASANE. — shared utilities (no dependencies)
 
-export const APP_VERSION = '0.5.1';
-export const APP_LABEL = 'Phase 5 v0.2';
+export const APP_VERSION = '0.5.2';
+export const APP_LABEL = 'Phase 5.1';
 
 const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' };
 /** Escape any value for safe insertion into HTML text or quoted attributes. */

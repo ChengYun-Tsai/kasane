@@ -1,0 +1,686 @@
+{
+ "license": "CC0 1.0 (alexeygrigorev/clothing-dataset-small)",
+ "labelledBy": "人工目視確認（開發者），顏色允許多個可接受名稱",
+ "images": [
+  {
+   "file": "p01_dress.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/dress/06a00c0f-5f9a-410d-a7da-3881a9df3a71.jpg",
+   "audience": "女",
+   "category": "onepiece",
+   "subcategories": [
+    "dress"
+   ],
+   "colors": [
+    "多色",
+    "粉色"
+   ],
+   "pattern": "印花",
+   "background": "掛在牆上衣架",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p02_dress.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/dress/28b09463-6bbb-491d-9ffc-f36df5c6b211.jpg",
+   "audience": "女",
+   "category": "onepiece",
+   "subcategories": [
+    "dress"
+   ],
+   "colors": [
+    "多色",
+    "海軍藍"
+   ],
+   "pattern": "花卉",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p03_dress.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/dress/35f157d0-53e4-4496-b087-da4ad63edd47.jpg",
+   "audience": "女",
+   "category": "onepiece",
+   "subcategories": [
+    "dress"
+   ],
+   "colors": [
+    "裸膚",
+    "粉色",
+    "米白",
+    "象牙"
+   ],
+   "pattern": "素色",
+   "background": "掛在牆上衣架",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p04_dress.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/dress/3f844e1e-4a00-4b64-8c1d-3b847191bf11.jpg",
+   "audience": "兒童",
+   "category": "onepiece",
+   "subcategories": [
+    "dress"
+   ],
+   "colors": [
+    "淺藍",
+    "藍色"
+   ],
+   "pattern": "印花",
+   "background": "咖啡色地毯（複雜）",
+   "shot": "平放"
+  },
+  {
+   "file": "p05_hat.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/hat/2a12baab-f020-42e3-8e6b-5d82e3ed0b55.jpg",
+   "audience": "中性",
+   "category": "accessory",
+   "subcategories": [
+    "hat"
+   ],
+   "colors": [
+    "黑色"
+   ],
+   "pattern": "素色",
+   "background": "床單",
+   "shot": "平放"
+  },
+  {
+   "file": "p06_hat.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/hat/31ae3916-c352-45fe-9866-a8947fc74991.jpg",
+   "audience": "中性",
+   "category": "accessory",
+   "subcategories": [
+    "hat"
+   ],
+   "colors": [
+    "棕色",
+    "灰色",
+    "多色",
+    "炭灰",
+    "深棕"
+   ],
+   "pattern": "其他",
+   "background": "床單",
+   "shot": "平放"
+  },
+  {
+   "file": "p07_hat.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/hat/3f0be386-9a59-4aeb-93f6-dbe63e3a3002.jpg",
+   "audience": "中性",
+   "category": "accessory",
+   "subcategories": [
+    "hat"
+   ],
+   "colors": [
+    "黑色"
+   ],
+   "pattern": "素色",
+   "background": "床單",
+   "shot": "平放"
+  },
+  {
+   "file": "p08_hat.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/hat/6c2f18d0-30ff-468c-a470-39c65abf4851.jpg",
+   "audience": "中性",
+   "category": "accessory",
+   "subcategories": [
+    "hat"
+   ],
+   "colors": [
+    "棕色",
+    "深棕",
+    "多色",
+    "軍綠",
+    "橄欖"
+   ],
+   "pattern": "其他",
+   "background": "床單",
+   "shot": "平放"
+  },
+  {
+   "file": "p09_longsleeve.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/longsleeve/03a33083-e7bf-414d-bd35-c56273ae779c.jpg",
+   "audience": "女",
+   "category": "top",
+   "subcategories": [
+    "longsleeve",
+    "blouse"
+   ],
+   "colors": [
+    "多色",
+    "藍色",
+    "黃色"
+   ],
+   "pattern": "印花",
+   "background": "掛在牆上衣架",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p10_longsleeve.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/longsleeve/0df1efc7-34ba-4e11-b027-21ec8fa5a35e.jpg",
+   "audience": "女",
+   "category": "top",
+   "subcategories": [
+    "knit"
+   ],
+   "colors": [
+    "紫色",
+    "粉色"
+   ],
+   "pattern": "素色",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p11_longsleeve.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/longsleeve/0f4d9494-612a-48f8-be05-e47f4fc54d54.jpg",
+   "audience": "男",
+   "category": "top",
+   "subcategories": [
+    "knit",
+    "longsleeve"
+   ],
+   "colors": [
+    "海軍藍",
+    "炭灰",
+    "灰色"
+   ],
+   "pattern": "條紋",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p12_longsleeve.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/longsleeve/11f2ff4e-6b43-4071-b5b1-2036ec0fe8fe.jpg",
+   "audience": "兒童",
+   "category": "top",
+   "subcategories": [
+    "longsleeve"
+   ],
+   "colors": [
+    "紅色",
+    "橘色"
+   ],
+   "pattern": "圖案／文字",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p13_outwear.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/outwear/0028956e-9962-46f0-ad45-2c42f8a59d94.jpg",
+   "audience": "中性",
+   "category": "outer",
+   "subcategories": [
+    "jacket"
+   ],
+   "colors": [
+    "淺灰",
+    "灰色",
+    "綠色",
+    "軍綠"
+   ],
+   "pattern": "素色",
+   "background": "掛在牆上衣架",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p14_outwear.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/outwear/01e4ab4f-6148-4dd7-9a43-df7681fbc71d.jpg",
+   "audience": "男",
+   "category": "outer",
+   "subcategories": [
+    "jacket",
+    "down"
+   ],
+   "colors": [
+    "軍綠",
+    "綠色",
+    "橄欖"
+   ],
+   "pattern": "素色",
+   "background": "掛在門上衣架",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p15_outwear.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/outwear/0a86d893-93f1-4a52-8c42-07bb9f439833.jpg",
+   "audience": "女",
+   "category": "outer",
+   "subcategories": [
+    "down"
+   ],
+   "colors": [
+    "黑色"
+   ],
+   "pattern": "素色",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p16_outwear.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/outwear/0d73e759-eeaa-43ab-98d4-196b6974c41e.jpg",
+   "audience": "兒童",
+   "category": "outer",
+   "subcategories": [
+    "jacket"
+   ],
+   "colors": [
+    "淺灰",
+    "白色",
+    "銀色"
+   ],
+   "pattern": "素色",
+   "background": "木地板（複雜）",
+   "shot": "平放"
+  },
+  {
+   "file": "p17_pants.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/pants/01033304-f9a4-48c4-af65-677512880fae.jpg",
+   "audience": "女",
+   "category": "bottom",
+   "subcategories": [
+    "wide",
+    "trousers"
+   ],
+   "colors": [
+    "黑色",
+    "多色"
+   ],
+   "pattern": "印花",
+   "background": "床單",
+   "shot": "平放"
+  },
+  {
+   "file": "p18_pants.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/pants/046d0a65-f5a6-47f6-afaf-e692bfcfcb00.jpg",
+   "audience": "男",
+   "category": "bottom",
+   "subcategories": [
+    "trousers",
+    "slacks"
+   ],
+   "colors": [
+    "灰色",
+    "炭灰"
+   ],
+   "pattern": "素色",
+   "background": "掛在牆上衣架",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p19_pants.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/pants/05814dc4-0520-47e6-91e0-402a971ba40a.jpg",
+   "audience": "兒童",
+   "category": "bottom",
+   "subcategories": [
+    "joggers",
+    "trousers"
+   ],
+   "colors": [
+    "淺藍",
+    "淺灰"
+   ],
+   "pattern": "素色",
+   "background": "木地板（複雜）",
+   "shot": "平放"
+  },
+  {
+   "file": "p20_pants.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/pants/0dfec862-c49f-430b-a6ef-c7ceb187225e.jpg",
+   "audience": "兒童",
+   "category": "bottom",
+   "subcategories": [
+    "joggers",
+    "trousers"
+   ],
+   "colors": [
+    "淺灰",
+    "淺藍",
+    "灰色"
+   ],
+   "pattern": "素色",
+   "background": "磁磚地（複雜）",
+   "shot": "平放"
+  },
+  {
+   "file": "p21_shirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shirt/01b3083f-4387-4753-8ae2-a2470dc53f19.jpg",
+   "audience": "男",
+   "category": "top",
+   "subcategories": [
+    "shirt"
+   ],
+   "colors": [
+    "多色",
+    "白色"
+   ],
+   "pattern": "花卉",
+   "background": "淺色牆面",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p22_shirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shirt/0e99edde-0ed8-4c8c-a405-0517c1b801a4.jpg",
+   "audience": "男",
+   "category": "top",
+   "subcategories": [
+    "shirt"
+   ],
+   "colors": [
+    "藍色",
+    "海軍藍",
+    "綠色"
+   ],
+   "pattern": "格紋",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p23_shirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shirt/161b57e7-ed65-429a-a795-099b8ce44d08.jpg",
+   "audience": "男",
+   "category": "top",
+   "subcategories": [
+    "shirt"
+   ],
+   "colors": [
+    "黃色",
+    "卡其",
+    "橘色",
+    "駝色"
+   ],
+   "pattern": "格紋",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p24_shirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shirt/36ad54ae-3450-4264-9655-4de51e6a1a32.jpg",
+   "audience": "男",
+   "category": "top",
+   "subcategories": [
+    "shirt"
+   ],
+   "colors": [
+    "灰色",
+    "炭灰"
+   ],
+   "pattern": "素色",
+   "background": "掛在牆上衣架",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p25_shoes.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shoes/07d88b75-85a4-407b-aa73-12294a2ff9a8.jpg",
+   "audience": "兒童",
+   "category": "shoes",
+   "subcategories": [
+    "sandals",
+    "flats"
+   ],
+   "colors": [
+    "海軍藍",
+    "藍色"
+   ],
+   "pattern": "圖案／文字",
+   "background": "木地板（複雜）",
+   "shot": "平放"
+  },
+  {
+   "file": "p26_shoes.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shoes/0dd87e47-ca85-4d5c-9fd1-59f5a01eb656.jpg",
+   "audience": "中性",
+   "category": "shoes",
+   "subcategories": [
+    "slides",
+    "sandals"
+   ],
+   "colors": [
+    "黃色",
+    "綠色"
+   ],
+   "pattern": "素色",
+   "background": "花紋地磚（複雜）",
+   "shot": "平放"
+  },
+  {
+   "file": "p27_shoes.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shoes/132e5fa5-ed38-4293-8dff-20727b6b5ac2.jpg",
+   "audience": "男",
+   "category": "shoes",
+   "subcategories": [
+    "boots",
+    "leather"
+   ],
+   "colors": [
+    "深棕",
+    "棕色"
+   ],
+   "pattern": "素色",
+   "background": "木地板（複雜）",
+   "shot": "平放"
+  },
+  {
+   "file": "p28_shoes.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shoes/15120826-cc4c-44d4-8648-7f334bf5fd69.jpg",
+   "audience": "兒童",
+   "category": "shoes",
+   "subcategories": [
+    "flats",
+    "sneakers"
+   ],
+   "colors": [
+    "綠色",
+    "軍綠",
+    "橄欖",
+    "海軍藍"
+   ],
+   "pattern": "迷彩",
+   "background": "木地板（複雜）",
+   "shot": "平放"
+  },
+  {
+   "file": "p29_shorts.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shorts/06248e28-9e26-4036-8a8f-40cc605c83fb.jpg",
+   "audience": "女",
+   "category": "bottom",
+   "subcategories": [
+    "shorts"
+   ],
+   "colors": [
+    "灰色",
+    "淺灰",
+    "卡其"
+   ],
+   "pattern": "素色",
+   "background": "床單",
+   "shot": "平放"
+  },
+  {
+   "file": "p30_shorts.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shorts/15ce3cc0-4803-428f-8a4b-fb76cf30f297.jpg",
+   "audience": "男",
+   "category": "bottom",
+   "subcategories": [
+    "shorts"
+   ],
+   "colors": [
+    "海軍藍",
+    "黑色"
+   ],
+   "pattern": "印花",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p31_shorts.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shorts/18260a42-3e2a-4bc6-b530-69135bf90434.jpg",
+   "audience": "中性",
+   "category": "bottom",
+   "subcategories": [
+    "shorts"
+   ],
+   "colors": [
+    "卡其",
+    "米白",
+    "象牙",
+    "駝色"
+   ],
+   "pattern": "素色",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p32_shorts.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/shorts/1e302085-eeb2-46ff-a4f6-e9bb5cfa44b1.jpg",
+   "audience": "男",
+   "category": "bottom",
+   "subcategories": [
+    "shorts"
+   ],
+   "colors": [
+    "藍色",
+    "海軍藍"
+   ],
+   "pattern": "拼接",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p33_skirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/skirt/0558b2c5-be00-49de-b27f-8c88114ac36f.jpg",
+   "audience": "女",
+   "category": "bottom",
+   "subcategories": [
+    "pleated",
+    "skirt"
+   ],
+   "colors": [
+    "海軍藍",
+    "黑色"
+   ],
+   "pattern": "素色",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p34_skirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/skirt/2001dec1-1e0a-4c11-9d15-120b019b3dea.jpg",
+   "audience": "女",
+   "category": "bottom",
+   "subcategories": [
+    "skirt",
+    "midiskirt"
+   ],
+   "colors": [
+    "棕色",
+    "灰色",
+    "炭灰",
+    "卡其"
+   ],
+   "pattern": "其他",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p35_skirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/skirt/24963db3-649c-4f04-8da3-0375ede8e0a6.jpg",
+   "audience": "女",
+   "category": "bottom",
+   "subcategories": [
+    "miniskirt",
+    "skirt"
+   ],
+   "colors": [
+    "淺藍"
+   ],
+   "pattern": "素色",
+   "background": "掛在牆上衣架",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p36_skirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/skirt/309829b2-6d1a-4173-8d46-2dbdd10aad90.jpg",
+   "audience": "女",
+   "category": "bottom",
+   "subcategories": [
+    "miniskirt",
+    "skirt"
+   ],
+   "colors": [
+    "黑色",
+    "海軍藍",
+    "炭灰"
+   ],
+   "pattern": "其他",
+   "background": "淺色布面",
+   "shot": "平放"
+  },
+  {
+   "file": "p37_t-shirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/t-shirt/01fd527c-da05-4141-861c-3aaec8070601.jpg",
+   "audience": "中性",
+   "category": "top",
+   "subcategories": [
+    "tshirt"
+   ],
+   "colors": [
+    "橘色",
+    "紅色",
+    "棕色"
+   ],
+   "pattern": "素色",
+   "background": "淺色布面",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p38_t-shirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/t-shirt/05d01bf9-6ff5-4c5e-b946-b4ca004a125b.jpg",
+   "audience": "中性",
+   "category": "top",
+   "subcategories": [
+    "tshirt"
+   ],
+   "colors": [
+    "白色",
+    "海軍藍"
+   ],
+   "pattern": "條紋",
+   "background": "床單",
+   "shot": "平放"
+  },
+  {
+   "file": "p39_t-shirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/t-shirt/0af4203f-8998-4719-92fe-65c14a6b6093.jpg",
+   "audience": "中性",
+   "category": "top",
+   "subcategories": [
+    "tshirt"
+   ],
+   "colors": [
+    "灰色",
+    "炭灰",
+    "淺灰"
+   ],
+   "pattern": "素色",
+   "background": "淺色布面",
+   "shot": "吊掛"
+  },
+  {
+   "file": "p40_t-shirt.jpg",
+   "source": "alexeygrigorev/clothing-dataset-small test/t-shirt/0c024616-1289-4747-91da-71a4aedd4ced.jpg",
+   "audience": "女",
+   "category": "top",
+   "subcategories": [
+    "croptop",
+    "tshirt"
+   ],
+   "colors": [
+    "白色",
+    "多色"
+   ],
+   "pattern": "圖案／文字",
+   "background": "淺色布面",
+   "shot": "平放"
+  }
+ ]
+}

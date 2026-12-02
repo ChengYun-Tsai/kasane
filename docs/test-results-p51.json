@@ -1,0 +1,104 @@
+{
+  "total": 16,
+  "passed": 16,
+  "console_errors": [],
+  "results": [
+    {
+      "id": "G01",
+      "name": "衣櫥依八大類別順序、再依子類別分組；相同子類別集中；子類別內依新增時間排序（最新／最舊一致）",
+      "pass": true,
+      "detail": "類別順序 ['top', 'bottom', 'outer', 'intimate', 'lounge', 'shoes', 'accessory']；上衣子類別 ['top:tshirt', 'top:shirt', 'top:']；最新優先 ['T恤B', 'T恤A', '襯衫B', '襯衫A']；最舊優先 ['T恤A', 'T恤B', '襯衫A', '襯衫B']"
+    },
+    {
+      "id": "G02",
+      "name": "搜尋、類別篩選、膠囊範圍與膠囊挑選視窗都維持分類排序",
+      "pass": true,
+      "detail": "搜尋「襯衫」[['C', 'top'], ['S', 'top:shirt'], ['G', '襯衫B'], ['G', '襯衫A']]；膠囊 ['top', 'top:tshirt', 'top:shirt', 'bottom', 'bottom:jeans', 'shoes', 'shoes:loafers']；挑選視窗前 4 件 ['T恤B', 'T恤A', '襯衫B', '襯衫A']"
+    },
+    {
+      "id": "G03",
+      "name": "隱藏類別只隱藏顯示、不刪資料；切換使用者後各自分組正確",
+      "pass": true,
+      "detail": "隱藏居家服後類別 ['top', 'bottom', 'outer', 'intimate', 'shoes', 'accessory']，資料庫仍有睡衣；阿哲 ['阿哲T恤', '阿哲襯衫']"
+    },
+    {
+      "id": "G04",
+      "name": "新增衣物沒有智慧辨識；類別→子類別階層清楚（換類別清空子類別）；顏色在基本資料內；新增、編輯、刪除正常",
+      "pass": true,
+      "detail": "辨識元素不存在=True；選類別前子類別欄位 0；換類別後子類別「」；欄位順序 ['g-cat', 'g-sub-wrap', 'g-pcolor', 'g-scolor', 'g-name', 'g-est', 'fsec more']；顏色不在進階資料=True"
+    },
+    {
+      "id": "G05",
+      "name": "常用色票、自訂顏色名稱與 HEX 色碼輸入正常，主要與次要顏色正確存入 IndexedDB",
+      "pass": true,
+      "detail": "主要 {'name': '煙燻藍', 'hex': '#5A6E8C', 'custom': True, 'multi': False}；次要 ['白色']"
+    },
+    {
+      "id": "G06",
+      "name": "吸管取色（Chromium 觸控模擬，點按）：顯示尺寸與解析度不同、旋轉 90° 與 1:1 裁切後座標都正確；顯示 HEX 與最接近的中文名稱",
+      "pass": true,
+      "detail": "畫布 480×320 px，顯示 240×160；原圖 ['#DC1E1E', '#1EA03C', '#1E3CC8', '#F0D228']；右轉後 ['#1E3CC8', '#DC1E1E', '#F0D228', '#1EA03C']；1:1 上／下 #1E3CC8/#1EA03C；套用後主要顏色「綠色」；最接近的顏色：綠色（#5E7D5A）。名稱與色碼都可以修改。"
+    },
+    {
+      "id": "G07",
+      "name": "吸管不取透明區域：點透明處提示改點衣物，點衣物處正常取色",
+      "pass": true,
+      "detail": "透明處「這個位置是透明背景，請點選衣物本身。」；衣物處 #DC1E1E"
+    },
+    {
+      "id": "G08",
+      "name": "新增時不需選風格：資料不足顯示「待確認」與缺少項目；資料足夠時推估多種風格並說明理由；可選擇標示不適合（另存，不影響評分）",
+      "pass": true,
+      "detail": "資料不足「待確認 資料還不足以推估風格。\n\n補上 子類別、版型、材質、圖案、正式程度 後會自動重新推估。\n\nKASANE. 依衣物」；完整後 6 種風格「日系極簡\n適合 · 98\n標示為不適合\n\n子類別「襯衫」符合、顏色「黑色」符合、版型「寬鬆」符合\n\nSmart Casual\n適合 · 93\n標示為不適合\n\n子」；標示不適合：日系極簡 → styleRejected=['minimal']；手動標籤預設收合=True"
+    },
+    {
+      "id": "G09",
+      "name": "風格推估與 Phase 4 單品風格分數完全一致；測試衣櫥的有效穿搭與各風格結果和 Phase 5 v0.2 相同；舊風格標籤保留",
+      "pass": true,
+      "detail": "一致=True；待確認 0/0；理論 18/18；標籤一致=True；舊各風格 [['otona', 16, 0], ['cityboy', 18, 0], ['minimal', 18, 0], ['oldmoney', 12, 0], ['outdoor', 0, 0], ['smart', 15, 0]]；有效穿搭 v0.2=18 / 5.1=18；各風格 [['otona', 16, 0], ['cityboy', 18, 0], ['minimal', 18, 0], ['oldmoney', 12, 0], ['outdoor', 0, 0], ['smart', 15, 0]]；12 件中 10 件可適合多種風格、2 件風格待確認；有標籤的 12 件標籤不變"
+    },
+    {
+      "id": "G10",
+      "name": "上傳不會自動去背；未去背也保留原圖；日後可從編輯頁去背（沿用裁切）、接受後透明圖與原圖並存、可還原原圖",
+      "pass": true,
+      "detail": "自動執行 0；按鈕「自動去背（選用）」；原圖 garment-original；去背後 cutout=garment-cutout、顯示圖 image/webp、裁切沿用 ['100%', '75.01%']；還原後 cutout=None、原圖不變=True、舊去背圖已回收=True"
+    },
+    {
+      "id": "G11",
+      "name": "舊衣物（沒有保存原圖）編輯照片時，原本的圖片改存為原圖而不是被覆蓋；風格標籤保留",
+      "pass": true,
+      "detail": "原圖＝舊顯示圖 True（garment-main）；標籤 ['日系大人系']"
+    },
+    {
+      "id": "G12",
+      "name": "[MOCK] 天氣城市：內建臺灣 22 縣市（不需搜尋）；國外城市搜尋結果與舊資料皆轉為臺灣繁體中文與慣用譯名",
+      "pass": true,
+      "detail": "縣市按鈕 22 個；「台中」本機結果、請求 0 次；搜尋結果 {'Tokyo': '東京都 東京都、日本', 'Sydney': '雪梨 新南威爾士州、澳洲', 'New York': '紐約 紐約州、美國', 'Taipei': '臺北市 臺灣 臺北港 新北市、臺灣'}；簡體字 []；舊資料顯示「WEATHER · 東京都\n21°C\n大致晴朗\n今日 18–」"
+    },
+    {
+      "id": "G13",
+      "name": "五大頁面、穿搭／分析分頁與主要對話視窗（設定、新增衣物、網址匯入、篩選、衣物詳細、手動天氣）的畫面文字沒有簡體字",
+      "pass": true,
+      "detail": "檢查 19 個畫面、12654 字；含簡體字的畫面 {}"
+    },
+    {
+      "id": "G14",
+      "name": "備份格式 v5：原圖、去背圖、自訂顏色、風格修正都完整備份與還原（合併與另存新衣櫥）；v1–v4 舊備份仍可匯入",
+      "pass": true,
+      "detail": "formatVersion=5；圖片類型 ['garment-cutout', 'garment-main', 'garment-original', 'garment-thumb']；['原圖長褲×2', '自訂色長褲×2', '推估襯衫×2']；舊備份 [('p3v0.1_backup_all.zip', True), ('p3v0.2_backup_all.zip', True), ('p5v0.2_backup_all.zip', True), ('v0.1_backup_all.zip', True), ('v0.2_backup_all.zip', True)]"
+    },
+    {
+      "id": "G15",
+      "name": "360／390／1280：分組衣櫥、顏色吸管、風格推估、城市選擇無水平溢出",
+      "pass": true,
+      "detail": "[(360, 0, 0, 0, 0), (390, 0, 0, 0, 0), (1280, 0, 0, 0, 0)]"
+    },
+    {
+      "id": "G16",
+      "name": "Phase 5 v0.2 → 5.1 本機升級：IndexedDB 逐筆一致（不需 migration）、AI 模型快取保留，舊衣物立即顯示分組與風格推估",
+      "pass": true,
+      "detail": "IndexedDB v1→v1，逐筆一致=True（衣物 28、圖片 57）；模型快取 ['/models/u2netp.onnx', '/vendor/onnxruntime-web-1.20.1/ort-wasm-simd-threaded.wasm']；「KASANE. / PHASE 5.1 · 本機資料」"
+    }
+  ],
+  "env": "Chromium (Google Chrome headless) via Playwright on Linux; touch = Chromium touch emulation with an iPhone user agent (not real iPhone Safari); city search mocked."
+}

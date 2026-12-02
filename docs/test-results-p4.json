@@ -1,0 +1,150 @@
+{
+  "total": 20,
+  "passed": 20,
+  "console_errors": [],
+  "results": [
+    {
+      "id": "Q01",
+      "name": "首頁顯示真實有效穿搭數與分析摘要（未設定城市時不顯示任何溫度）",
+      "pass": true,
+      "detail": "首頁 18 套 / 引擎 18 套（理論 18）；統計=['衣物總數', '有效穿搭', '已存穿搭']"
+    },
+    {
+      "id": "Q02",
+      "name": "分析頁五項功能可用，總覽數字與引擎一致",
+      "pass": true,
+      "detail": "畫面 有效/理論/待確認=18/18/0；引擎=18/18/0；分頁=[('style', True), ('gaps', True), ('sim', True), ('wish', True)]"
+    },
+    {
+      "id": "Q03",
+      "name": "風格適配：六種風格完成度、有效數、特徵狀態，可點擊查看穿搭",
+      "pass": true,
+      "detail": "卡片 6 張；點擊後進入自動搭配且風格=日系大人系"
+    },
+    {
+      "id": "Q04",
+      "name": "自動搭配：真實圖片與理由、結果固定、重新推薦只略過看過的組合",
+      "pass": true,
+      "detail": "第一頁 6 套、圖片 18 張、理由 18 條；重新進入相同=True；重新推薦 6 套無重複"
+    },
+    {
+      "id": "Q05",
+      "name": "收藏自動結果（含 ruleVersion 與分析摘要、不重複）並可載入自由搭配",
+      "pass": true,
+      "detail": "收藏後 1 套（原 0）；ruleVersion=kasane-rules-2026.11-r2；再次點擊仍 1 套；載入後 4 個位置；評估「有效穿搭 96 分 · 最接近 日系極簡\n\n4 件單品具備日」"
+    },
+    {
+      "id": "Q06",
+      "name": "衣櫥單品顯示有效穿搭數，可指定單品自動搭配",
+      "pass": true,
+      "detail": "單品資訊「OUTFIT POTENTIAL 搭配潛力 6 套有效穿搭使用這件單品。 以此單品自動搭配」；結果 6 套全部包含此單品=True"
+    },
+    {
+      "id": "Q07",
+      "name": "資料不足標示待確認；隱藏類別後重新計算",
+      "pass": true,
+      "detail": "小雅：有效 0、待確認 4（另有 4 套待確認）；隱藏鞋子後理論 0、有效 0"
+    },
+    {
+      "id": "Q08",
+      "name": "願望清單新增／編輯（含圖片、價格、網址），不計入衣櫥與有效穿搭",
+      "pass": true,
+      "detail": "價格 3280、網址 https://shop.example.com/boots、圖片 ['wishlist', 'wishlist-thumb']；衣物 12 件、有效 18 套不變"
+    },
+    {
+      "id": "Q09",
+      "name": "缺口建議可加入願望清單；購物試算 Δ = 獨立重算的差集，價格與每套成本無 NaN",
+      "pass": true,
+      "detail": "建議 6 張；缺口→願望清單 1 筆；畫面 加入後 27/Δ +9；獨立計算 {'before': 18, 'after': 27, 'delta': 9}"
+    },
+    {
+      "id": "Q20",
+      "name": "（v0.2）同一缺口項目從缺口入口與願望清單加入只試算一次；指定風格時分開顯示目標與整體增量",
+      "pass": true,
+      "detail": "缺口入口可點=True；Δ +0（只用願望清單 0）；註記「1 件候選」；缺口卡「Analysis 了解衣櫥能組成多少穿搭，以及真正缺少什麼。 總覽 風格適配 缺少單品 購物試算 願望清單 範圍 全部衣物 示範膠囊 · 6」"
+    },
+    {
+      "id": "Q10",
+      "name": "願望清單購入：沿用表單預填、寫入成功才標示已購入、不會重複新增",
+      "pass": true,
+      "detail": "預填 名稱=深棕短靴 價格=3280；衣物 12→13；狀態 purchased；重複購入=AlreadyPurchased"
+    },
+    {
+      "id": "Q11",
+      "name": "刪除願望清單只回收其圖片；已購入衣物與圖片保留",
+      "pass": true,
+      "detail": "願望圖片已回收=True；衣物圖片保留=True"
+    },
+    {
+      "id": "Q12",
+      "name": "備份格式 v3 含願望清單與圖片；另存匯入時 ID、圖片與購入連結重新對應",
+      "pass": true,
+      "detail": "manifest v5 wishlist=3；匯入 3 筆、新 ID=True、圖片=True、連結=True"
+    },
+    {
+      "id": "Q13",
+      "name": "舊版備份（Phase 2 v0.1/v0.2、Phase 3 v0.1/v0.2）仍可匯入",
+      "pass": true,
+      "detail": "[('v0.1_backup_all.zip', 'ok'), ('v0.2_backup_all.zip', 'ok'), ('p3v0.1_backup_all.zip', 'ok'), ('p3v0.2_backup_all.zip', 'ok')]"
+    },
+    {
+      "id": "Q14",
+      "name": "效能：100 件 < 2 秒、200 件可完成；Web Worker 計算、主執行緒不卡頓",
+      "pass": true,
+      "detail": "100 件（Worker 冷啟動、不使用快取）：分析 0.10s、推薦 0.09s、缺口 0.36s（理論 11370、有效 9897）；真實進度回報=True；200 件（Worker 冷啟動、不使用快取）：分析 0.44s、推薦 0.38s、缺口 0.80s（理論 90480、有效 74339）；真實進度回報=True"
+    },
+    {
+      "id": "Q15",
+      "name": "切換衣櫥時中止計算，不顯示其他衣櫥的結果",
+      "pass": true,
+      "detail": "目前=目前衣櫥：小雅，切換或管理衣櫥；有效 0（小雅引擎 0）；衣物 6"
+    },
+    {
+      "id": "Q16",
+      "name": "刪除衣物後有效穿搭立即重算；沒有鞋子時只算不完整",
+      "pass": true,
+      "detail": "刪除一雙鞋：27 → 18（引擎 18）；小雅刪除唯一鞋款後提示不完整=True"
+    },
+    {
+      "id": "Q17",
+      "name": "手機與桌面版面無橫向溢出",
+      "pass": true,
+      "detail": "360／390／1280 × 分析五分頁＋自動搭配＋首頁／衣櫥／收藏；問題=[]"
+    },
+    {
+      "id": "Q18",
+      "name": "離線可開啟分析與自動搭配（引擎與 Worker 已快取）",
+      "pass": true,
+      "detail": "快取含 worker=True；離線有效 27 套、推薦 6 套"
+    },
+    {
+      "id": "Q19",
+      "name": "Phase 3 v0.2 本機資料升級至 Phase 4：IndexedDB 不清除、逐筆一致、分析可用",
+      "pass": true,
+      "detail": "IndexedDB v1→v1；逐筆一致=True；「KASANE. / PHASE 3 · v0.2 · 本機資料」→「KASANE. / PHASE 5.1 · 本機資料」；有效穿搭 0"
+    }
+  ],
+  "perf": {
+    "100": {
+      "ui_note": "times measured through the worker client without cache",
+      "analysis_s": 0.1,
+      "recommend_s": 0.09,
+      "gaps_s": 0.36,
+      "theoretical": 11370,
+      "valid": 9897,
+      "main_thread_timer_lag_ms": 4.2,
+      "worker": true
+    },
+    "200": {
+      "ui_note": "times measured through the worker client without cache",
+      "analysis_s": 0.44,
+      "recommend_s": 0.38,
+      "gaps_s": 0.8,
+      "theoretical": 90480,
+      "valid": 74339,
+      "main_thread_timer_lag_ms": 8.9,
+      "worker": true
+    }
+  },
+  "env": "Chromium (Google Chrome headless) via Playwright on Linux — not iPhone Safari / not macOS Safari"
+}

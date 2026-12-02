@@ -24,7 +24,7 @@ export const ASSETS = {
 /** Which assets each feature needs. */
 export const FEATURES = {
   removebg: { label: '自動去背', assets: ['runtime', 'segment'] },
-  recognize: { label: '衣物智慧辨識', assets: ['runtime', 'segment', 'classify'] },
+  recognize: { label: '靈感照片分析', assets: ['runtime', 'segment', 'classify'] },
 };
 
 export function assetUrl(key, base) { return new URL(ASSETS[key].path, base).href; }

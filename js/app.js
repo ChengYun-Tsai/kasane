@@ -6,7 +6,7 @@ import {
 } from './state.js';
 import { esc, toast, nowISO, fmtDate, fmtBytes, storageErrorMessage, downloadBlob, debounce, APP_LABEL, APP_VERSION } from './util.js';
 import {
-  CATEGORIES, CAT_BY_KEY, catLabel, subLabel, subsOf, SEASONS, SORTS, DEFAULT_STYLES, AVATAR_TONES, LIMITS,
+  CATEGORIES, CAT_BY_KEY, catLabel, subLabel, subsOf, groupCompare, SEASONS, SORTS, DEFAULT_STYLES, AVATAR_TONES, LIMITS,
   newProfile, newCapsule, displayName, normaliseAvatar,
 } from './models.js';
 import { buildAvatarAsset, assetToBlob, ImageError } from './image.js';
@@ -66,7 +66,7 @@ function render() {
   renderNav();
   if (!S.profile) { main().innerHTML = onboarding(); bindMain(); return; }
   const fn = registry.pages[S.page] || { home, wardrobe, analysis }[S.page] || home;
-  main().innerHTML = fn() + `<div class="footer">KASANE. / PHASE 5 · v0.2 · 本機資料</div>`;
+  main().innerHTML = fn() + `<div class="footer">KASANE. / PHASE 5.1 · 本機資料</div>`;
   bindMain();
   hydrateImages(main());
   if (registry.after[S.page]) registry.after[S.page](main());
@@ -207,12 +207,26 @@ function filteredGarments() {
     new: (a, b) => b.createdAt.localeCompare(a.createdAt),
     old: (a, b) => a.createdAt.localeCompare(b.createdAt),
     updated: (a, b) => b.updatedAt.localeCompare(a.updatedAt),
-    name: (a, b) => name(a).localeCompare(name(b), 'zh-Hant'),
-    category: (a, b) => (CATEGORIES.findIndex((c) => c.key === a.category) - CATEGORIES.findIndex((c) => c.key === b.category)) || name(a).localeCompare(name(b), 'zh-Hant'),
+    name: (a, b) => name(a).localeCompare(name(b), 'zh-Hant-TW'),
     priceDesc: (a, b) => (b.price ?? -1) - (a.price ?? -1),
     priceAsc: (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity),
   }[u.sort] || ((a, b) => b.createdAt.localeCompare(a.createdAt));
-  return [...list].sort((a, b) => cmp(a, b) || a.id.localeCompare(b.id));
+  // Always grouped: the eight categories in their fixed order, then sub-categories in their defined order
+  // (未指定 last); the chosen sort applies inside each sub-category, newest first by default. Ties: createdAt, id.
+  return [...list].sort((a, b) => groupCompare(a, b) || cmp(a, b) || b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
+}
+/** Grid markup with a heading per category and per sub-category (list must already be grouped). */
+function groupedTiles(list) {
+  let out = ''; let cat = null; let sub = undefined;
+  const subCount = new Map(); const catCount = new Map();
+  for (const g of list) { const k = `${g.category}:${g.subcategory || ''}`; subCount.set(k, (subCount.get(k) || 0) + 1); catCount.set(g.category, (catCount.get(g.category) || 0) + 1); }
+  for (const g of list) {
+    if (g.category !== cat) { cat = g.category; sub = undefined; out += `<h3 class="tile-cat span-all" data-cat="${esc(cat)}">${esc(catLabel(cat))}<span class="muted"> · ${catCount.get(cat)} 件</span></h3>`; }
+    const sk = g.subcategory || '';
+    if (sk !== sub) { sub = sk; out += `<p class="tile-sub span-all" data-sub="${esc(`${cat}:${sk}`)}">${esc(subLabel(cat, g.subcategory) || '未指定子類別')}<span> · ${subCount.get(`${cat}:${sk}`)}</span></p>`; }
+    out += tile(g);
+  }
+  return out;
 }
 function activeFilterCount() { const f = S.ui.filters; return f.colors.length + f.seasons.length + f.styles.length + f.subs.length; }
 
@@ -233,7 +247,7 @@ function wardrobe() {
     + `<div class="section"><div class="searchrow"><input class="search" id="search" type="search" placeholder="搜尋名稱、品牌、類別、顏色" value="${esc(S.ui.search)}" aria-label="搜尋衣服" enterkeyhint="search"><button type="button" class="filterbtn ${fc ? 'active' : ''}" data-a="filters" aria-label="篩選">${icon('filter')}<span>篩選${fc ? ` · ${fc}` : ''}</span></button></div>
       ${chipsHtml([['all', '全部'], ...vis.map((c) => [c.key, c.label])], S.ui.cat, 'cat', { name: '類別' }).replace(/data-act=/g, 'data-a=')}
       <div id="activefilters">${activeFiltersHtml()}</div>
-      <div class="row"><span class="muted" id="count"></span><label class="sortwrap"><span class="sr">排序</span><select class="sortsel" data-change="sort" aria-label="排序">${SORTS.map(([k, l]) => `<option value="${k}" ${S.ui.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div></div>
+      <div class="row"><span class="muted" id="count"></span><label class="sortwrap"><span class="sr">同一子類別內的排序</span><select class="sortsel" data-change="sort" aria-label="同一子類別內的排序" title="衣物依類別與子類別分組，此排序套用在同一子類別內">${SORTS.map(([k, l]) => `<option value="${k}" ${S.ui.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div></div>
       <div class="tiles" id="items"></div>`
     + note('圖片網格統一為相同比例顯示；衣物照片完整呈現不裁切。');
 }
@@ -253,7 +267,7 @@ function renderGrid() {
   const total = scopeGarments().length;
   const hiddenCount = (S.ui.capsuleId === 'all' ? S.garments : S.garments.filter((g) => (S.capsules.find((c) => c.id === S.ui.capsuleId) || { garmentIds: [] }).garmentIds.includes(g.id))).filter((g) => hiddenSet().has(g.category)).length;
   document.getElementById('count').textContent = `${list.length} 件衣物${list.length !== total ? ` · 共 ${total} 件` : ''}${hiddenCount ? ` · ${hiddenCount} 件隱藏` : ''}`;
-  if (list.length) { el.innerHTML = list.map(tile).join(''); hydrateImages(el); return; }
+  if (list.length) { el.innerHTML = groupedTiles(list); hydrateImages(el); return; }
   let msg;
   if (!S.garments.length) msg = `衣櫥還是空的。<p><button type="button" class="primary" data-a="add">＋ 新增第一件衣物</button></p>`;
   else if (S.ui.capsuleId !== 'all' && !total) msg = `這個膠囊衣櫥還沒有衣物。<p><button type="button" class="primary" data-a="cappick" data-id="${esc(S.ui.capsuleId)}">加入衣物</button></p>`;
@@ -611,7 +625,7 @@ function openCapsulePicker(capId) {
   const keptHidden = cap.garmentIds.filter((id) => S.garments.some((g) => g.id === id && hidden.has(g.category)));
   const st = { q: '', cat: 'all' };
   const list = () => pool.filter((g) => (st.cat === 'all' || g.category === st.cat) && (!st.q || [displayName(g), g.brand, catLabel(g.category), subLabel(g.category, g.subcategory)].join(' ').toLowerCase().includes(st.q.toLowerCase())))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    .sort((a, b) => groupCompare(a, b) || b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
   const grid = () => {
     const l = list();
     return l.length ? l.map((g) => { const on = sel.has(g.id); return `<button type="button" class="item pick ${on ? 'selection' : ''}" aria-pressed="${on}" data-act="toggle" data-id="${esc(g.id)}"><div class="item-img"><img data-asset="${esc(g.thumbAssetId)}" alt=""><span class="pick-mark">${on ? icon('check') : ''}</span></div><div class="info"><h3>${esc(displayName(g))}</h3><div class="muted">${esc(subLabel(g.category, g.subcategory) || catLabel(g.category))}</div></div></button>`; }).join('')

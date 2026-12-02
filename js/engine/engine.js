@@ -35,14 +35,14 @@ export const EXCLUDE_REASON_LABEL = {
 /* ------------------------------------------------------------------------- */
 /* Per-garment preparation                                                     */
 /* ------------------------------------------------------------------------- */
-function materialScore(map, material) {
+export function materialScore(map, material) { // exported (unchanged) for the per-garment style estimate
   if (!material) return null;
   let best = null;
   for (const k of Object.keys(map)) if (material.includes(k)) best = best === null ? map[k] : Math.max(best, map[k]);
   return best === null ? 0.5 : best; // a material we have no rule for is neutral evidence
 }
 
-function colorAffinity(st, c) {
+export function colorAffinity(st, c) { // exported (unchanged) for the per-garment style estimate
   if (!c) return null;
   if (c.kind === 'chromatic') {
     if (st.colors.blueBonus && c.h >= 190 && c.h <= 245) return 1;
